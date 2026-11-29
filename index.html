@@ -1058,6 +1058,100 @@ body.sek .game h2{font-weight:900}
   .topmode.area .aicons{font-size:13px;letter-spacing:-1px}
 }
 @media (max-width:380px){#top .tside.right .btn.round[title="Vollbild"]{display:none}}
+/* ===================== Avatar & Sterne-Topf (Alleinspiel) ===================== */
+.avstrip{display:flex;align-items:center;gap:14px;margin:0 auto 10px;width:min(900px,94vw);padding:8px 16px;border-radius:22px;background:linear-gradient(135deg,rgba(250,204,21,.16),rgba(236,72,153,.14));border:1px solid rgba(255,255,255,.16)}
+.avmini{width:84px;height:104px;flex:none;padding:0;border:0;background:rgba(255,255,255,.08);border-radius:18px;cursor:pointer;overflow:hidden}
+.avwho{display:flex;flex-direction:column;min-width:0;flex:1}
+.avwho b{font-family:var(--display);font-size:clamp(20px,2.8vmin,28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avwho small{opacity:.75}
+.avbtns{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.avgo{background:linear-gradient(180deg,#f472b6,#db2777);box-shadow:0 5px 0 #831843}
+.avpot{display:flex;flex-direction:column;align-items:center;line-height:1;position:relative}
+.avpot .potimg{width:clamp(70px,9vmin,96px)}
+.avpot .potimg svg{display:block;width:100%}
+.avpot .potn{font-family:var(--display);font-size:clamp(24px,3.6vmin,36px);color:#facc15;text-shadow:0 2px 0 #78350f;margin-top:-4px}
+.avpot small{font-size:12px;opacity:.75}
+.avpot.small .potimg{width:58px}.avpot.small .potn{font-size:24px}
+@media (max-width:640px){.avstrip{flex-wrap:wrap;justify-content:center;gap:8px}.avwho{flex-basis:calc(100% - 180px);text-align:left}.avbtns{flex-direction:row;flex-wrap:wrap;justify-content:center;width:100%}}
+.avgain{display:flex;align-items:center;gap:12px;justify-content:center;margin:6px 0;font-size:clamp(18px,2.6vmin,26px);color:#fde68a;animation:pop .6s .6s both}
+.avnogain{opacity:.75;margin:6px 0;font-size:15px}
+/* Avatar-Raum */
+.avroom{flex:1;min-height:0;display:grid;grid-template-columns:minmax(260px,38%) 1fr;grid-template-rows:1fr auto;gap:12px;padding:8px 16px 12px}
+.avleft{display:flex;flex-direction:column;align-items:center;min-height:0;background:radial-gradient(ellipse at 50% 85%,rgba(250,204,21,.16),transparent 60%),rgba(255,255,255,.05);border-radius:24px;padding:10px}
+.avname{font-family:var(--display);font-size:clamp(20px,3vmin,30px)}
+.avbig{flex:1;min-height:200px;width:100%;max-width:420px}
+.avmoves{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}
+.avdance{font-size:clamp(18px,2.6vmin,24px)}
+.avpotbox{margin-top:4px}
+.avright{display:flex;flex-direction:column;min-height:0;background:rgba(255,255,255,.05);border-radius:24px;padding:10px}
+.avtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.avtab{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.1);border:0;color:inherit;cursor:pointer;min-width:74px}
+.avtab span{font-size:24px}.avtab small{font-weight:800;font-size:12px;white-space:nowrap}
+.avtab.on{background:#facc15;color:#3b2a00}
+.avmsg:empty{display:none}
+.avask{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;padding:10px;margin:4px 0;border-radius:16px;background:rgba(250,204,21,.18);border:2px solid #facc15;animation:pop .3s}
+.avask.no{background:rgba(239,68,68,.18);border-color:#f87171}
+.avpanel{overflow-y:auto;min-height:0;flex:1;padding:2px 4px 8px}
+.avsec{font-family:var(--display);font-weight:800;font-size:18px;margin:10px 2px 6px;opacity:.9}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.avtile{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 6px 8px;border-radius:16px;background:rgba(255,255,255,.08);border:3px solid transparent;color:inherit;cursor:pointer;font:inherit}
+.avtile.on{border-color:#facc15;background:rgba(250,204,21,.16)}
+.avtile.buy .avtfig{filter:saturate(.75)}
+.avtfig{width:100%;aspect-ratio:1.1;display:block}
+.avtl{font-size:13px;font-weight:700;text-align:center;line-height:1.15}
+.avtb{position:absolute;top:4px;right:4px;font-size:12px;font-weight:800;padding:2px 7px;border-radius:99px;background:#1e1b4b;color:#facc15}
+.avtile.on .avtb{background:#facc15;color:#3b2a00}
+.avsws{display:flex;flex-wrap:wrap;gap:10px}
+.avsw{width:48px;height:48px;border-radius:50%;background:var(--s);border:3px solid rgba(255,255,255,.35);cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.avsw.rb{background:linear-gradient(135deg,#ef4444,#facc15,#22c55e,#3b82f6,#a855f7)}
+.avsw.on{border-color:#facc15;transform:scale(1.12);box-shadow:0 0 0 3px rgba(250,204,21,.4)}
+.avfoot{grid-column:1 / -1;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.avleft,.avright{min-width:0}
+@media (max-width:760px){.avroom{display:flex;flex-direction:column;overflow-y:auto;padding:6px 10px 12px}.avleft,.avright,.avfoot{flex:none}.avbig{height:40vh;flex:none;min-height:0}.avright{min-height:auto}.avpanel{overflow:visible}.avgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+/* Profile & Sicherung */
+.avprof{width:min(860px,94vw);max-width:none}
+.avplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:10px 0;max-height:52vh;overflow-y:auto}
+.avpcard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:16px;background:#2a2560;border:3px solid transparent}
+.avpcard.on{border-color:#facc15}
+.avpsel{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:inherit;cursor:pointer;font:inherit;width:100%}
+.avpfig{width:84px;height:100px}
+.avpsel b{font-size:16px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avpact{display:flex;gap:4px}
+.avnewp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.avbackup{max-width:min(620px,94vw);text-align:center}
+.avcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(18px,3vmin,26px);font-weight:800;letter-spacing:.06em;padding:12px;border-radius:14px;background:#0f172a;color:#facc15;word-break:break-all;margin:8px 0}
+.avcodein{width:min(460px,86vw);font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase}
+.gt-avatar .l{animation:none}
+.avtfig,.avpfig,.avmini{overflow:hidden}
+.avtfig .avsvg,.avpfig .avsvg,.avmini .avsvg{overflow:hidden}
+.avplist{align-self:stretch;width:100%}
+/* Avatar v2: kleine Knöpfe oben rechts, Sieges-Tanz, Besuchen */
+.avtoppot{display:inline-flex;align-items:center;gap:4px;padding:4px 12px 4px 6px;background:linear-gradient(180deg,#78350f,#451a03);color:#facc15;font-family:var(--display);font-size:20px}
+.avtoppot .potmini{width:34px;display:block}.avtoppot .potmini svg{display:block;width:100%}
+.avtopbtn{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;background:linear-gradient(180deg,#f472b6,#db2777)}
+.avface{width:36px;height:32px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.2);display:block}
+.avface .avsvg{overflow:hidden}
+@media (max-width:520px){.avtoppot{padding:3px 8px 3px 4px;font-size:16px}.avtoppot .potmini{width:26px}.avtopbtn{padding:3px}.avface{width:32px;height:28px}}
+.avbig{border:0;background:none;padding:0;cursor:pointer;max-width:320px;min-height:180px}
+.avleft{justify-content:center}
+.avtab.season{background:linear-gradient(135deg,#dc2626,#16a34a);color:#fff}
+.avtab.season.on{outline:3px solid #facc15}
+.avask.gift{background:rgba(34,197,94,.18);border-color:#4ade80}
+.soloend.withav{display:grid;grid-template-columns:auto auto;column-gap:clamp(10px,3vw,40px);align-items:center;justify-items:center}
+.soloend.withav > *:not(.avwin){grid-column:2}
+.avwin{grid-column:1;grid-row:1 / span 8;width:clamp(150px,22vw,270px);height:clamp(220px,32vw,380px)}
+@media (max-width:640px){.soloend.withav{display:flex;flex-direction:column}.avwin{width:150px;height:200px}}
+.avvisit{align-items:center}
+.avvh{font-family:var(--display);margin:8px 0 12px}
+.avvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;width:min(1000px,94vw);margin-bottom:14px}
+.avvcard{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border-radius:18px;background:#2a2560;border:3px solid transparent;color:inherit;cursor:pointer;font:inherit}
+.avvcard:hover{border-color:#facc15}
+.avvfig{width:120px;height:150px}.avvcard b{font-size:18px}
+.avgiftstars{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;padding:8px 12px;border-radius:16px;background:rgba(250,204,21,.14)}
+.avamt{font-family:var(--display);font-size:24px;min-width:1.5em;text-align:center}
+.avmine{font-weight:800;margin:0 0 6px 4px}
+.avvisitroom .avname b{color:#facc15}
+@media (max-width:520px){.avtopbtn .tml{display:none}}
 
 </style>
 </head>
@@ -7925,6 +8019,7 @@ function gameTitle(id) {
     case "rohr": return T(id, svgEl("<svg viewBox='0 0 20 26' aria-hidden='true'><path d='M10 1C6 8 2 12 2 17a8 8 0 0 0 16 0C18 12 14 8 10 1z' fill='#38bdf8' stroke='#e0f2fe' stroke-width='1.5'/></svg>", "tap"), letters("ROHR-PROFI", "pipe", (c, i) => ({ style: `--d:${i * 0.12}s` })));
     case "bruecke": return T(id, letters("BRÜCKENBAUER", "plank", (c, i) => ({ style: `--y:${Math.round(Math.sin(i / 11 * Math.PI) * -8)}px` })));
     case "baumeister": return T(id, letters("BAUMEISTER", "blk", (c, i) => ({ style: `--b:${["#ef4444", "#3b82f6", "#eab308", "#22c55e"][i % 4]};--d:${i * 0.1}s` })));
+    case "avatar": return T(id, letters("MEIN AVATAR", "l", (c, i) => ({ style: `color:${COLORS[i % 8]};--d:${(i * 0.17) % 1.4}s` })));
     case "teamsplit": return T(id, h("span", { class: "ppl" }, "👥"), letters("TEAMS EINTEILEN", "l", (c, i) => ({ style: `color:${COLORS[i % 8]};--d:${(i * 0.17) % 1.4}s` })));
     case "duelmode": return T(id, h("span", { class: "slot7" }, "⚔️"), letters("DUELL-MODUS", "reel", (c, i) => ({ style: `--d:${i * 0.12}s` })));
   }
@@ -7955,6 +8050,7 @@ function renderTop(gameId, grade) {
        h("button", { class: "btn small topmode split", title: sekWords("Kinder zufällig auf die Teams verteilen"), onclick: () => { ac(); teamSplit(); } }, "👥", h("span", { class: "tml" }, " Teams einteilen")),
        h("button", { class: "btn small topmode buzz", title: "Großer Buzzer in Teamfarbe", onclick: () => { ac(); buzzer(); } }, buzzIcon(), h("span", { class: "tml" }, " Buzzer"))]);
   const right = h("div", { class: "tside right" });
+  if (!gameId && curArea === "solo" && !spick && typeof avTopBits === "function") right.append(...avTopBits()); // Sterne-Topf + Mein Avatar
   if (grade) right.append(h("span", { class: "badge" }, (DUEL ? `⚔️ ${DUEL.i + 1}/${DUEL.list.length} · ` : "") + gradeLabel(grade)));
   right.append(h("button", { class: "btn round ghost", title: "Ton an/aus", onclick: e => { S.muted = !S.muted; saveS(); e.currentTarget.textContent = S.muted ? "🔇" : "🔊"; if (!S.muted) sfx.tick(); else stopClip(); } }, S.muted ? "🔇" : "🔊"));
   right.append(h("button", { class: "btn round ghost", title: "Vollbild", onclick: toggleFS }, "⛶"));
@@ -9163,7 +9259,8 @@ function legalPage(which) {
       h("a", { href: "https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement", target: "_blank", rel: "noopener" }, "Datenschutzerklärung von GitHub"), "."),
     H("3. Speicherung auf deinem Gerät (Local Storage)"),
     P("Damit Einstellungen erhalten bleiben, speichert Quizzlyboard folgende Angaben im lokalen Speicher deines Browsers (Local Storage bzw. Session Storage):"),
-    UL(["Teamnamen und Punktestände", "Einstellungen (Lautstärke, Ton an/aus, Musik, Vorlesen, Start-Animation)", "Themenauswahl, Zeiten und Rekorde einzelner Spiele"]),
+    UL(["Teamnamen und Punktestände", "Einstellungen (Lautstärke, Ton an/aus, Musik, Vorlesen, Start-Animation)", "Themenauswahl, Zeiten und Rekorde einzelner Spiele", "im Alleinspiel: Profilnamen, gesammelte Sterne, das Aussehen des Avatars und die erworbenen Sachen"]),
+    P("Der Sicherungscode im Avatar-Bereich enthält genau diese Angaben (Profilname, Sterne, Avatar). Er wird nur auf dem Bildschirm angezeigt und nirgendwohin übertragen. Tipp: Als Profilnamen reicht ein Vorname oder Spitzname."),
     P("Diese Daten verlassen dein Gerät nicht und werden nicht an uns oder Dritte übertragen. Die Speicherung ist für die von dir gewünschte Funktion technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit löschen, indem du die Websitedaten in deinem Browser entfernst oder im Spielmenü die Punkte zurücksetzt."),
     P(h("b", null, "Tipp für Lehrkräfte: "), "Verwende als Teamnamen bitte keine vollständigen Namen von Kindern."),
     H("4. Schriften, Töne und Sprachaufnahmen"),
@@ -11299,7 +11396,7 @@ const SOLO = [
 const soloById = id => SOLO.find(g => g.id === id);
 /* replaceChildren ohne leere Werte (null würde sonst als Wort „null“ erscheinen) */
 const rc = (el, ...kids) => el.replaceChildren(...kids.flat().filter(x => x != null && x !== false && x !== ""));
-const soloBest = () => store.get("qb_solo_best", {});
+const soloBest = () => soloBestOf(); // Rekorde gehören zum aktiven Profil (avatar_ui.js)
 const starsTxt = n => "⭐".repeat(n) + "☆".repeat(3 - n);
 
 /* ---------- Zu zweit: zwei Namen, abwechselnd spielen, Punkte wie bei den Teams ----------
@@ -11421,16 +11518,31 @@ function soloFinish(g, k, stars, label, value, lowerIsBetter) {
   if (duoFor(g)) return duoFinish(g, k);
   const key = g.id + "_" + k, all = soloBest(), old = all[key];
   const better = !old || (lowerIsBetter ? value < old.value : value > old.value) || (value === old.value && stars > old.stars);
-  if (better) { all[key] = { stars, label, value }; store.set("qb_solo_best", all); }
+  // Sterne in den Topf: nur so viele, wie dieses Spiel in dieser Klasse NEU dazugewonnen hat
+  const res = AVS.finish(key, stars, better ? { stars, label, value } : null), gain = res.gain;
   stars >= 2 ? (sfx.fan(), confetti()) : sfx.soft(440);
   const view = soloScreen(g, k);
   const starEls = [0, 1, 2].map(i => h("span", { class: "rstar" + (i < stars ? " on" : ""), style: `--d:${0.25 + i * 0.35}s` }, i < stars ? "⭐" : "☆"));
-  view.append(h("div", { class: "soloend" },
+  /* gewonnen (mind. 1 Stern): der eigene Avatar tanzt seinen Sieges-Move */
+  let winFig = null;
+  if (stars >= 1) {
+    AV.css(); const me = AVS.cur();
+    winFig = h("div", { class: "avwin" }); winFig.innerHTML = AV.svg(AVS.avLook(me.look), { cls: "mv-idle" });
+    const stop = avPlayMove(winFig, avWinMove(me.look), true);
+    const old = cleanup; cleanup = () => { if (stop) stop(); if (old) old(); };
+  }
+  view.append(h("div", { class: "soloend" + (winFig ? " withav" : "") }, winFig,
     h("div", { class: "rstars" }, starEls),
     h("h2", null, stars === 3 ? "Super gemacht!" : stars === 2 ? "Toll!" : stars === 1 ? "Gut gemacht!" : "Weiter üben – du schaffst das!"),
     h("div", { class: "rlabel" }, label),
     better && old ? h("div", { class: "rnew" }, "🏆 Neuer Rekord!") : old ? h("div", { class: "rold" }, "Dein Rekord: " + old.label) : h("div", { class: "rnew" }, "🏆 Dein erster Rekord!"),
-    h("div", { class: "row" }, h("button", { class: "btn green big", onclick: () => g.run(k) }, "🔄 Nochmal"), h("button", { class: "btn ghost", onclick: () => home() }, "🎮 Andere Spiele"))));
+    gain ? h("div", { class: "avgain" }, avPot(AVS.cur(), true), h("b", null, `+${gain} ${gain === 1 ? "Stern" : "Sterne"} für deinen Topf!`))
+      : res.fleiss ? h("div", { class: "avgain" }, avPot(AVS.cur(), true), h("b", null, `+1 Fleißstern für deinen Topf! (heute ${res.daily} von ${res.dailyMax})`))
+      : res.full ? h("div", { class: "avnogain" }, `Heute gab es schon ${res.dailyMax} Fleißsterne – morgen gibt’s wieder neue!`)
+      : stars < 3 ? h("div", { class: "avnogain" }, "Tipp: Neue Bestwerte und 3-Sterne-Runden bringen Sterne für deinen Topf.") : null,
+    h("div", { class: "row" }, h("button", { class: "btn green big", onclick: () => g.run(k) }, "🔄 Nochmal"), h("button", { class: "btn ghost", onclick: () => home() }, "🎮 Andere Spiele"),
+      h("button", { class: "btn ghost", onclick: () => avatarRoom() }, "👕 Mein Avatar"))));
+  if (gain || res.fleiss) setTimeout(() => sfx.tada(), 900);
 }
 const ratioStars = (r) => r >= 0.9 ? 3 : r >= 0.7 ? 2 : r >= 0.4 ? 1 : 0;
 
@@ -11702,6 +11814,1009 @@ function soloHoehe(k) {
         h("div", { class: "hbtns" }, h("button", { class: "hup", onclick: () => choose(true) }, "⬆", h("small", null, "MEHR")), h("button", { class: "hdn", onclick: () => choose(false) }, "⬇", h("small", null, "WENIGER"))),
         card(nxt, false)), fb);
   }
+}
+
+/* =====================================================================
+   QUIZZLYBOARD – Avatar fürs Alleinspiel (Figur, Kleidung, Bewegungen)
+   Flacher Scherenschnitt-Stil (großer Kopf, kurze Glieder), eigene Figur.
+   Die Figur besteht aus Gelenk-Gruppen (Kopf, Rumpf, Ober-/Unterarm,
+   Ober-/Unterschenkel). Jedes Kleidungsstück wird PRO KÖRPERTEIL gezeichnet und
+   liegt in derselben Gruppe wie der Körperteil – ein Ärmel bewegt sich mit dem Arm,
+   ein Hosenbein mit dem Bein. Arme hängen hinter dem Rumpf (wie aus einem Shirt).
+   Unterhemd + Radlershorts sind IMMER an (nicht abwählbar); Kleidung liegt darüber.
+   Plätze (Slots): hat, eyewear, neck, back, top, bottom, shoes, held.
+   ===================================================================== */
+const AV = (() => {
+  /* ---------- Maße (viewBox 0 -40 240 360) ---------- */
+  const HEAD = { x: 120, y: 96, rx: 68, ry: 58 };
+  const SH = { L: [80, 158], R: [160, 158] };
+  const UA = 24, FA = 20, HAND = 10.5;
+  const HIP = { L: [102, 230], R: [138, 230] };
+  const TH = 20, SN = 18;
+  const FOOT_Y = HIP.L[1] + TH + SN + 4;
+  const OUT = "#2a2233", sw = 2.4;
+  const st = `stroke='${OUT}' stroke-width='${sw}' stroke-linejoin='round' stroke-linecap='round'`;
+  const st1 = `stroke='${OUT}' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'`;
+  const RB = "url(#avRb)"; // Regenbogen-Haar
+  const shade = (hex, f) => {
+    if (!hex || hex[0] !== "#") return hex === "rainbow" ? RB : hex;
+    const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    const t = f < 0 ? 0 : 255, p = Math.abs(f);
+    r = Math.round((t - r) * p + r); g = Math.round((t - g) * p + g); b = Math.round((t - b) * p + b);
+    return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  };
+  const col = c => c === "rainbow" ? RB : c;
+
+  /* ---------- Grundformen ---------- */
+  const torsoPath = (e = 0) => `M${70 - e},${160 - e} C${70 - e},${144 - e} ${84 - e},${139 - e} ${100},${139 - e} L${140},${139 - e} C${156 + e},${139 - e} ${170 + e},${144 - e} ${170 + e},${160 - e} L${173 + e},${226 + e} C${150},${238 + e} ${90},${238 + e} ${67 - e},${226 + e} Z`;
+  // Glied als Kapsel – am Gelenk entsteht ein natürlicher Bogen statt einer Kante
+  const limb = (x, y0, len, w, e = 0) => {
+    const r = w / 2 + e, x0 = x - r, x1 = x + r, ya = y0 - r * 0.55, yb = Math.max(y0 + len + e, ya + 2 * r);
+    return `M${x0},${ya + r} A${r},${r} 0 0 1 ${x1},${ya + r} L${x1},${yb - r} A${r},${r} 0 0 1 ${x0},${yb - r} Z`;
+  };
+  const P = (d, fill, extra = "") => `<path d='${d}' fill='${col(fill)}' ${st}${extra}/>`;
+  const sides = ["L", "R"];
+
+  /* ---------- Unterwäsche (immer an) ---------- */
+  const UNDER = "#3d4452";
+  const under = {
+    torso: () => `<path d='M78,176 C78,150 92,146 100,152 Q120,170 140,152 C148,146 162,150 162,176 L166,226 C146,236 94,236 74,226 Z' fill='#f4f1ea' ${st}/><path d='M84,150 L88,172 M156,150 L152,172' stroke='#d9d3c5' stroke-width='3'/>`,
+    pelvis: () => P("M67.5,212 L172.5,212 L173.5,226 C150,238 90,238 66.5,226 Z", UNDER),
+    th: s => P(limb(HIP[s][0], HIP[s][1], TH - 2, 30, 0.5), UNDER)
+  };
+
+  /* ---------- Hautfarben, Haarfarben (natürlich + Fantasie) ---------- */
+  const SKINS = [["#ffdbac", "hell"], ["#f6d2b0", "rosig"], ["#f1c27d", "gold"], ["#e0ac69", "honig"], ["#c68642", "karamell"], ["#a0522d", "zimt"], ["#8d5524", "kakao"], ["#5c3a21", "espresso"],
+    ["#60a5fa", "blau"], ["#4ade80", "grün"], ["#c084fc", "lila"], ["#f9a8d4", "rosa"], ["#fb923c", "orange"], ["#2dd4bf", "türkis"], ["#fde047", "gelb"], ["#9ca3af", "roboter-grau"]];
+  const HAIRCOLORS = [["#111827", "schwarz"], ["#3b2314", "dunkelbraun"], ["#5b3a1e", "braun"], ["#7c2d12", "kastanie"], ["#b45309", "kupfer"], ["#f59e0b", "rotblond"], ["#facc15", "blond"], ["#e5e7eb", "silber"],
+    ["#3b82f6", "blau"], ["#22c55e", "grün"], ["#ec4899", "pink"], ["#a855f7", "lila"], ["#14b8a6", "türkis"], ["#ef4444", "rot"], ["rainbow", "regenbogen"]];
+
+  /* ---------- Gesicht ---------- */
+  const eyeWhites = `<ellipse cx='103' cy='92' rx='17' ry='20' fill='#fff' ${st}/><ellipse cx='137' cy='92' rx='17' ry='20' fill='#fff' ${st}/>`;
+  const EYES = {
+    rund: () => eyeWhites + `<circle cx='109' cy='95' r='4.2' fill='${OUT}'/><circle cx='131' cy='95' r='4.2' fill='${OUT}'/>`,
+    froh: () => eyeWhites + `<circle cx='108' cy='93' r='5' fill='${OUT}'/><circle cx='132' cy='93' r='5' fill='${OUT}'/><circle cx='109.5' cy='91' r='1.6' fill='#fff'/><circle cx='133.5' cy='91' r='1.6' fill='#fff'/><path d='M88,78 q15,-8 30,0 M122,78 q15,-8 30,0' fill='none' stroke='${OUT}' stroke-width='2.6' stroke-linecap='round'/>`,
+    keck: () => eyeWhites + `<circle cx='110' cy='96' r='4.2' fill='${OUT}'/><circle cx='133' cy='96' r='4.2' fill='${OUT}'/><path d='M86,80 L119,86 M154,80 L121,86' stroke='${OUT}' stroke-width='3' stroke-linecap='round'/>`,
+    muede: () => eyeWhites + `<circle cx='108' cy='98' r='4.2' fill='${OUT}'/><circle cx='132' cy='98' r='4.2' fill='${OUT}'/><path d='M86,90 Q103,82 120,90 L120,78 L86,78 Z M120,90 Q137,82 154,90 L154,78 L120,78 Z' fill='VAR_SKIN'/><path d='M86,90 Q103,82 120,90 M120,90 Q137,82 154,90' fill='none' stroke='${OUT}' stroke-width='2.4'/>`,
+    sterne: () => eyeWhites + [109, 131].map(x => `<path transform='translate(${x} 94) scale(.55)' d='M0,-11 l3,7 8,1 -6,5 2,8 -7,-4 -7,4 2,-8 -6,-5 8,-1z' fill='#f59e0b' ${st1}/>`).join(""),
+    herz: () => eyeWhites + [109, 131].map(x => `<path transform='translate(${x} 95) scale(.5)' d='M0,8 C-14,-2 -9,-14 0,-6 C9,-14 14,-2 0,8z' fill='#ef4444' ${st1}/>`).join("")
+  };
+  const MOUTH = {
+    laecheln: `<path d='M108,122 q12,9 24,0' fill='none' stroke='${OUT}' stroke-width='2.6' stroke-linecap='round'/>`,
+    grinsen: `<path d='M104,118 q16,16 32,0 Z' fill='#7a1f2b' ${st}/><path d='M108,119 h24 v3 q-12,4 -24,0 Z' fill='#fff'/>`,
+    staunen: `<ellipse cx='120' cy='122' rx='6' ry='8' fill='#7a1f2b' ${st}/>`,
+    zunge: `<path d='M106,118 q14,12 28,0' fill='none' stroke='${OUT}' stroke-width='2.6' stroke-linecap='round'/><path d='M118,124 q6,9 11,-1' fill='#f472b6' ${st}/>`,
+    zahnluecke: `<path d='M104,118 q16,16 32,0 Z' fill='#7a1f2b' ${st}/><path d='M108,119 h10 v4 h-10 Z M122,119 h10 v4 h-10 Z' fill='#fff'/>`,
+    schmunzeln: `<path d='M110,124 q12,4 22,-6' fill='none' stroke='${OUT}' stroke-width='2.6' stroke-linecap='round'/>`
+  };
+  const EXTRAS = {
+    keine: "",
+    baeckchen: `<ellipse cx='84' cy='114' rx='9' ry='5' fill='#f87171' opacity='.45'/><ellipse cx='156' cy='114' rx='9' ry='5' fill='#f87171' opacity='.45'/>`,
+    sommersprossen: [[86, 110], [92, 115], [80, 116], [154, 110], [148, 115], [160, 116]].map(([x, y]) => `<circle cx='${x}' cy='${y}' r='1.6' fill='#9a5b34' opacity='.8'/>`).join(""),
+    pflaster: `<g transform='rotate(-20 152 116)'><rect x='140' y='111' width='24' height='10' rx='4' fill='#f5d0a9' ${st1}/><path d='M149,114 v4 M155,114 v4' stroke='#c9a27a' stroke-width='1.6'/></g>`,
+    schnurrbart: `<path d='M120,112 C110,104 98,108 94,116 C102,113 110,116 120,114 C130,116 138,113 146,116 C142,108 130,104 120,112 Z' fill='#3b2314' ${st1}/>`,
+    sternchen: `<path transform='translate(156 112) scale(.6)' d='M0,-11 l3,7 8,1 -6,5 2,8 -7,-4 -7,4 2,-8 -6,-5 8,-1z' fill='#facc15' ${st1}/>`
+  };
+
+  /* ---------- Frisuren ---------- */
+  const HAIR = {
+    glatze: { front: () => "", back: () => "" },
+    kurz: { back: () => "", front: c => P("M54,92 C52,46 90,30 122,32 C160,34 190,52 186,94 C178,74 166,62 150,60 C140,70 120,72 104,64 C92,70 74,72 62,82 Z", c) },
+    scheitel: { back: () => "", front: c => P("M54,96 C50,44 92,28 126,32 C164,36 192,58 186,98 C182,78 170,62 150,56 C130,60 108,58 92,52 C82,64 64,74 54,96 Z", c) + `<path d='M92,52 Q110,46 124,34' fill='none' stroke='${shade(c, -0.25)}' stroke-width='2.4'/>` },
+    stachel: { back: () => "", front: c => P("M54,92 L48,58 L68,64 L66,34 L88,48 L98,18 L112,42 L128,14 L138,42 L156,22 L160,50 L184,40 L176,66 L194,72 L186,94 C176,74 162,64 146,62 C132,70 110,70 96,64 C84,70 68,76 54,92 Z", c) },
+    locken: {
+      back: () => "",
+      front: c => `<g fill='${col(c)}' ${st}>` + [[66, 70, 16], [84, 52, 18], [108, 42, 19], [134, 42, 19], [158, 52, 18], [176, 72, 16], [60, 92, 12], [182, 94, 12]].map(([x, y, r]) => `<circle cx='${x}' cy='${y}' r='${r}'/>`).join("") + `</g><path d='M62,80 Q120,48 180,80 Q170,60 120,52 Q72,58 62,80 Z' fill='${col(c)}'/>`
+    },
+    afro: {
+      back: c => `<g fill='${col(c)}' ${st}>` + [[52, 96, 22], [48, 66, 24], [66, 40, 26], [96, 24, 28], [130, 20, 28], [162, 32, 27], [186, 58, 24], [192, 90, 22]].map(([x, y, r]) => `<circle cx='${x}' cy='${y}' r='${r}'/>`).join("") + `</g><ellipse cx='120' cy='60' rx='70' ry='44' fill='${col(c)}'/>`,
+      front: c => P("M58,86 C62,62 92,56 120,58 C148,56 178,62 182,86 C170,74 150,70 120,70 C90,70 70,74 58,86 Z", c)
+    },
+    lang: {
+      back: c => P("M56,90 C48,150 58,196 76,206 L164,206 C182,196 192,150 184,90 Z", shade(c, -0.12)),
+      front: c => P("M52,104 C46,50 88,30 122,32 C158,34 196,52 188,104 C182,80 168,62 146,58 C128,72 98,74 80,62 C68,70 58,84 52,104 Z", c)
+    },
+    bob: {
+      back: c => P("M54,90 C46,130 50,150 62,156 L178,156 C190,150 194,130 186,90 Z", shade(c, -0.12)),
+      front: c => P("M52,112 C44,52 86,30 122,32 C158,34 198,52 188,112 C182,92 178,72 160,66 L80,66 C62,72 58,92 52,112 Z", c)
+    },
+    zopf: {
+      back: c => P("M170,74 C206,80 210,128 196,160 C190,172 178,168 182,154 C194,126 190,98 168,92 Z", shade(c, -0.1)) + `<circle cx='176' cy='80' r='8' fill='#f472b6' ${st}/>`,
+      front: c => P("M54,94 C50,46 90,30 122,32 C160,34 190,52 186,94 C176,72 160,60 140,58 C120,64 92,64 72,70 C62,76 56,84 54,94 Z", c)
+    },
+    zoepfe: {
+      back: c => P("M58,84 C30,96 28,140 40,168 C46,178 58,172 54,160 C46,136 50,108 66,96 Z", shade(c, -0.1)) + P("M182,84 C210,96 212,140 200,168 C194,178 182,172 186,160 C194,136 190,108 174,96 Z", shade(c, -0.1)) + `<circle cx='60' cy='92' r='7' fill='#60a5fa' ${st}/><circle cx='180' cy='92' r='7' fill='#60a5fa' ${st}/>`,
+      front: c => P("M54,94 C50,46 90,30 122,32 C160,34 190,52 186,94 C176,72 160,60 140,58 C120,64 92,64 72,70 C62,76 56,84 54,94 Z", c) + `<path d='M120,34 V56' stroke='${shade(c, -0.25)}' stroke-width='2.4'/>`
+    },
+    dutt: { back: () => "", front: c => `<circle cx='120' cy='28' r='20' fill='${col(c)}' ${st}/>` + P("M54,94 C50,46 90,36 122,38 C160,40 190,52 186,94 C176,72 160,62 140,60 C120,66 92,66 72,72 C62,78 56,86 54,94 Z", c) },
+    irokese: { back: () => "", front: c => P("M106,48 L100,10 L114,30 L120,0 L128,30 L140,10 L134,48 Z", c) }
+  };
+
+  /* ---------- Oberteile ---------- */
+  const sleeve = (s, len, w, c) => P(limb(SH[s][0], SH[s][1], len, w, 2), c);
+  const longSleeves = (parts, c, cuff) => sides.forEach(s => {
+    parts["ua" + s] = sleeve(s, UA, 20, c);
+    parts["fa" + s] = P(limb(SH[s][0], SH[s][1] + UA, FA - 3, 18, 2), c) + `<rect x='${SH[s][0] - 10.5}' y='${SH[s][1] + UA + FA - 7}' width='21' height='7' rx='3' fill='${cuff}' ${st}/>`;
+  });
+  const shortSleeves = (parts, c, c2) => sides.forEach(s => { parts["ua" + s] = sleeve(s, 15, 20, c) + `<path d='M${SH[s][0] - 12},${SH[s][1] + 16} h24' stroke='${c2}' stroke-width='3'/>`; });
+  const STAR = (x, y, k, f) => `<path transform='translate(${x} ${y}) scale(${k})' d='M0,-11 l3,7 8,1 -6,5 2,8 -7,-4 -7,4 2,-8 -6,-5 8,-1z' fill='${f}' ${st}/>`;
+  const PRINTS = {
+    stern: f => STAR(120, 186, 1.1, f || "#facc15"),
+    blitz: f => `<path d='M126,164 L110,190 H122 L114,212 L134,182 H122 Z' fill='${f || "#facc15"}' ${st}/>`,
+    herz: f => `<path transform='translate(120 186) scale(1.3)' d='M0,10 C-16,-2 -10,-16 0,-7 C10,-16 16,-2 0,10z' fill='${f || "#ef4444"}' ${st}/>`,
+    streifen: f => `<g clip-path='url(#avTorsoClip)'>` + [168, 186, 204].map(y => `<rect x='60' y='${y}' width='120' height='8' fill='${f || "#fff"}' opacity='.85'/>`).join("") + `</g><path d='${torsoPath(2)}' fill='none' ${st}/>`,
+    regenbogen: () => `<g clip-path='url(#avTorsoClip)' opacity='.95'>` + ["#ef4444", "#f97316", "#facc15", "#22c55e", "#3b82f6", "#a855f7"].map((f, i) => `<rect x='60' y='${176 + i * 6}' width='120' height='6' fill='${f}'/>`).join("") + `</g><path d='${torsoPath(2)}' fill='none' ${st}/>`,
+    dino: f => `<path d='M98,204 C96,188 108,182 118,186 C124,170 140,170 142,182 C150,180 152,190 146,194 L146,206 L138,206 L138,198 L118,198 L118,206 L110,206 L110,200 C104,204 98,206 98,204 Z' fill='${f || "#22c55e"}' ${st}/><circle cx='136' cy='180' r='1.8' fill='${OUT}'/>`,
+    schneeflocke: f => `<g transform='translate(120 186) scale(1.6)' stroke='${f || "#fff"}' stroke-width='2.6' stroke-linecap='round'><path d='M0,-10 V10 M-8.7,-5 L8.7,5 M-8.7,5 L8.7,-5'/><path d='M-3,-8 L0,-5 L3,-8 M-3,8 L0,5 L3,8' fill='none'/></g>`,
+    baum: f => `<path d='M120,160 L140,188 H130 L146,210 H94 L110,188 H100 Z' fill='${f || "#16a34a"}' ${st}/><rect x='115' y='210' width='10' height='8' fill='#7c2d12' ${st}/>` + STAR(120, 160, 0.55, "#facc15") + [[112, 194, "#ef4444"], [128, 200, "#3b82f6"], [118, 180, "#facc15"]].map(([x, y, f2]) => `<circle cx='${x}' cy='${y}' r='3' fill='${f2}' ${st1}/>`).join(""),
+    rentier: () => `<ellipse cx='120' cy='192' rx='18' ry='16' fill='#92400e' ${st}/><path d='M104,180 L96,164 M100,172 L92,170 M136,180 L144,164 M140,172 L148,170' stroke='#78350f' stroke-width='3' stroke-linecap='round'/><circle cx='113' cy='188' r='2.4' fill='${OUT}'/><circle cx='127' cy='188' r='2.4' fill='${OUT}'/><circle cx='120' cy='199' r='5' fill='#ef4444' ${st1}/>`,
+    quizzly: () => `<circle cx='120' cy='188' r='15' fill='none' stroke='#ff4d9d' stroke-width='7'/><path d='M128,196 L138,206' stroke='#facc15' stroke-width='7' stroke-linecap='round'/>`
+  };
+  function topSvg(t) {
+    const c = t.color || "#3b82f6", c2 = shade(c, -0.18), c3 = shade(c, 0.3);
+    const parts = { torso: "", uaL: "", uaR: "", faL: "", faR: "", back: "", skirt: "", full: false };
+    const body = P(torsoPath(2), c);
+    const hem = `<path d='M68,214 C90,224 150,224 172,214 L174,228 C150,240 90,240 66,228 Z' fill='${c2}' opacity='.35'/>`;
+    switch (t.cut) {
+      case "tshirt":
+        parts.torso = body + hem + `<path d='M100,140 Q120,156 140,140' fill='none' stroke='${c2}' stroke-width='5'/><path d='M100,140 Q120,156 140,140' fill='none' ${st}/>`;
+        shortSleeves(parts, c, c2); break;
+      case "tank":
+        parts.torso = P("M82,148 C86,166 98,170 104,166 Q120,174 136,166 C142,170 154,166 158,148 C166,150 170,156 170,162 L173,228 C150,240 90,240 67,228 L70,162 C70,156 74,150 82,148 Z", c) + hem; break;
+      case "pulli":
+        parts.torso = body + hem + `<rect x='66' y='220' width='108' height='9' rx='4' fill='${c2}' ${st}/><path d='M98,140 Q120,160 142,140' fill='none' stroke='${c2}' stroke-width='6'/>`;
+        longSleeves(parts, c, c2); break;
+      case "hoodie":
+        parts.torso = body + hem + `<rect x='66' y='220' width='108' height='9' rx='4' fill='${c2}' ${st}/><path d='M92,180 h56 v22 q-28,8 -56,0 Z' fill='${c2}' ${st}/><path d='M110,146 v22 M130,146 v22' stroke='#f4f1ea' stroke-width='3' stroke-linecap='round'/><circle cx='110' cy='169' r='2.6' fill='#f4f1ea'/><circle cx='130' cy='169' r='2.6' fill='#f4f1ea'/>`;
+        parts.back = P("M70,150 C64,122 86,118 120,124 C154,118 176,122 170,150 Z", c2);
+        longSleeves(parts, c, c2); break;
+      case "hemd":
+        parts.torso = body + hem + `<path d='M120,142 V232' stroke='${c2}' stroke-width='2.4'/>` + [160, 180, 200, 220].map(y => `<circle cx='126' cy='${y}' r='2.2' fill='${c3}' ${st1}/>`).join("")
+          + (t.pattern === "karo" ? `<g clip-path='url(#avTorsoClip)' opacity='.35' stroke='${c2}' stroke-width='5'>` + [80, 100, 140, 160].map(x => `<path d='M${x},140 V236'/>`).join("") + [170, 196, 222].map(y => `<path d='M60,${y} H180'/>`).join("") + `</g><path d='${torsoPath(2)}' fill='none' ${st}/>` : "")
+          + `<path d='M96,138 L120,154 L106,162 Z M144,138 L120,154 L134,162 Z' fill='${c3}' ${st}/>`;
+        longSleeves(parts, c, c3); break;
+      case "trikot":
+        parts.torso = body + hem + `<path d='M104,140 L120,160 L136,140' fill='none' stroke='${c3}' stroke-width='6'/><path d='M104,140 L120,160 L136,140' fill='none' ${st}/>`
+          + `<g clip-path='url(#avTorsoClip)'><rect x='60' y='140' width='12' height='100' fill='${c3}'/><rect x='168' y='140' width='12' height='100' fill='${c3}'/></g><path d='${torsoPath(2)}' fill='none' ${st}/>`
+          + `<text x='120' y='206' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='34' fill='${c3}' stroke='${OUT}' stroke-width='1.6'>${t.num || 10}</text>`;
+        shortSleeves(parts, c, c3); break;
+      case "kleid":
+        parts.full = true;
+        parts.torso = P("M74,150 C78,142 90,140 100,140 Q120,158 140,140 C150,140 162,142 166,150 L170,206 L70,206 Z", c) + `<rect x='68' y='200' width='104' height='10' rx='4' fill='${c2}' ${st}/>`;
+        parts.skirt = P("M68,206 L172,206 L194,266 C160,278 80,278 46,266 Z", c) + [80, 100, 120, 140, 160].map(x => `<path d='M${x},212 L${120 + (x - 120) * 1.5},270' stroke='${c2}' stroke-width='2' opacity='.5'/>`).join("")
+          + (t.pattern === "punkte" ? [[84, 238], [110, 250], [140, 236], [160, 256], [96, 262], [124, 228], [150, 222]].map(([x, y]) => `<circle cx='${x}' cy='${y}' r='4' fill='${c3}'/>`).join("") : "");
+        sides.forEach(s => { parts["ua" + s] = `<path d='${limb(SH[s][0], SH[s][1], 10, 22, 3)}' fill='${c3}' ${st}/>`; });
+        break;
+      case "jacke": {
+        const inner = t.inner || "#f4f1ea";
+        parts.torso = P(torsoPath(2), inner) + P("M70,160 C70,146 84,140 100,140 L112,140 L110,236 C96,236 82,233 67,228 Z", c) + P("M170,160 C170,146 156,140 140,140 L128,140 L130,236 C144,236 158,233 173,228 Z", c)
+          + `<path d='M100,140 L110,166 L112,140 M140,140 L130,166 L128,140' fill='${c2}' ${st}/><rect x='76' y='196' width='22' height='4' rx='2' fill='${c2}'/><rect x='142' y='196' width='22' height='4' rx='2' fill='${c2}'/>`;
+        longSleeves(parts, c, c2); break;
+      }
+      case "superheld":
+        parts.torso = body + `<rect x='66' y='206' width='108' height='12' fill='${t.belt || "#facc15"}' ${st}/><rect x='112' y='204' width='16' height='16' rx='3' fill='${shade(t.belt || "#facc15", -0.2)}' ${st}/>`
+          + `<path d='M98,156 L142,156 L120,188 Z' fill='${t.emblem || "#facc15"}' ${st}/>` + STAR(120, 166, 0.7, c);
+        longSleeves(parts, c, t.belt || "#facc15"); break;
+      case "elf":
+        parts.torso = body + `<path d='M70,206 L80,222 L92,208 L104,224 L116,208 L128,224 L140,208 L152,224 L164,208 L172,222 L173,228 C150,240 90,240 67,228 Z' fill='${c2}' ${st}/><rect x='66' y='196' width='108' height='12' fill='#111827' ${st}/><rect x='112' y='194' width='16' height='16' rx='2' fill='#facc15' ${st}/>`
+          + `<path d='M90,140 L100,158 L110,142 L120,160 L130,142 L140,158 L150,140 Z' fill='#ef4444' ${st}/>` + [100, 120, 140].map(x => `<circle cx='${x}' cy='${x === 120 ? 162 : 160}' r='3' fill='#facc15' ${st1}/>`).join("");
+        longSleeves(parts, c, "#ef4444"); break;
+      case "ruestung":
+        parts.torso = body + `<path d='M84,150 Q120,140 156,150 L152,212 Q120,224 88,212 Z' fill='${c3}' ${st}/><path d='M120,150 V214 M90,182 H150' stroke='${c2}' stroke-width='3'/>` + [[92, 158], [148, 158], [94, 204], [146, 204]].map(([x, y]) => `<circle cx='${x}' cy='${y}' r='2.4' fill='${c2}'/>`).join("");
+        longSleeves(parts, c, c3); break;
+    }
+    if (t.print && PRINTS[t.print]) parts.torso += PRINTS[t.print](t.printColor);
+    return parts;
+  }
+
+  /* ---------- Unterteile ---------- */
+  function bottomSvg(t) {
+    const c = t.color || "#2563eb", c2 = shade(c, -0.2), c3 = shade(c, 0.3);
+    const parts = { pelvis: "", thL: "", thR: "", snL: "", snR: "", skirt: "", over: "" };
+    const pelvis = P("M65.5,208 L174.5,208 L175.5,228 C150,241 90,241 64.5,228 Z", c);
+    const longLegs = (w, hemFn) => sides.forEach(s => {
+      const [x, y] = HIP[s];
+      parts["th" + s] = P(limb(x, y, TH, w, 1), c);
+      parts["sn" + s] = P(limb(x, y + TH - 3, SN + 3, w - 3, 1), c) + hemFn(x, y);
+    });
+    switch (t.cut) {
+      case "jeans":
+        parts.pelvis = pelvis + `<path d='M66,208 H174 L174.3,215 H65.7 Z' fill='${c2}' ${st}/><rect x='115' y='208' width='10' height='7' fill='#cbd5e1' ${st}/><path d='M120,216 V232' stroke='${c2}' stroke-width='2'/>`;
+        longLegs(30, (x, y) => `<path d='M${x - 13},${y + TH + SN - 1} h26' stroke='${c2}' stroke-width='3'/>`); break;
+      case "jogger":
+        parts.pelvis = pelvis + `<path d='M66,212 H174' stroke='${c2}' stroke-width='6'/>`;
+        longLegs(30, (x, y) => `<rect x='${x - 14}' y='${y + TH + SN - 4}' width='28' height='7' rx='3' fill='${c2}' ${st}/>`);
+        sides.forEach(s => { parts["th" + s] += `<path d='M${HIP[s][0] + (s === "L" ? -13 : 13)},${HIP[s][1]} v${TH}' stroke='${c3}' stroke-width='3'/>`; }); break;
+      case "leggings":
+        parts.pelvis = pelvis;
+        sides.forEach(s => { const [x, y] = HIP[s]; parts["th" + s] = P(limb(x, y, TH, 28, 0.6), c); parts["sn" + s] = P(limb(x, y + TH - 3, SN + 3, 23, 0.6), c); });
+        if (t.pattern === "ringel") sides.forEach(s2 => { const [x, y] = HIP[s2]; parts["th" + s2] += [y + 4, y + 13].map(yy => `<rect x='${x - 14}' y='${yy}' width='28' height='5' fill='${c3}'/>`).join("") + `<path d='${limb(x, y, TH, 28, 0.6)}' fill='none' ${st}/>`; parts["sn" + s2] += [y + TH + 2, y + TH + 11].map(yy => `<rect x='${x - 12}' y='${yy}' width='24' height='5' fill='${c3}'/>`).join("") + `<path d='${limb(x, y + TH - 3, SN + 3, 23, 0.6)}' fill='none' ${st}/>`; });
+        if (t.pattern === "sterne") sides.forEach(s => { const [x, y] = HIP[s]; parts["th" + s] += STAR(x, y + 10, 0.45, c3); parts["sn" + s] += STAR(x, y + TH + 8, 0.4, c3); });
+        break;
+      case "shorts":
+        parts.pelvis = pelvis;
+        sides.forEach(s => { const [x, y] = HIP[s]; parts["th" + s] = P(limb(x, y, TH - 4, 32, 1), c) + `<path d='M${x - 15},${y + TH - 4} h30' stroke='${c2}' stroke-width='3'/>`; }); break;
+      case "rock":
+        parts.pelvis = pelvis;
+        parts.skirt = P("M66,212 L174,212 L190,262 C160,272 80,272 50,262 Z", c) + [84, 102, 120, 138, 156].map(x => `<path d='M${x + (x - 120) * 0.05},216 L${x + (x - 120) * 0.35},266' stroke='${c2}' stroke-width='2' opacity='.6'/>`).join("")
+          + (t.pattern === "karo" ? `<g opacity='.35' stroke='${c3}' stroke-width='4'><path d='M56,236 H184 M52,252 H188'/></g>` : ""); break;
+      case "tutu":
+        parts.pelvis = pelvis;
+        parts.skirt = [0, 1, 2].map(i => P(`M${62 - i * 2},${212 + i * 6} C${80},${206 + i * 6} ${160},${206 + i * 6} ${178 + i * 2},${212 + i * 6} L${196 - i * 4},${244 - i * 2} C${160},${256 - i * 2} ${80},${256 - i * 2} ${44 + i * 4},${244 - i * 2} Z`, i % 2 ? c3 : c, " opacity='.92'")).join(""); break;
+      case "latzhose":
+        parts.pelvis = pelvis;
+        longLegs(31, (x, y) => `<path d='M${x - 13},${y + TH + SN - 1} h26' stroke='${c2}' stroke-width='3'/>`);
+        parts.over = pelvis + P("M92,168 H148 L150,214 H90 Z", c) + `<rect x='108' y='178' width='24' height='16' rx='3' fill='${c2}' ${st}/><path d='M92,168 L86,142 M148,168 L154,142' stroke='${c}' stroke-width='8' stroke-linecap='round'/><path d='M92,168 L86,142 M148,168 L154,142' stroke='${OUT}' stroke-width='1.4' fill='none'/><circle cx='94' cy='172' r='3' fill='#facc15' ${st1}/><circle cx='146' cy='172' r='3' fill='#facc15' ${st1}/>`; break;
+    }
+    return parts;
+  }
+
+  /* ---------- Schuhe ---------- */
+  function shoeSvg(t, s) {
+    const c = t.color || "#ef4444", c2 = shade(c, -0.25), [x] = HIP[s], fy = FOOT_Y, dx = s === "L" ? -5 : 5;
+    const sole = (w = 19) => `M${x - w + dx},${fy + 6} Q${x + dx},${fy + 11} ${x + w + dx},${fy + 6}`;
+    switch (t.cut) {
+      case "sneaker": return P(`M${x - 15 + dx},${fy - 6} Q${x + dx},${fy - 14} ${x + 15 + dx},${fy - 6} L${x + 19 + dx},${fy + 6} Q${x + dx},${fy + 11} ${x - 19 + dx},${fy + 6} Z`, c)
+        + `<path d='${sole()}' fill='none' stroke='#fff' stroke-width='4'/><path d='M${x - 6 + dx},${fy - 8} l8,3 M${x - 3 + dx},${fy - 11} l8,3' stroke='#fff' stroke-width='2' stroke-linecap='round'/>`;
+      case "hightop": return P(`M${x - 13},${fy - 20} H${x + 13} L${x + 14 + dx},${fy - 4} L${x + 19 + dx},${fy + 6} Q${x + dx},${fy + 11} ${x - 19 + dx},${fy + 6} L${x - 14 + dx},${fy - 4} Z`, c)
+        + `<path d='${sole()}' fill='none' stroke='#fff' stroke-width='4'/>` + STAR(x, fy - 8, 0.45, "#fff");
+      case "stiefel": return P(`M${x - 13},${fy - 22} H${x + 13} L${x + 13 + dx},${fy - 4} L${x + 20 + dx},${fy + 6} Q${x + dx},${fy + 11} ${x - 20 + dx},${fy + 6} L${x - 13 + dx},${fy - 4} Z`, c) + `<path d='M${x - 13},${fy - 18} H${x + 13}' stroke='${c2}' stroke-width='4'/>`;
+      case "gummistiefel": return P(`M${x - 14},${fy - 26} H${x + 14} L${x + 14 + dx},${fy - 4} L${x + 20 + dx},${fy + 6} Q${x + dx},${fy + 11} ${x - 20 + dx},${fy + 6} L${x - 14 + dx},${fy - 4} Z`, c) + `<path d='M${x - 8},${fy - 22} v14' stroke='#fff' stroke-width='3' opacity='.55' stroke-linecap='round'/><path d='${sole(20)}' fill='none' stroke='${c2}' stroke-width='4'/>`;
+      case "sandale": return `<ellipse cx='${x + dx}' cy='${fy + 3}' rx='18' ry='8' fill='${c}' ${st}/><path d='M${x - 10 + dx},${fy - 2} Q${x + dx},${fy - 10} ${x + 10 + dx},${fy - 2}' fill='none' stroke='${c2}' stroke-width='4'/>`;
+      case "ballerina": return P(`M${x - 17 + dx},${fy} Q${x + dx},${fy - 9} ${x + 17 + dx},${fy} L${x + 18 + dx},${fy + 6} Q${x + dx},${fy + 11} ${x - 18 + dx},${fy + 6} Z`, c) + `<path d='M${x - 5 + dx},${fy - 5} l5,3 5,-3 v6 l-5,-3 -5,3 Z' fill='${c2}' ${st1}/>`;
+      case "elfenschuh": return P(`M${x - 15 + dx},${fy - 8} Q${x + dx},${fy - 14} ${x + 12 + dx},${fy - 6} Q${x + 26 + dx * 3},${fy - 4} ${x + 24 + dx * 3},${fy - 16} Q${x + 34 + dx * 3},${fy - 6} ${x + 22 + dx * 2},${fy + 6} Q${x + dx},${fy + 11} ${x - 18 + dx},${fy + 6} Z`, c) + `<circle cx='${x + 24 + dx * 3}' cy='${fy - 17}' r='3.4' fill='#facc15' ${st1}/><path d='M${x - 16 + dx},${fy - 3} h34' stroke='#ef4444' stroke-width='3'/>`;
+    }
+    return "";
+  }
+
+  /* ---------- Kopfbedeckungen ---------- */
+  function hatSvg(t) {
+    const c = t.color || "#64748b", c2 = shade(c, -0.2), c3 = shade(c, 0.3);
+    switch (t.cut) {
+      case "cap": return P("M56,70 C56,26 184,26 184,70 Z", c) + P("M118,62 C150,58 196,58 210,70 C190,76 150,76 118,72 Z", c2) + `<circle cx='120' cy='30' r='4' fill='${c2}' ${st}/>`;
+      case "capback": return P("M56,70 C56,26 184,26 184,70 Z", c) + P("M30,70 C44,58 80,60 104,64 L102,74 C80,72 50,74 30,70 Z", c2) + `<rect x='108' y='60' width='24' height='9' rx='4' fill='${c3}' ${st}/>`;
+      case "muetze": return P("M54,78 C50,22 190,22 186,78 Z", c) + `<rect x='50' y='66' width='140' height='16' rx='7' fill='${c2}' ${st}/><circle cx='120' cy='18' r='12' fill='#f4f1ea' ${st}/>`;
+      case "krone": return P("M78,50 L86,18 L104,38 L120,10 L136,38 L154,18 L162,50 Z", "#facc15") + [[104, 40, "#ef4444"], [120, 30, "#3b82f6"], [136, 40, "#22c55e"]].map(([x, y, f]) => `<circle cx='${x}' cy='${y}' r='4' fill='${f}' ${st}/>`).join("");
+      case "zauberhut": return P("M56,60 L176,60 L130,-30 Q120,-38 114,-26 Z", c) + P("M36,66 C60,52 180,52 204,66 C180,76 60,76 36,66 Z", c2) + STAR(112, 10, 0.7, "#facc15") + STAR(140, 34, 0.5, "#fde68a") + `<circle cx='96' cy='42' r='3' fill='#fde68a'/>`;
+      case "cowboy": return P("M70,64 C66,24 92,12 120,20 C148,12 174,24 170,64 Z", c) + `<path d='M72,54 H168' stroke='${c2}' stroke-width='6'/>` + P("M24,64 C40,76 80,80 120,78 C160,80 200,76 216,64 C200,70 160,60 120,60 C80,60 40,70 24,64 Z", c2);
+      case "pirat": return P("M48,66 C60,10 180,10 192,66 C160,56 80,56 48,66 Z", c) + `<path d='M48,66 C80,56 160,56 192,66' fill='none' stroke='#facc15' stroke-width='3'/><path d='M150,24 C176,8 196,14 200,22 C186,22 170,26 156,34 Z' fill='#fff' ${st1}/>`;
+      case "party": return P("M90,58 L120,-6 L150,58 Z", c) + `<path d='M100,36 L140,36 M95,48 L145,48 M108,18 L132,18' stroke='${c3}' stroke-width='5'/><circle cx='120' cy='-8' r='7' fill='#facc15' ${st}/>`;
+      case "kopfhoerer": return `<path d='M52,96 C48,30 192,30 188,96' fill='none' stroke='${c}' stroke-width='9'/><path d='M52,96 C48,30 192,30 188,96' fill='none' ${st1}/><rect x='40' y='80' width='22' height='34' rx='9' fill='${c}' ${st}/><rect x='178' y='80' width='22' height='34' rx='9' fill='${c}' ${st}/><rect x='46' y='86' width='10' height='22' rx='4' fill='${c2}'/><rect x='184' y='86' width='10' height='22' rx='4' fill='${c2}'/>`;
+      case "katzenohren": return `<path d='M62,70 C58,30 182,30 178,70' fill='none' stroke='${c}' stroke-width='7'/>` + P("M70,52 L66,14 L98,38 Z", c) + P("M170,52 L174,14 L142,38 Z", c) + `<path d='M74,44 L72,24 L88,38 Z M166,44 L168,24 L152,38 Z' fill='#f9a8d4'/>`;
+      case "stirnband": return `<path d='M54,76 C80,58 160,58 186,76 L186,90 C160,72 80,72 54,90 Z' fill='${c}' ${st}/><path d='M60,82 C84,68 156,68 180,82' stroke='#fff' stroke-width='3' fill='none'/>`;
+      case "helm": return P("M52,84 C46,26 194,26 188,84 Z", c) + `<path d='M80,40 v-6 M100,32 v-8 M120,30 v-9 M140,32 v-8 M160,40 v-6' stroke='${c2}' stroke-width='5' stroke-linecap='round'/><path d='M54,84 H186' stroke='${c2}' stroke-width='6'/>` + `<path d='M116,46 C140,38 168,46 180,60' fill='none' stroke='#fff' stroke-width='4' opacity='.5' stroke-linecap='round'/>`;
+      case "weihnachtsmuetze": return P("M56,66 C60,20 120,8 160,30 C180,42 196,70 204,96 C190,86 180,74 170,62 Z", c) + `<circle cx='204' cy='98' r='11' fill='#f8fafc' ${st}/><rect x='48' y='58' width='144' height='20' rx='9' fill='#f8fafc' ${st}/>`;
+      case "elfenmuetze": return P("M58,66 C64,26 110,14 150,8 L200,-4 C180,16 176,40 182,66 Z", c) + `<circle cx='202' cy='-6' r='8' fill='#facc15' ${st}/><path d='M50,62 L62,78 L74,62 L86,78 L98,62 L110,78 L122,62 L134,78 L146,62 L158,78 L170,62 L182,78 L192,62 L190,70 L54,70 Z' fill='#ef4444' ${st}/>`;
+      case "geweih": return `<path d='M62,70 C58,30 182,30 178,70' fill='none' stroke='${OUT}' stroke-width='6'/>` + [1, -1].map(k => `<path transform='translate(120 0) scale(${k} 1) translate(-120 0)' d='M84,44 C74,26 70,10 76,-4 M78,20 C66,18 58,8 56,-2 M74,6 C84,2 90,-6 92,-14' fill='none' stroke='#92400e' stroke-width='7' stroke-linecap='round'/>`).join("") + `<circle cx='120' cy='112' r='7' fill='#ef4444' ${st1}/>`;
+    }
+    return "";
+  }
+  /* ---------- Brillen ---------- */
+  function eyewearSvg(t) {
+    const c = t.color || "#111827";
+    switch (t.cut) {
+      case "sonnenbrille": return `<path d='M82,82 h34 v10 q-2,14 -17,14 q-15,0 -17,-14 Z M124,82 h34 v10 q-2,14 -17,14 q-15,0 -17,-14 Z' fill='${c}' ${st}/><path d='M116,86 h8' stroke='${OUT}' stroke-width='3'/><path d='M88,86 l8,0' stroke='#fff' stroke-width='2' opacity='.6'/>`;
+      case "rund": return `<circle cx='103' cy='93' r='16' fill='rgba(255,255,255,.15)' stroke='${c}' stroke-width='4'/><circle cx='137' cy='93' r='16' fill='rgba(255,255,255,.15)' stroke='${c}' stroke-width='4'/><path d='M119,92 h2' stroke='${c}' stroke-width='4'/>`;
+      case "herz": return [103, 137].map(x => `<path transform='translate(${x} 92) scale(1.25)' d='M0,10 C-16,-2 -10,-16 0,-7 C10,-16 16,-2 0,10z' fill='${c}' fill-opacity='.85' ${st}/>`).join("") + `<path d='M116,88 h8' stroke='${OUT}' stroke-width='3'/>`;
+      case "stern": return [103, 137].map(x => `<path transform='translate(${x} 93) scale(1.45)' d='M0,-11 l3,7 8,1 -6,5 2,8 -7,-4 -7,4 2,-8 -6,-5 8,-1z' fill='${c}' fill-opacity='.85' ${st}/>`).join("");
+      case "ski": return `<path d='M54,90 C60,78 180,78 186,90' fill='none' stroke='${OUT}' stroke-width='6'/><rect x='80' y='76' width='80' height='32' rx='15' fill='${c}' ${st}/><path d='M90,84 C110,80 130,80 150,86' stroke='#fff' stroke-width='3' opacity='.6' fill='none' stroke-linecap='round'/>`;
+      case "flocke": return [103, 137].map(x => `<g transform='translate(${x} 93)'><circle r='15' fill='${c}' fill-opacity='.35' ${st}/><path transform='scale(1.2)' d='M0,-10 V10 M-8.7,-5 L8.7,5 M-8.7,5 L8.7,-5' stroke='#fff' stroke-width='2.4' stroke-linecap='round'/></g>`).join("") + `<path d='M118,92 h4' stroke='${OUT}' stroke-width='3'/>`;
+    }
+    return "";
+  }
+  /* ---------- Hals ---------- */
+  function neckSvg(t) {
+    const c = t.color || "#ef4444", c2 = shade(c, -0.15);
+    switch (t.cut) {
+      case "schal": return P("M80,140 C96,156 144,156 160,140 L162,152 C144,168 96,168 78,152 Z", c) + P("M140,152 L146,196 L132,196 L130,156 Z", c2) + `<path d='M134,190 v8 M140,190 v8' stroke='${c2}' stroke-width='2'/>`;
+      case "fliege": return P("M120,150 L100,140 L100,162 Z", c) + P("M120,150 L140,140 L140,162 Z", c) + `<circle cx='120' cy='151' r='5' fill='${c2}' ${st}/>`;
+      case "kette": return `<path d='M96,142 Q120,178 144,142' fill='none' stroke='#facc15' stroke-width='4'/><path d='M96,142 Q120,178 144,142' fill='none' stroke='${OUT}' stroke-width='1' stroke-dasharray='3 3'/><circle cx='120' cy='166' r='9' fill='#facc15' ${st}/>` + STAR(120, 166, 0.45, "#fde68a");
+      case "krawatte": return P("M114,146 H126 L124,154 L130,196 L120,206 L110,196 L116,154 Z", c) + `<path d='M116,170 l8,-6 M116,182 l8,-6' stroke='${c2}' stroke-width='2.5'/>`;
+      case "halstuch": return P("M86,142 Q120,154 154,142 L120,182 Z", c) + [[110, 152], [130, 152], [120, 166]].map(([x, y]) => `<circle cx='${x}' cy='${y}' r='2.6' fill='#fff'/>`).join("");
+      case "lichterkette": return `<path d='M80,146 Q120,176 160,146' fill='none' stroke='#14532d' stroke-width='2.4'/>` + [[86, 151, "#ef4444"], [98, 159, "#facc15"], [110, 163, "#3b82f6"], [122, 164, "#22c55e"], [134, 162, "#ec4899"], [146, 157, "#facc15"], [156, 150, "#ef4444"]].map(([x, y, f], i) => `<ellipse class='blink b${i % 3}' cx='${x}' cy='${y + 3}' rx='3.2' ry='4.6' fill='${f}' ${st1}/>`).join("");
+      case "ringelschal": return P("M80,140 C96,156 144,156 160,140 L162,152 C144,168 96,168 78,152 Z", c) + [92, 108, 124, 140, 154].map(x => `<path d='M${x},146 l4,12' stroke='#f8fafc' stroke-width='5'/>`).join("") + P("M140,152 L146,196 L132,196 L130,156 Z", c) + [162, 174, 186].map(y => `<path d='M131,${y} h14' stroke='#f8fafc' stroke-width='5'/>`).join("") + `<path d='M140,152 L146,196 L132,196 L130,156 Z M80,140 C96,156 144,156 160,140 L162,152 C144,168 96,168 78,152 Z' fill='none' ${st}/>`;
+    }
+    return "";
+  }
+  /* ---------- Rücken (hinter dem Körper) + ggf. Riemen vorne ---------- */
+  function backSvg(t) {
+    const c = t.color || "#b91c1c", c2 = shade(c, -0.2), c3 = shade(c, 0.35);
+    switch (t.cut) {
+      case "umhang": return { back: P("M76,146 L164,146 L192,250 C150,262 90,262 48,250 Z", c), front: `<circle cx='120' cy='146' r='5' fill='#facc15' ${st}/>` };
+      case "rucksack": return { back: `<rect x='58' y='150' width='124' height='74' rx='22' fill='${c}' ${st}/>`, front: `<path d='M86,146 L92,214 M154,146 L148,214' stroke='${c2}' stroke-width='7' stroke-linecap='round'/>` };
+      case "engel": return { back: [1, -1].map(k => `<path transform='translate(120 0) scale(${k} 1) translate(-120 0)' d='M110,170 C80,120 30,110 16,130 C30,138 24,150 36,156 C26,166 40,176 50,178 C46,190 66,196 80,190 C90,196 104,190 110,180 Z' fill='#fff' ${st}/>`).join(""), front: "" };
+      case "fee": return { back: [1, -1].map(k => `<path transform='translate(120 0) scale(${k} 1) translate(-120 0)' d='M112,172 C96,128 44,118 40,146 C38,166 80,176 112,178 C84,186 56,210 70,224 C84,236 108,204 112,184 Z' fill='${c3}' fill-opacity='.8' ${st}/>`).join(""), front: "" };
+      case "jetpack": return { back: `<rect x='72' y='146' width='40' height='70' rx='14' fill='#94a3b8' ${st}/><rect x='128' y='146' width='40' height='70' rx='14' fill='#94a3b8' ${st}/><path class='flame' d='M80,216 Q92,250 104,216 Z M136,216 Q148,250 160,216 Z' fill='#f97316' ${st1}/>`, front: `<path d='M86,146 L92,214 M154,146 L148,214' stroke='#64748b' stroke-width='6' stroke-linecap='round'/>` };
+    }
+    return { back: "", front: "" };
+  }
+  /* ---------- In der Hand (rechte Hand) ---------- */
+  function heldSvg(t, x, y) {
+    const c = t.color;
+    if (["teddy", "ball", "buch", "eis"].includes(t.cut)) x += 9; // Geschenk, Lebkuchen, Schneeball verschieben sich selbst
+    switch (t.cut) {
+      case "eis": return `<g transform='translate(${x - 2} ${y - 4}) rotate(-14)'><path d='M-8,0 L8,0 L0,26 Z' fill='#e0a25a' ${st}/><circle cx='-3' cy='-6' r='9' fill='#f9a8d4' ${st}/><circle cx='5' cy='-10' r='8' fill='#fde68a' ${st}/></g>`;
+      case "ballon": return `<path d='M${x},${y - 6} C${x + 6},${y - 40} ${x - 8},${y - 70} ${x + 4},${y - 96}' fill='none' stroke='${OUT}' stroke-width='1.6'/><ellipse cx='${x + 4}' cy='${y - 116}' rx='17' ry='21' fill='${c || "#ef4444"}' ${st}/><path d='M${x - 4},${y - 126} q4,-6 10,-4' stroke='#fff' stroke-width='3' fill='none' opacity='.7' stroke-linecap='round'/>`;
+      case "zauberstab": return `<g transform='translate(${x} ${y}) rotate(-35)'><rect x='-3' y='-44' width='6' height='50' rx='2' fill='#1f2937' ${st}/><rect x='-3' y='-44' width='6' height='8' fill='#fff'/><g class='sparkle'>${STAR(0, -56, 0.9, "#facc15")}</g></g>`;
+      case "lolli": return `<g transform='translate(${x} ${y}) rotate(-20)'><rect x='-2' y='-40' width='4' height='44' fill='#f4f1ea' ${st1}/><circle cx='0' cy='-52' r='16' fill='${c || "#ec4899"}' ${st}/><path d='M0,-52 m-10,0 a10,10 0 1 1 10,10 a6,6 0 1 1 -6,-6' fill='none' stroke='#fff' stroke-width='3'/></g>`;
+      case "blume": return `<g transform='translate(${x} ${y}) rotate(-15)'><path d='M0,4 C2,-20 -2,-30 0,-44' stroke='#16a34a' stroke-width='3' fill='none'/><path d='M0,-24 q10,-8 14,0 q-8,6 -14,0' fill='#22c55e' ${st1}/>` + [0, 72, 144, 216, 288].map(a => `<ellipse transform='rotate(${a} 0 -50)' cx='0' cy='-59' rx='5' ry='8' fill='${c || "#f472b6"}' ${st1}/>`).join("") + `<circle cx='0' cy='-50' r='5' fill='#facc15' ${st1}/></g>`;
+      case "mikrofon": return `<g transform='translate(${x} ${y}) rotate(-25)'><rect x='-4' y='-30' width='8' height='34' rx='3' fill='#1f2937' ${st}/><circle cx='0' cy='-38' r='10' fill='#94a3b8' ${st}/><path d='M-7,-42 h14 M-8,-36 h16' stroke='#64748b' stroke-width='1.6'/></g>`;
+      case "schwert": return `<g transform='translate(${x} ${y}) rotate(-30)'><rect x='-4' y='-4' width='8' height='14' rx='2' fill='#7c2d12' ${st}/><rect x='-13' y='-8' width='26' height='6' rx='2' fill='#b45309' ${st}/><path d='M-5,-8 L-5,-70 L0,-80 L5,-70 L5,-8 Z' fill='#d6b07a' ${st}/></g>`;
+      case "teddy": return `<g transform='translate(${x + 6} ${y - 6})'><circle cx='-10' cy='-26' r='5' fill='#b45309' ${st1}/><circle cx='10' cy='-26' r='5' fill='#b45309' ${st1}/><circle cx='0' cy='-18' r='12' fill='#d97706' ${st}/><ellipse cx='0' cy='4' rx='12' ry='14' fill='#d97706' ${st}/><circle cx='-4' cy='-19' r='1.6' fill='${OUT}'/><circle cx='4' cy='-19' r='1.6' fill='${OUT}'/><ellipse cx='0' cy='-13' rx='4' ry='3' fill='#fde68a'/></g>`;
+      case "ball": return `<g transform='translate(${x + 4} ${y - 14})'><circle r='15' fill='#fff' ${st}/><path d='M0,-6 l6,4 -2,7 h-8 l-2,-7 z' fill='${OUT}'/><path d='M0,-6 V-15 M6,-2 L14,-5 M4,5 L9,12 M-4,5 L-9,12 M-6,-2 L-14,-5' stroke='${OUT}' stroke-width='1.4'/></g>`;
+      case "buch": return `<g transform='translate(${x + 4} ${y - 10}) rotate(8)'><rect x='-14' y='-18' width='28' height='34' rx='2' fill='${c || "#2563eb"}' ${st}/><rect x='-10' y='-18' width='3' height='34' fill='${shade(c || "#2563eb", -0.25)}'/>${STAR(3, -2, 0.55, "#facc15")}</g>`;
+      case "schirm": return `<g transform='translate(${x} ${y})'><path d='M0,4 V-70' stroke='${OUT}' stroke-width='3'/><path d='M0,4 q0,8 -8,8' fill='none' stroke='${OUT}' stroke-width='3' stroke-linecap='round'/><path d='M-46,-66 C-40,-104 40,-104 46,-66 C36,-74 24,-74 15,-66 C6,-74 -6,-74 -15,-66 C-24,-74 -36,-74 -46,-66 Z' fill='${c || "#ec4899"}' ${st}/></g>`;
+      case "fahne": return `<g transform='translate(${x} ${y})'><path d='M0,6 V-90' stroke='#7c2d12' stroke-width='4'/><path d='M0,-90 C20,-100 36,-80 56,-88 L56,-58 C36,-50 20,-70 0,-60 Z' fill='${c || "#22c55e"}' ${st}/>${STAR(28, -74, 0.6, "#facc15")}</g>`;
+      case "zuckerstange": return `<g transform='translate(${x + 4} ${y}) rotate(16)'><path d='M0,8 V-46 C0,-62 22,-62 22,-46' fill='none' stroke='${OUT}' stroke-width='11' stroke-linecap='round'/><path d='M0,8 V-46 C0,-62 22,-62 22,-46' fill='none' stroke='#f8fafc' stroke-width='7' stroke-linecap='round'/><path d='M0,8 V-46 C0,-62 22,-62 22,-46' fill='none' stroke='#ef4444' stroke-width='7' stroke-dasharray='5 6' stroke-linecap='butt'/></g>`;
+      case "geschenk": return `<g transform='translate(${x + 10} ${y - 14})'><rect x='-16' y='-14' width='32' height='28' rx='3' fill='${c || "#ef4444"}' ${st}/><path d='M0,-14 V14 M-16,0 H16' stroke='#facc15' stroke-width='5'/><path d='M0,-14 C-12,-26 -18,-16 -6,-14 M0,-14 C12,-26 18,-16 6,-14' fill='none' stroke='#facc15' stroke-width='3.4' stroke-linecap='round'/></g>`;
+      case "lebkuchen": return `<g transform='translate(${x + 10} ${y - 16})'><path d='M0,-22 a8,8 0 1 1 0.1,0 Z M-6,-12 H6 L18,-6 L16,0 L7,-3 L8,8 L14,20 L8,22 L0,12 L-8,22 L-14,20 L-8,8 L-7,-3 L-16,0 L-18,-6 Z' fill='#b45309' ${st}/><path d='M-3,-17 h0.1 M3,-17 h0.1' stroke='${OUT}' stroke-width='3' stroke-linecap='round'/><path d='M-3,-11 q3,2 6,0' stroke='#fff' stroke-width='1.6' fill='none'/><circle cx='0' cy='0' r='1.8' fill='#ef4444'/><circle cx='0' cy='6' r='1.8' fill='#22c55e'/></g>`;
+      case "schneeball": return `<g transform='translate(${x + 8} ${y - 12})'><circle r='13' fill='#f8fafc' ${st}/><path d='M-6,-5 a3,3 0 0 1 5,-2' stroke='#cbd5e1' stroke-width='2' fill='none'/><circle cx='4' cy='4' r='2' fill='#e2e8f0'/></g>`;
+    }
+    return "";
+  }
+
+  /* ---------- Zusammensetzen ---------- */
+  let uid = 0;
+  function svg(a, opts = {}) {
+    const I = a.items || {}, skin = a.skin || "#f6d2b0";
+    const top = I.top ? topSvg(I.top) : null;
+    const bot = I.bottom && !(top && top.full) ? bottomSvg(I.bottom) : null;
+    const bk = I.back ? backSvg(I.back) : { back: "", front: "" };
+    const hair = HAIR[a.hair] || HAIR.kurz, hc = a.hairColor || "#5b3a1e";
+    const defaultShoe = s => { const [x] = HIP[s], dx = s === "L" ? -5 : 5; return `<ellipse cx='${x + dx}' cy='${FOOT_Y + 1}' rx='18' ry='9' fill='#2a2233' ${st}/><ellipse cx='${x + dx - 4}' cy='${FOOT_Y - 2}' rx='6' ry='2.5' fill='#fff' opacity='.25'/>`; };
+    const leg = s => {
+      const [x, y] = HIP[s];
+      const th = P(limb(x, y, TH, 27), skin), sn = P(limb(x, y + TH, SN, 23), skin);
+      const shoe = I.shoes ? shoeSvg(I.shoes, s) : defaultShoe(s);
+      return `<g class='av-th${s}' style='transform-origin:${x}px ${y}px'>`
+        + `<g class='av-sn${s}' style='transform-origin:${x}px ${y + TH}px'>${sn}${bot ? bot["sn" + s] : ""}${shoe}</g>`
+        + `${th}${under.th(s)}${bot ? bot["th" + s] : ""}</g>`;
+    };
+    const arm = s => {
+      const [x, y] = SH[s], L = s === "L", hy = y + UA + FA + 5;
+      const ua = P(limb(x, y, UA, 20), skin), fa = P(limb(x, y + UA, FA, 18), skin);
+      const hand = `<circle cx='${x}' cy='${hy}' r='${HAND}' fill='${skin}' ${st}/><path d='M${x + (L ? 7 : -7)},${hy - 6} q${L ? 7 : -7},-3 ${L ? 6 : -6},5' fill='${skin}' ${st}/>`;
+      const held = !L && I.held ? heldSvg(I.held, x, hy) : "";
+      return `<g transform='rotate(${L ? 24 : -24} ${x} ${y})'><g class='av-ua${s}' style='transform-origin:${x}px ${y}px'>`
+        + `<g class='av-fa${s}' style='transform-origin:${x}px ${y + UA}px'>${fa}${top ? top["fa" + s] : ""}${held}${hand}</g>`
+        + `${ua}${top ? top["ua" + s] : ""}</g></g>`;
+    };
+    const eyesSvg = (EYES[a.eyes] || EYES.rund)().replace(/VAR_SKIN/g, skin);
+    const face = `<g class='eyes'>${eyesSvg}</g>` + (MOUTH[a.mouth] || MOUTH.laecheln) + (EXTRAS[a.extra] || "");
+    const headFront = `<ellipse cx='${HEAD.x}' cy='${HEAD.y}' rx='${HEAD.rx}' ry='${HEAD.ry}' fill='${skin}' ${st}/><ellipse cx='120' cy='126' rx='50' ry='14' fill='${shade(skin, -0.06)}' opacity='.5'/>`
+      + face + hair.front(hc) + (I.eyewear ? eyewearSvg(I.eyewear) : "") + (I.hat ? hatSvg(I.hat) : "");
+    const id = "av" + (++uid);
+    return `<svg class='avsvg${opts.cls ? " " + opts.cls : ""}' viewBox='${opts.viewBox || "0 -40 240 360"}' aria-hidden='true'>`
+      + `<defs><clipPath id='avTorsoClip'><path d='${torsoPath(2)}'/></clipPath><linearGradient id='avRb' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ef4444'/><stop offset='.25' stop-color='#facc15'/><stop offset='.5' stop-color='#22c55e'/><stop offset='.75' stop-color='#3b82f6'/><stop offset='1' stop-color='#a855f7'/></linearGradient></defs>`
+      + `<ellipse class='av-shadow' cx='120' cy='${FOOT_Y + 8}' rx='62' ry='8' fill='rgba(0,0,0,.25)'/>`
+      + `<g class='av-body' style='transform-origin:120px 280px'>`
+      + `<g class='av-backpack'>${bk.back}</g>`
+      + `<g class='av-head' style='transform-origin:120px 150px'>${hair.back(hc)}${top && top.back ? top.back : ""}</g>`
+      + leg("L") + leg("R") + arm("L") + arm("R")
+      + `<g class='av-torso' style='transform-origin:120px 230px'>${P(torsoPath(), skin)}${under.torso()}${under.pelvis()}${bot ? bot.pelvis : ""}${top ? top.torso : ""}${bot ? bot.over + bot.skirt : ""}${top ? top.skirt : ""}${bk.front}${I.neck ? neckSvg(I.neck) : ""}</g>`
+      + `<g class='av-head' style='transform-origin:120px 150px'>${headFront}</g>`
+      + `</g></svg>`;
+  }
+
+  /* ---------- Bewegungen ---------- */
+  const CSS = `
+.avsvg{display:block;width:100%;height:100%;overflow:visible}
+.avsvg g{transform-box:view-box}
+.avsvg .eyes{transform-origin:120px 92px;animation:avBlink 4.6s infinite}
+@keyframes avBlink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.avsvg .sparkle{animation:avSpark 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes avSpark{to{transform:scale(1.25) rotate(20deg)}}
+.avsvg .flame{animation:avFlame .15s linear infinite alternate;transform-box:fill-box;transform-origin:top}
+@keyframes avFlame{to{transform:scaleY(.7)}}
+.avsvg .blink{animation:avTw 1.2s steps(1) infinite}.avsvg .blink.b1{animation-delay:-.4s}.avsvg .blink.b2{animation-delay:-.8s}
+@keyframes avTw{50%{opacity:.35}}
+.avsvg.still *,.avsvg.still{animation:none!important}
+/* Ruhe */
+.mv-idle .av-body{animation:avBob 2.4s ease-in-out infinite}
+.mv-idle .av-head{animation:avHeadIdle 4.8s ease-in-out infinite}
+.mv-idle .av-uaL{animation:avArmIdleL 2.4s ease-in-out infinite}.mv-idle .av-uaR{animation:avArmIdleR 2.4s ease-in-out infinite}
+@keyframes avBob{50%{transform:translateY(2.5px)}}
+@keyframes avHeadIdle{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes avArmIdleL{50%{transform:rotate(3deg)}}@keyframes avArmIdleR{50%{transform:rotate(-3deg)}}
+/* Winken */
+.mv-wave .av-uaR{animation:avWaveUA 1.6s ease-in-out infinite}
+.mv-wave .av-faR{animation:avWaveFA .4s ease-in-out infinite alternate}
+.mv-wave .av-head{animation:avHeadIdle 1.6s ease-in-out infinite}
+@keyframes avWaveUA{0%,100%{transform:rotate(-105deg)}}
+@keyframes avWaveFA{from{transform:rotate(-55deg)}to{transform:rotate(-5deg)}}
+/* Tanzen (Grund-Groove) */
+.mv-dance .av-body{animation:avSway .8s ease-in-out infinite alternate}
+.mv-dance .av-uaL{animation:avDanceUAL .8s ease-in-out infinite alternate}.mv-dance .av-uaR{animation:avDanceUAR .8s ease-in-out infinite alternate}
+.mv-dance .av-faL{animation:avDanceFAL .8s ease-in-out infinite alternate}.mv-dance .av-faR{animation:avDanceFAR .8s ease-in-out infinite alternate}
+.mv-dance .av-thL{animation:avKneeL .8s ease-in-out infinite alternate}.mv-dance .av-thR{animation:avKneeR .8s ease-in-out infinite alternate}
+.mv-dance .av-head{animation:avHeadDance .8s ease-in-out infinite alternate}
+@keyframes avSway{from{transform:rotate(-4deg) translateX(-4px)}to{transform:rotate(4deg) translateX(4px)}}
+@keyframes avDanceUAL{from{transform:rotate(40deg)}to{transform:rotate(115deg)}}@keyframes avDanceUAR{from{transform:rotate(-115deg)}to{transform:rotate(-40deg)}}
+@keyframes avDanceFAL{from{transform:rotate(-40deg)}to{transform:rotate(30deg)}}@keyframes avDanceFAR{from{transform:rotate(-30deg)}to{transform:rotate(40deg)}}
+@keyframes avKneeL{from{transform:rotate(12deg)}to{transform:rotate(-4deg)}}@keyframes avKneeR{from{transform:rotate(4deg)}to{transform:rotate(-12deg)}}
+@keyframes avHeadDance{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+/* Jubeln */
+.mv-cheer .av-body{animation:avJump .55s cubic-bezier(.3,.7,.4,1) infinite alternate}
+.mv-cheer .av-uaL{animation:avCheerL .55s ease-in-out infinite alternate}.mv-cheer .av-uaR{animation:avCheerR .55s ease-in-out infinite alternate}
+.mv-cheer .av-shadow,.mv-hop .av-shadow,.mv-jack .av-shadow{animation:avShadow .55s cubic-bezier(.3,.7,.4,1) infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes avJump{from{transform:translateY(0)}to{transform:translateY(-26px)}}
+@keyframes avCheerL{from{transform:rotate(95deg)}to{transform:rotate(118deg)}}@keyframes avCheerR{from{transform:rotate(-95deg)}to{transform:rotate(-118deg)}}
+@keyframes avShadow{to{transform:scale(.7);opacity:.6}}
+/* Cool: Hände in die Hüften, nicken */
+.mv-cool .av-uaL{transform:rotate(22deg)}.mv-cool .av-uaR{transform:rotate(-22deg)}
+.mv-cool .av-faL{transform:rotate(-80deg)}.mv-cool .av-faR{transform:rotate(80deg)}
+.mv-cool .av-head{animation:avNod .6s ease-in-out infinite}.mv-cool .av-body{animation:avBob .6s ease-in-out infinite}
+@keyframes avNod{50%{transform:translateY(4px)}}
+/* Disco: rechter Arm zeigt nach oben und unten, Hüfte schwingt */
+.mv-disco .av-uaR{animation:avDiscoR .9s cubic-bezier(.6,0,.4,1) infinite}.mv-disco .av-faR{transform:rotate(0deg)}
+.mv-disco .av-uaL{transform:rotate(22deg)}.mv-disco .av-faL{transform:rotate(-80deg)}
+.mv-disco .av-body{animation:avDiscoBody .9s cubic-bezier(.6,0,.4,1) infinite}
+.mv-disco .av-head{animation:avDiscoHead .9s cubic-bezier(.6,0,.4,1) infinite}
+.mv-disco .av-thL{animation:avDiscoKnee .9s ease-in-out infinite}
+@keyframes avDiscoR{0%,100%{transform:rotate(-140deg)}50%{transform:rotate(-30deg)}}
+@keyframes avDiscoBody{0%,100%{transform:rotate(-5deg) translateX(-6px)}50%{transform:rotate(5deg) translateX(6px)}}
+@keyframes avDiscoHead{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(6deg)}}
+@keyframes avDiscoKnee{0%,100%{transform:rotate(14deg)}50%{transform:rotate(0deg)}}
+/* Roboter: abgehackte Bewegungen */
+.mv-robot .av-uaL{animation:avRobL 2s steps(1) infinite}.mv-robot .av-uaR{animation:avRobR 2s steps(1) infinite}
+.mv-robot .av-faL{animation:avRobFL 2s steps(1) infinite}.mv-robot .av-faR{animation:avRobFR 2s steps(1) infinite}
+.mv-robot .av-head{animation:avRobH 2s steps(1) infinite}.mv-robot .av-body{animation:avRobB 2s steps(1) infinite}
+@keyframes avRobL{0%{transform:rotate(66deg)}25%{transform:rotate(-24deg)}50%{transform:rotate(66deg)}75%{transform:rotate(156deg)}}
+@keyframes avRobR{0%{transform:rotate(24deg)}25%{transform:rotate(-66deg)}50%{transform:rotate(-156deg)}75%{transform:rotate(-66deg)}}
+@keyframes avRobFL{0%{transform:rotate(-90deg)}25%{transform:rotate(0deg)}50%{transform:rotate(90deg)}75%{transform:rotate(-90deg)}}
+@keyframes avRobFR{0%{transform:rotate(0deg)}25%{transform:rotate(90deg)}50%{transform:rotate(-90deg)}75%{transform:rotate(0deg)}}
+@keyframes avRobH{0%{transform:rotate(-10deg)}25%{transform:rotate(0deg)}50%{transform:rotate(10deg)}75%{transform:rotate(0deg) translateY(-4px)}}
+@keyframes avRobB{0%{transform:translateY(0)}25%{transform:translateY(3px)}50%{transform:translateY(0)}75%{transform:translateY(3px)}}
+/* Hampelmann */
+.mv-jack .av-body{animation:avJump .45s ease-in-out infinite alternate}
+.mv-jack .av-uaL{animation:avJackL .45s ease-in-out infinite alternate}.mv-jack .av-uaR{animation:avJackR .45s ease-in-out infinite alternate}
+.mv-jack .av-thL{animation:avJackTL .45s ease-in-out infinite alternate}.mv-jack .av-thR{animation:avJackTR .45s ease-in-out infinite alternate}
+@keyframes avJackL{from{transform:rotate(0deg)}to{transform:rotate(120deg)}}@keyframes avJackR{from{transform:rotate(0deg)}to{transform:rotate(-120deg)}}
+@keyframes avJackTL{from{transform:rotate(0deg)}to{transform:rotate(16deg)}}@keyframes avJackTR{from{transform:rotate(0deg)}to{transform:rotate(-16deg)}}
+/* Drehung (flach gedreht wie eine Pirouette) */
+.mv-spin .av-body{animation:avSpin 1.2s cubic-bezier(.5,0,.5,1) infinite}
+.mv-spin .av-uaL{transform:rotate(60deg)}.mv-spin .av-uaR{transform:rotate(-60deg)}
+@keyframes avSpin{0%{transform:scaleX(1)}25%{transform:scaleX(.08)}50%{transform:scaleX(-1)}75%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
+/* Seithüpfer */
+.mv-hop .av-body{animation:avHop 1.2s ease-in-out infinite}
+.mv-hop .av-uaL{animation:avHopL 1.2s ease-in-out infinite}.mv-hop .av-uaR{animation:avHopR 1.2s ease-in-out infinite}
+.mv-hop .av-snL,.mv-hop .av-snR{animation:avHopK 1.2s ease-in-out infinite}
+@keyframes avHop{0%,100%{transform:translate(-18px,0)}25%{transform:translate(0,-20px)}50%{transform:translate(18px,0)}75%{transform:translate(0,-20px)}}
+@keyframes avHopL{0%,50%,100%{transform:rotate(10deg)}25%,75%{transform:rotate(80deg)}}@keyframes avHopR{0%,50%,100%{transform:rotate(-10deg)}25%,75%{transform:rotate(-80deg)}}
+@keyframes avHopK{0%,50%,100%{transform:rotate(0)}25%,75%{transform:rotate(0) translateY(-3px)}}
+/* Gleiten (Moonwalk-artig) */
+.mv-glide .av-body{animation:avGlide 2.4s linear infinite}
+.mv-glide .av-thL{animation:avGlideL .6s ease-in-out infinite alternate}.mv-glide .av-thR{animation:avGlideR .6s ease-in-out infinite alternate}
+.mv-glide .av-uaL{animation:avGlideAL .6s ease-in-out infinite alternate}.mv-glide .av-uaR{animation:avGlideAR .6s ease-in-out infinite alternate}
+.mv-glide .av-head{animation:avNod .6s ease-in-out infinite}
+@keyframes avGlide{0%{transform:translateX(26px)}50%{transform:translateX(-26px)}100%{transform:translateX(26px)}}
+@keyframes avGlideL{from{transform:rotate(8deg) translateY(-3px)}to{transform:rotate(-4deg)}}@keyframes avGlideR{from{transform:rotate(4deg)}to{transform:rotate(-8deg) translateY(-3px)}}
+@keyframes avGlideAL{from{transform:rotate(-20deg)}to{transform:rotate(25deg)}}@keyframes avGlideAR{from{transform:rotate(-25deg)}to{transform:rotate(20deg)}}
+`;
+  function css() { if (!document.getElementById("avcss")) { const s = document.createElement("style"); s.id = "avcss"; s.textContent = CSS; document.head.append(s); } }
+
+  /* Tanz-Choreografie: Abfolge einzelner Moves (Dauer in ms) */
+  const ROUTINE = [["disco", 2700], ["robot", 2000], ["jack", 1800], ["spin", 2400], ["hop", 2400], ["glide", 2400], ["dance", 1600], ["cheer", 1650]];
+  const MOVES = ["idle", "wave", "dance", "cheer", "cool", "disco", "robot", "jack", "spin", "hop", "glide"];
+  function setMove(el, mv) { const s = el && (el.tagName === "svg" ? el : el.querySelector(".avsvg")); if (!s) return; MOVES.forEach(m => s.classList.remove("mv-" + m)); s.classList.add("mv-" + mv); }
+  function dance(el, onEnd, steps = ROUTINE) {
+    let i = 0, t = null, stopped = false;
+    const next = () => { if (stopped) return; if (i >= steps.length) { setMove(el, "idle"); if (onEnd) onEnd(); return; } const [mv, ms] = steps[i++]; setMove(el, mv); t = setTimeout(next, ms); };
+    next();
+    return () => { stopped = true; clearTimeout(t); setMove(el, "idle"); };
+  }
+  return { svg, css, dance, setMove, ROUTINE, HAIR, EYES, MOUTH, EXTRAS, SKINS, HAIRCOLORS, shade };
+})();
+
+/* =====================================================================
+   QUIZZLYBOARD – Alleinspiel: Profile, Sterne-Topf, Avatar-Raum mit Shop, Sicherungscode
+   Sterne gibt es nur für NEUE Bestwerte (pro Spiel und Klasse höchstens 3).
+   Alles liegt nur im Browser (localStorage, Schlüssel qb_av) – nichts geht an einen Server.
+   ACHTUNG: AVCAT nur HINTEN ergänzen (die Position steckt im Sicherungscode)!
+   ===================================================================== */
+const AV_SLOTS = ["hat", "eyewear", "neck", "back", "top", "bottom", "shoes", "held", "move"];
+const AVCAT = [];
+const avc = (slot, id, name, price, o) => AVCAT.push(Object.assign({ id: slot + "_" + id, slot, name, price }, o));
+/* Kopfbedeckungen */
+avc("hat", "cap_blau", "Cap blau", 0, { cut: "cap", color: "#2563eb" });
+avc("hat", "cap_rot", "Cap rot", 1, { cut: "cap", color: "#dc2626" });
+avc("hat", "capback_gruen", "Cap rückwärts", 2, { cut: "capback", color: "#16a34a" });
+avc("hat", "muetze_lila", "Bommelmütze lila", 2, { cut: "muetze", color: "#a855f7" });
+avc("hat", "muetze_rot", "Bommelmütze rot", 2, { cut: "muetze", color: "#ef4444" });
+avc("hat", "stirnband", "Stirnband", 1, { cut: "stirnband", color: "#16a34a" });
+avc("hat", "katzenohren", "Katzenohren", 3, { cut: "katzenohren", color: "#f9a8d4" });
+avc("hat", "kopfhoerer", "Kopfhörer", 3, { cut: "kopfhoerer", color: "#ef4444" });
+avc("hat", "party", "Partyhut", 2, { cut: "party", color: "#ec4899" });
+avc("hat", "cowboy", "Cowboyhut", 3, { cut: "cowboy", color: "#a16207" });
+avc("hat", "pirat", "Piratenhut", 4, { cut: "pirat", color: "#111827" });
+avc("hat", "zauberhut", "Zauberhut", 4, { cut: "zauberhut", color: "#4338ca" });
+avc("hat", "helm", "Ritterhelm", 4, { cut: "helm", color: "#94a3b8" });
+avc("hat", "krone", "Krone", 5, { cut: "krone" });
+/* Brillen */
+avc("eyewear", "sonnenbrille", "Sonnenbrille", 2, { cut: "sonnenbrille", color: "#111827" });
+avc("eyewear", "rund", "Runde Brille", 2, { cut: "rund", color: "#111827" });
+avc("eyewear", "herz", "Herzbrille", 3, { cut: "herz", color: "#ec4899" });
+avc("eyewear", "stern", "Sternbrille", 3, { cut: "stern", color: "#facc15" });
+avc("eyewear", "ski", "Skibrille", 3, { cut: "ski", color: "#f97316" });
+/* Hals */
+avc("neck", "schal_rot", "Schal rot", 1, { cut: "schal", color: "#ef4444" });
+avc("neck", "schal_gelb", "Schal gelb", 1, { cut: "schal", color: "#facc15" });
+avc("neck", "fliege", "Fliege", 2, { cut: "fliege", color: "#dc2626" });
+avc("neck", "krawatte", "Krawatte", 2, { cut: "krawatte", color: "#7c3aed" });
+avc("neck", "halstuch", "Halstuch", 2, { cut: "halstuch", color: "#dc2626" });
+avc("neck", "kette", "Goldkette", 4, { cut: "kette" });
+/* Rücken */
+avc("back", "rucksack", "Rucksack", 2, { cut: "rucksack", color: "#facc15" });
+avc("back", "umhang_rot", "Umhang rot", 3, { cut: "umhang", color: "#b91c1c" });
+avc("back", "umhang_blau", "Umhang blau", 3, { cut: "umhang", color: "#1d4ed8" });
+avc("back", "engel", "Engelsflügel", 5, { cut: "engel" });
+avc("back", "fee", "Feenflügel", 5, { cut: "fee", color: "#a5f3fc" });
+avc("back", "jetpack", "Jetpack", 5, { cut: "jetpack" });
+/* Oberteile */
+avc("top", "tshirt_weiss", "T-Shirt weiß", 0, { cut: "tshirt", color: "#f8fafc" });
+avc("top", "tshirt_blau", "T-Shirt blau", 0, { cut: "tshirt", color: "#3b82f6" });
+avc("top", "tshirt_stern", "T-Shirt mit Stern", 1, { cut: "tshirt", color: "#dc2626", print: "stern" });
+avc("top", "tshirt_quizzly", "Quizzly-Shirt", 2, { cut: "tshirt", color: "#facc15", print: "quizzly" });
+avc("top", "tshirt_herz", "T-Shirt mit Herz", 1, { cut: "tshirt", color: "#06b6d4", print: "herz" });
+avc("top", "tshirt_regenbogen", "Regenbogen-Shirt", 3, { cut: "tshirt", color: "#f8fafc", print: "regenbogen" });
+avc("top", "tank_schwarz", "Top schwarz", 1, { cut: "tank", color: "#111827" });
+avc("top", "tank_pink", "Top pink", 1, { cut: "tank", color: "#ec4899" });
+avc("top", "pulli_streifen", "Ringelpulli", 2, { cut: "pulli", color: "#a855f7", print: "streifen", printColor: "#fde68a" });
+avc("top", "pulli_dino", "Dino-Pulli", 3, { cut: "pulli", color: "#fb923c", print: "dino", printColor: "#22c55e" });
+avc("top", "pulli_gruen", "Pulli grün", 1, { cut: "pulli", color: "#22c55e" });
+avc("top", "hoodie_blitz", "Blitz-Hoodie", 3, { cut: "hoodie", color: "#111827", print: "blitz" });
+avc("top", "hoodie_gruen", "Hoodie grün", 2, { cut: "hoodie", color: "#16a34a" });
+avc("top", "hoodie_pink", "Hoodie pink", 2, { cut: "hoodie", color: "#ec4899" });
+avc("top", "hemd_weiss", "Hemd weiß", 1, { cut: "hemd", color: "#f8fafc" });
+avc("top", "hemd_karo", "Karohemd", 2, { cut: "hemd", color: "#dc2626", pattern: "karo" });
+avc("top", "trikot_gruen", "Fußballtrikot grün", 2, { cut: "trikot", color: "#16a34a", num: 7 });
+avc("top", "trikot_blau", "Fußballtrikot blau", 2, { cut: "trikot", color: "#1d4ed8", num: 10 });
+avc("top", "kleid_punkte", "Punktekleid", 3, { cut: "kleid", color: "#f472b6", pattern: "punkte" });
+avc("top", "kleid_gelb", "Sommerkleid", 3, { cut: "kleid", color: "#facc15" });
+avc("top", "jacke_blau", "Jacke blau", 3, { cut: "jacke", color: "#0ea5e9", inner: "#fde68a" });
+avc("top", "jacke_schwarz", "Jacke schwarz", 3, { cut: "jacke", color: "#1f2937", inner: "#ef4444" });
+avc("top", "superheld_rot", "Superheld rot", 5, { cut: "superheld", color: "#dc2626", emblem: "#facc15" });
+avc("top", "superheld_blau", "Superheld blau", 5, { cut: "superheld", color: "#2563eb", emblem: "#f8fafc", belt: "#ef4444" });
+avc("top", "ruestung", "Ritterrüstung", 5, { cut: "ruestung", color: "#64748b" });
+/* Unterteile */
+avc("bottom", "jeans_blau", "Jeans blau", 0, { cut: "jeans", color: "#2563eb" });
+avc("bottom", "shorts_grau", "Shorts grau", 0, { cut: "shorts", color: "#6b7280" });
+avc("bottom", "rock_rot", "Rock rot", 0, { cut: "rock", color: "#dc2626" });
+avc("bottom", "jeans_schwarz", "Jeans schwarz", 1, { cut: "jeans", color: "#1f2937" });
+avc("bottom", "jogger_grau", "Jogginghose grau", 1, { cut: "jogger", color: "#6b7280" });
+avc("bottom", "jogger_schwarz", "Jogginghose schwarz", 1, { cut: "jogger", color: "#111827" });
+avc("bottom", "shorts_gelb", "Shorts gelb", 1, { cut: "shorts", color: "#f59e0b" });
+avc("bottom", "leggings_sterne", "Sternen-Leggings", 2, { cut: "leggings", color: "#7c3aed", pattern: "sterne" });
+avc("bottom", "leggings_pink", "Leggings pink", 1, { cut: "leggings", color: "#ec4899" });
+avc("bottom", "rock_karo", "Karorock", 2, { cut: "rock", color: "#1e293b", pattern: "karo" });
+avc("bottom", "rock_blau", "Rock blau", 1, { cut: "rock", color: "#2563eb" });
+avc("bottom", "tutu", "Tutu", 3, { cut: "tutu", color: "#f9a8d4" });
+avc("bottom", "latzhose", "Latzhose", 3, { cut: "latzhose", color: "#2563eb" });
+/* Schuhe */
+avc("shoes", "sneaker_weiss", "Sneaker weiß", 0, { cut: "sneaker", color: "#f8fafc" });
+avc("shoes", "sneaker_rot", "Sneaker rot", 0, { cut: "sneaker", color: "#ef4444" });
+avc("shoes", "sneaker_gruen", "Sneaker grün", 1, { cut: "sneaker", color: "#22c55e" });
+avc("shoes", "sneaker_schwarz", "Sneaker schwarz", 1, { cut: "sneaker", color: "#111827" });
+avc("shoes", "hightop_lila", "High-Tops lila", 2, { cut: "hightop", color: "#7c3aed" });
+avc("shoes", "hightop_rot", "High-Tops rot", 2, { cut: "hightop", color: "#dc2626" });
+avc("shoes", "stiefel_braun", "Stiefel braun", 2, { cut: "stiefel", color: "#7c2d12" });
+avc("shoes", "stiefel_schwarz", "Stiefel schwarz", 2, { cut: "stiefel", color: "#111827" });
+avc("shoes", "gummistiefel", "Gummistiefel", 2, { cut: "gummistiefel", color: "#facc15" });
+avc("shoes", "sandale", "Sandalen", 1, { cut: "sandale", color: "#f59e0b" });
+avc("shoes", "ballerina", "Ballerinas", 2, { cut: "ballerina", color: "#f472b6" });
+/* In der Hand */
+avc("held", "eis", "Eis", 1, { cut: "eis" });
+avc("held", "ballon_rot", "Ballon rot", 1, { cut: "ballon", color: "#ef4444" });
+avc("held", "ballon_gruen", "Ballon grün", 1, { cut: "ballon", color: "#22c55e" });
+avc("held", "lolli", "Lolli", 1, { cut: "lolli", color: "#ec4899" });
+avc("held", "blume", "Blume", 2, { cut: "blume", color: "#f472b6" });
+avc("held", "buch", "Buch", 2, { cut: "buch", color: "#2563eb" });
+avc("held", "ball", "Fußball", 2, { cut: "ball" });
+avc("held", "teddy", "Teddy", 3, { cut: "teddy" });
+avc("held", "mikrofon", "Mikrofon", 3, { cut: "mikrofon" });
+avc("held", "schirm", "Regenschirm", 3, { cut: "schirm", color: "#ec4899" });
+avc("held", "fahne", "Fahne", 3, { cut: "fahne", color: "#22c55e" });
+avc("held", "schwert", "Holzschwert", 4, { cut: "schwert" });
+avc("held", "zauberstab", "Zauberstab", 5, { cut: "zauberstab" });
+/* Bewegungen (Sieges-Move nach gewonnenen Runden) */
+avc("move", "jubeln", "Jubeln", 0, { cut: "cheer" });
+avc("move", "winken", "Winken", 0, { cut: "wave" });
+avc("move", "cool", "Cool nicken", 1, { cut: "cool" });
+avc("move", "groove", "Groove", 2, { cut: "dance" });
+avc("move", "hampelmann", "Hampelmann", 2, { cut: "jack" });
+avc("move", "seithuepfer", "Seithüpfer", 2, { cut: "hop" });
+avc("move", "disco", "Disco", 3, { cut: "disco" });
+avc("move", "roboter", "Roboter", 3, { cut: "robot" });
+avc("move", "drehung", "Pirouette", 3, { cut: "spin" });
+avc("move", "gleiten", "Gleiten", 4, { cut: "glide" });
+avc("move", "party", "Tanz-Party (alle Moves)", 6, { cut: "party" });
+/* Saison: Weihnachten (sichtbar 15.11.–10.1.; gekaufte Sachen bleiben für immer) */
+const XM = { season: "weihnachten" };
+avc("hat", "weihnachtsmuetze", "Weihnachtsmütze", 2, Object.assign({ cut: "weihnachtsmuetze", color: "#dc2626" }, XM));
+avc("hat", "elfenmuetze", "Elfenmütze", 2, Object.assign({ cut: "elfenmuetze", color: "#16a34a" }, XM));
+avc("hat", "geweih", "Rentier-Geweih", 3, Object.assign({ cut: "geweih" }, XM));
+avc("eyewear", "flocke", "Schneeflocken-Brille", 2, Object.assign({ cut: "flocke", color: "#93c5fd" }, XM));
+avc("neck", "lichterkette", "Lichterkette", 3, Object.assign({ cut: "lichterkette" }, XM));
+avc("neck", "ringelschal", "Ringelschal", 1, Object.assign({ cut: "ringelschal", color: "#dc2626" }, XM));
+avc("top", "pulli_flocke", "Schneeflocken-Pulli", 2, Object.assign({ cut: "pulli", color: "#dc2626", print: "schneeflocke" }, XM));
+avc("top", "pulli_baum", "Tannenbaum-Pulli", 2, Object.assign({ cut: "pulli", color: "#16a34a", print: "baum" }, XM));
+avc("top", "pulli_rentier", "Rentier-Pulli", 3, Object.assign({ cut: "pulli", color: "#7c2d12", print: "rentier" }, XM));
+avc("top", "elf", "Elfenkostüm", 4, Object.assign({ cut: "elf", color: "#16a34a" }, XM));
+avc("bottom", "ringelleggings", "Ringel-Leggings", 2, Object.assign({ cut: "leggings", color: "#dc2626", pattern: "ringel" }, XM));
+avc("shoes", "elfenschuhe", "Elfenschuhe", 3, Object.assign({ cut: "elfenschuh", color: "#16a34a" }, XM));
+avc("held", "zuckerstange", "Zuckerstange", 1, Object.assign({ cut: "zuckerstange" }, XM));
+avc("held", "geschenk", "Geschenk", 2, Object.assign({ cut: "geschenk", color: "#ef4444" }, XM));
+avc("held", "lebkuchen", "Lebkuchenmann", 2, Object.assign({ cut: "lebkuchen" }, XM));
+avc("held", "schneeball", "Schneeball", 1, Object.assign({ cut: "schneeball" }, XM));
+const avItem = id => AVCAT.find(x => x.id === id);
+/* Saison läuft gerade? */
+function avSeasonOn(season, d = new Date()) {
+  const m = d.getMonth(), day = d.getDate();
+  if (season === "weihnachten") return (m === 10 && day >= 15) || m === 11 || (m === 0 && day <= 10);
+  return false;
+}
+/* Sieges-Move eines Profils (Standard: Jubeln) */
+const avWinMove = look => { const it = avItem((look.items || {}).move); return it ? it.cut : "cheer"; };
+function avPlayMove(el, cut, loop) {
+  if (cut === "party") return AV.dance(el, loop ? () => avPlayMove(el, cut, loop) : null);
+  AV.setMove(el, cut); return () => AV.setMove(el, "idle");
+}
+
+/* Kategorien im Avatar-Raum (nur Emojis bis Unicode 12) */
+const AV_TABS = [
+  { key: "haut", ico: "🧑", t: "Haut" }, { key: "frisur", ico: "💇", t: "Frisur" }, { key: "gesicht", ico: "🙂", t: "Gesicht" },
+  { key: "hat", ico: "🎩", t: "Kopf", slots: ["hat"] }, { key: "acc", ico: "🕶️", t: "Accessoires", slots: ["eyewear", "neck", "back"] },
+  { key: "top", ico: "👕", t: "Oberteile", slots: ["top"] }, { key: "bottom", ico: "👖", t: "Unterteile", slots: ["bottom"] },
+  { key: "shoes", ico: "👟", t: "Schuhe", slots: ["shoes"] }, { key: "held", ico: "🎈", t: "In der Hand", slots: ["held"] },
+  { key: "moves", ico: "💃", t: "Bewegungen", slots: ["move"] }, { key: "saison", ico: "🎄", t: "Weihnachten" }
+];
+const AV_SLOTNAME = { hat: "Kopfbedeckung", eyewear: "Brillen", neck: "Am Hals", back: "Auf dem Rücken", top: "Oberteil", bottom: "Unterteil", shoes: "Schuhe", held: "In der Hand", move: "Sieges-Move" };
+const AV_HAIRS = ["kurz", "scheitel", "stachel", "locken", "afro", "lang", "bob", "zopf", "zoepfe", "dutt", "irokese", "glatze"];
+const AV_EYES = ["rund", "froh", "keck", "muede", "sterne", "herz"];
+const AV_MOUTHS = ["laecheln", "grinsen", "schmunzeln", "staunen", "zunge", "zahnluecke"];
+const AV_EXTRAS = ["keine", "baeckchen", "sommersprossen", "pflaster", "sternchen", "schnurrbart"];
+
+/* ---------- Speicher: Profile ---------- */
+const AVS = (() => {
+  const KEY = "qb_av", MAX = 30;
+  let D = null;
+  const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const defaultLook = () => ({ skin: AV.SKINS[rnd(8)][0], hair: "kurz", hairColor: "#5b3a1e", eyes: "rund", mouth: "laecheln", extra: "keine", items: {} });
+  const fresh = name => ({ id: rid(), name, stars: 0, got: {}, best: {}, owned: [], look: defaultLook() });
+  function load() {
+    if (D) return D;
+    D = store.get(KEY, null);
+    if (!D || !Array.isArray(D.list)) D = { v: 1, cur: null, list: [] };
+    if (!D.list.length) {
+      // erstes Profil übernimmt bisherige Rekorde – die Sterne daraus kommen gleich in den Topf
+      const p = fresh("Ich"), old = store.get("qb_solo_best", {});
+      p.best = old; Object.keys(old).forEach(k => { p.got[k] = old[k].stars || 0; p.stars += p.got[k]; });
+      D.list.push(p); D.cur = p.id; save();
+    }
+    if (!D.list.some(p => p.id === D.cur)) D.cur = D.list[0].id;
+    return D;
+  }
+  function save() { store.set(KEY, D); }
+  const cur = () => { load(); return D.list.find(p => p.id === D.cur); };
+  const list = () => load().list;
+  function add(name) { load(); if (D.list.length >= MAX) return null; const p = fresh(name); D.list.push(p); D.cur = p.id; save(); return p; }
+  function select(id) { load(); D.cur = id; save(); }
+  function remove(id) { load(); if (D.list.length <= 1) return; D.list = D.list.filter(p => p.id !== id); if (D.cur === id) D.cur = D.list[0].id; save(); }
+  /* Ende einer Alleinspiel-Runde: Rekord speichern, Sterne nur für neue Bestwerte */
+  const DAILY = 5;
+  function finish(key, stars, rec) {
+    const p = cur(), prev = p.got[key] || 0, gain = Math.max(0, stars - prev);
+    if (gain) { p.got[key] = stars; p.stars += gain; }
+    if (rec) p.best[key] = rec;
+    // Fleißstern: 3-Sterne-Runde ohne neuen Bestwert → +1, höchstens 5 pro Tag
+    let fleiss = 0, today = new Date().toISOString().slice(0, 10);
+    if (!p.daily || p.daily.d !== today) p.daily = { d: today, n: 0 };
+    if (stars === 3 && !gain) { if (p.daily.n < DAILY) { p.daily.n++; p.stars++; fleiss = 1; } }
+    save(); return { gain, fleiss, daily: p.daily.n, dailyMax: DAILY, full: stars === 3 && !gain && !fleiss };
+  }
+  /* Avatar-Daten → Zeichen-Daten für AV.svg */
+  /* nur bekannte Werte zulassen (Daten aus dem Browser-Speicher oder einem Code nie ungeprüft ins SVG) */
+  function avLook(look) {
+    look = look || {};
+    const items = {};
+    Object.entries(look.items || {}).forEach(([s, id]) => { const it = avItem(id); if (it && it.slot === s) items[s] = it; });
+    const pick = (v, list, d) => list.includes(v) ? v : d;
+    return {
+      skin: pick(look.skin, AV.SKINS.map(x => x[0]), AV.SKINS[1][0]), hair: pick(look.hair, AV_HAIRS, "kurz"),
+      hairColor: pick(look.hairColor, AV.HAIRCOLORS.map(x => x[0]), "#5b3a1e"), eyes: pick(look.eyes, AV_EYES, "rund"),
+      mouth: pick(look.mouth, AV_MOUTHS, "laecheln"), extra: pick(look.extra, AV_EXTRAS, "keine"), items
+    };
+  }
+  return { load, save, cur, list, add, select, remove, finish, avLook, fresh, MAX, raw: () => load() };
+})();
+const soloBestOf = () => AVS.cur().best;
+
+/* ---------- Sicherungscode (kurz, ohne Server) ---------- */
+const AVCODE = (() => {
+  const ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // ohne 0/O/1/I – gut abzuschreiben
+  const NAMECH = " abcdefghijklmnopqrstuvwxyzäöüß-0123456789";
+  function encode(p) {
+    const bits = [];
+    const put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+    const nm = [...p.name.toLowerCase()].filter(c => NAMECH.includes(c)).slice(0, 14);
+    put(2, 4); put(nm.length, 4); nm.forEach(c => put(NAMECH.indexOf(c), 6));
+    put(Math.min(1023, p.stars), 10);
+    const L = p.look;
+    put(Math.max(0, AV.SKINS.findIndex(s => s[0] === L.skin)), 4); put(Math.max(0, AV_HAIRS.indexOf(L.hair)), 4);
+    put(Math.max(0, AV.HAIRCOLORS.findIndex(s => s[0] === L.hairColor)), 4);
+    put(Math.max(0, AV_EYES.indexOf(L.eyes)), 3); put(Math.max(0, AV_MOUTHS.indexOf(L.mouth)), 3); put(Math.max(0, AV_EXTRAS.indexOf(L.extra)), 3);
+    AV_SLOTS.forEach(s => { const i = AVCAT.findIndex(x => x.id === (L.items || {})[s]); put(i + 1, 8); });
+    const own = p.owned.map(id => AVCAT.findIndex(x => x.id === id)).filter(i => i >= 0).slice(0, 255);
+    put(own.length, 8); own.forEach(i => put(i, 8));
+    while (bits.length % 5) bits.push(0);
+    let sum = 0; for (let i = 0; i < bits.length; i += 5) sum = (sum * 7 + parseInt(bits.slice(i, i + 5).join(""), 2) + 1) % 1024;
+    put(sum, 10);
+    let out = ""; for (let i = 0; i < bits.length; i += 5) out += ABC[parseInt(bits.slice(i, i + 5).join(""), 2)];
+    return "QZ-" + out.match(/.{1,4}/g).join("-");
+  }
+  function decode(code) {
+    const s = String(code).toUpperCase().replace(/^QZ/, "").replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/I/g, "1");
+    const bits = [];
+    for (const ch of s) { const v = ABC.indexOf(ch); if (v < 0) return null; for (let i = 4; i >= 0; i--) bits.push((v >> i) & 1); }
+    if (bits.length < 60) return null;
+    const body = bits.slice(0, bits.length - 10), chk = parseInt(bits.slice(-10).join(""), 2);
+    let sum = 0; for (let i = 0; i < body.length; i += 5) sum = (sum * 7 + parseInt(body.slice(i, i + 5).join(""), 2) + 1) % 1024;
+    if (sum !== chk) return null;
+    let pos = 0; const get = n => { let v = 0; for (let i = 0; i < n; i++) v = v * 2 + (body[pos++] || 0); return v; };
+    if (get(4) !== 2) return null;
+    const n = get(4); let name = ""; for (let i = 0; i < n; i++) name += NAMECH[get(6)] || "";
+    name = name.trim().replace(/(^|[ -])(\S)/g, (m, a, b) => a + b.toUpperCase()) || "Ich";
+    const stars = get(10);
+    const look = { skin: (AV.SKINS[get(4)] || AV.SKINS[0])[0], hair: AV_HAIRS[get(4)] || "kurz", hairColor: (AV.HAIRCOLORS[get(4)] || AV.HAIRCOLORS[2])[0],
+      eyes: AV_EYES[get(3)] || "rund", mouth: AV_MOUTHS[get(3)] || "laecheln", extra: AV_EXTRAS[get(3)] || "keine", items: {} };
+    AV_SLOTS.forEach(s => { const i = get(8) - 1; if (i >= 0 && AVCAT[i] && AVCAT[i].slot === s) look.items[s] = AVCAT[i].id; });
+    const owned = []; const k = get(8); for (let i = 0; i < k; i++) { const it = AVCAT[get(8)]; if (it) owned.push(it.id); }
+    return { name, stars, look, owned };
+  }
+  return { encode, decode };
+})();
+
+/* ---------- Sterne-Topf (SVG) ---------- */
+function potSvg(n) {
+  const shown = Math.min(5, Math.ceil(n / 4));
+  const pos = [[44, 26, 0], [30, 30, -20], [58, 30, 18], [37, 18, -8], [52, 17, 10]];
+  const stars = pos.slice(0, shown).map(([x, y, r]) => `<path transform='translate(${x} ${y}) rotate(${r}) scale(.9)' d='M0,-11 l3,7 8,1 -6,5 2,8 -7,-4 -7,4 2,-8 -6,-5 8,-1z' fill='#facc15' stroke='#92400e' stroke-width='1.6' stroke-linejoin='round'/>`).join("");
+  return `<svg viewBox='0 0 88 84' aria-hidden='true'>${stars}<path d='M14,38 H74 L68,74 Q44,84 20,74 Z' fill='#d97706' stroke='#78350f' stroke-width='2.4' stroke-linejoin='round'/><rect x='10' y='32' width='68' height='10' rx='5' fill='#f59e0b' stroke='#78350f' stroke-width='2.4'/><path d='M26,50 Q44,56 62,50' fill='none' stroke='#fde68a' stroke-width='3' opacity='.6' stroke-linecap='round'/></svg>`;
+}
+function avPot(p, small) {
+  return h("div", { class: "avpot" + (small ? " small" : ""), title: "Dein Sterne-Topf" }, svgEl(potSvg(p.stars), "potimg"), h("b", { class: "potn" }, String(p.stars)), h("small", null, "Sterne"));
+}
+
+/* ---------- Oben rechts im Alleinspiel: kleiner Sterne-Topf + „Mein Avatar“ ---------- */
+function avTopBits() {
+  AV.css();
+  const p = AVS.cur();
+  const face = h("span", { class: "avface" }); face.innerHTML = AV.svg(AVS.avLook(p.look), { cls: "still", viewBox: "44 30 152 130" });
+  return [
+    h("button", { class: "btn small avtoppot", title: p.name + ": " + p.stars + " Sterne im Topf", onclick: () => { ac(); avatarRoom(); } }, svgEl(potSvg(p.stars), "potmini"), h("b", null, String(p.stars))),
+    h("button", { class: "btn small avtopbtn", title: "Mein Avatar (" + p.name + ")", onclick: () => { ac(); avatarRoom(); } }, face, h("span", { class: "tml" }, " Mein Avatar"))
+  ];
+}
+
+/* ---------- Profile verwalten (Fenster) ---------- */
+function avProfiles(onChange) {
+  AV.css();
+  const box = h("div", { class: "sheet avprof" });
+  let mode = null; // "neu" | {rename:id}
+  function draw() {
+    const D = AVS.raw(), msg = h("div", { class: "duomsg" });
+    const nameForm = (val, ok) => {
+      const inp = h("input", { type: "text", class: "duoin", maxlength: 14, value: val || "", placeholder: "Name", autocomplete: "off", style: "--c:#facc15", onkeydown: e => { if (e.key === "Enter") go(); } });
+      function go() { const n = inp.value.trim().replace(/\s+/g, " "); if (!n) { msg.textContent = "Bitte gib einen Namen ein."; return; } if (nameBad(n)) { msg.textContent = "Dieser Name geht leider nicht. Denk dir bitte einen netten Namen aus!"; inp.classList.add("bad"); sfx.bad(); return; } ok(n); }
+      setTimeout(() => inp.focus(), 30);
+      return h("div", { class: "avnewp" }, inp, h("button", { class: "btn green", onclick: go }, "✔ Fertig"), h("button", { class: "btn ghost small", onclick: () => { mode = null; draw(); } }, "Abbrechen"), msg);
+    };
+    rc(box, h("button", { class: "qx", "aria-label": "Schließen", onclick: () => { closeOverlay(); if (onChange) onChange(); } }, "✕"),
+      h("h3", null, "👥 Wer spielt?"),
+      h("p", { class: "hintline" }, "Jedes Kind hat seinen eigenen Topf, Avatar und Rekorde – nur auf diesem Gerät."),
+      h("div", { class: "avplist" }, D.list.map(p => {
+        const fig = h("div", { class: "avpfig" }); fig.innerHTML = AV.svg(AVS.avLook(p.look), { cls: "still", viewBox: "20 -30 200 340" });
+        const isCur = p.id === D.cur;
+        if (mode && mode.rename === p.id) return h("div", { class: "avpcard on" }, fig, nameForm(p.name, n => { p.name = n; AVS.save(); mode = null; draw(); }));
+        return h("div", { class: "avpcard" + (isCur ? " on" : "") },
+          h("button", { class: "avpsel", onclick: () => { AVS.select(p.id); sfx.tick(); closeOverlay(); if (onChange) onChange(); } }, fig, h("b", null, p.name), h("small", null, "⭐ " + p.stars)),
+          h("div", { class: "avpact" },
+            h("button", { class: "btn ghost small", title: "Umbenennen", onclick: () => { mode = { rename: p.id }; draw(); } }, "✏️"),
+            D.list.length > 1 ? h("button", { class: "btn ghost small", title: "Löschen", onclick: () => {
+              if (mode && mode.del === p.id) { AVS.remove(p.id); mode = null; draw(); } else { mode = { del: p.id }; draw(); } } }, mode && mode.del === p.id ? "Wirklich löschen?" : "🗑") : null));
+      })),
+      mode === "neu" ? nameForm("", n => { AVS.add(n); mode = null; sfx.tada(); closeOverlay(); if (onChange) onChange(); })
+        : D.list.length < AVS.MAX ? h("button", { class: "btn green", onclick: () => { mode = "neu"; draw(); } }, "➕ Neues Profil") : h("p", { class: "hintline" }, "Es sind schon 30 Profile angelegt."));
+  }
+  draw(); openOverlay(box);
+}
+
+/* ---------- Sicherungscode (Fenster) ---------- */
+function avBackup(onDone) {
+  const p = AVS.cur(), code = AVCODE.encode(p), msg = h("div", { class: "duomsg" });
+  const inp = h("input", { type: "text", class: "duoin avcodein", placeholder: "QZ-…", autocomplete: "off", spellcheck: "false", style: "--c:#38bdf8" });
+  const box = h("div", { class: "sheet avbackup" },
+    h("button", { class: "qx", "aria-label": "Schließen", onclick: closeOverlay }, "✕"),
+    h("h3", null, "💾 Sicherungscode"),
+    h("p", null, "Schreib dir diesen Code auf oder mach ein Foto. Damit kannst du deine Sterne, deinen Avatar und deine Sachen später oder auf einem anderen Gerät zurückholen."),
+    h("div", { class: "avcode" }, code),
+    h("div", { class: "row" }, h("button", { class: "btn ghost small", onclick: () => { try { navigator.clipboard.writeText(code); msg.textContent = "Kopiert!"; msg.style.color = "#86efac"; } catch (e) {} } }, "📋 Kopieren")),
+    h("hr"),
+    h("p", null, h("b", null, "Code eingeben:"), " Holt den Avatar als neues Profil auf dieses Gerät."),
+    inp,
+    h("div", { class: "row" }, h("button", { class: "btn green", onclick: () => {
+      const d = AVCODE.decode(inp.value);
+      if (!d) { msg.style.color = ""; msg.textContent = "Dieser Code stimmt leider nicht. Prüf bitte jedes Zeichen."; sfx.bad(); return; }
+      const np = AVS.add(d.name); if (!np) { msg.style.color = ""; msg.textContent = "Es sind schon 30 Profile angelegt."; return; }
+      np.stars = d.stars; np.look = d.look; np.owned = d.owned; AVS.save();
+      sfx.tada(); confetti(); closeOverlay(); if (onDone) onDone();
+    } }, "✔ Zurückholen")), msg);
+  openOverlay(box);
+}
+
+/* ---------- gemeinsame Shop-Bausteine ---------- */
+const AV_VB = { hat: "30 -50 180 200", eyewear: "40 30 160 110", neck: "50 110 140 110", back: "-10 60 260 240", top: "36 118 168 140", bottom: "34 190 172 112", shoes: "52 236 136 56", held: "40 -80 200 400", move: "10 -40 220 360", face: "40 30 160 120", hair: "20 -40 200 200", full: "10 -40 220 360" };
+function avTile(look, vb, label, badge, on, onclick, cls = "", move = null) {
+  const fig = h("div", { class: "avtfig" });
+  fig.innerHTML = AV.svg(AVS.avLook(look), { cls: move ? "mv-" + (move === "party" ? "dance" : move) : "still", viewBox: vb });
+  return h("button", { class: "avtile" + (on ? " on" : "") + cls, onclick, title: label }, fig, h("span", { class: "avtl" }, label), badge ? h("span", { class: "avtb" }, badge) : null);
+}
+const avWith = (base, mod) => { const l = JSON.parse(JSON.stringify(base)); l.items = l.items || {}; mod(l); return l; };
+/* Teile eines Platzes, die gerade angezeigt werden: normale + laufende Saison + bereits besessene Saisonteile */
+const avItemsFor = (slot, owner) => AVCAT.filter(x => x.slot === slot && (!x.season || avSeasonOn(x.season) || owner.owned.includes(x.id)));
+
+/* ---------- Avatar-Raum mit Shop ---------- */
+function avatarRoom(tab0) {
+  AV.css();
+  const view = h("div", { class: "avroom" });
+  show(view, "avatar", 0); hideScore();
+  let tab = tab0 || store.get("qb_av_tab", "top"), stopMove = null, idleT = null;
+  const p = AVS.cur();
+  const stage = h("button", { class: "avbig", title: "Antippen: Sieges-Move", onclick: () => showMove() }), potBox = h("div", { class: "avpotbox" }), msg = h("div", { class: "avmsg" });
+  const tabsEl = h("div", { class: "avtabs" }), panel = h("div", { class: "avpanel" });
+  function drawStage() { stage.innerHTML = AV.svg(AVS.avLook(p.look), { cls: "mv-idle" }); potBox.replaceChildren(avPot(p)); }
+  function showMove() {
+    if (stopMove) stopMove();
+    const cut = avWinMove(p.look), stop = avPlayMove(stage, cut, false);
+    const t = setTimeout(() => { if (stop) stop(); stopMove = null; }, cut === "party" ? 16000 : 3200);
+    stopMove = () => { clearTimeout(t); if (stop) stop(); };
+  }
+  const tick = () => { showMove(); idleT = setTimeout(tick, 9000); };
+  idleT = setTimeout(tick, 2500);
+  cleanup = () => { $("#score").style.display = ""; clearTimeout(idleT); if (stopMove) stopMove(); };
+  const set = (mod, celebrate) => { mod(p.look); AVS.save(); drawStage(); drawPanel(); if (celebrate) showMove(); else sfx.tick(); };
+  const swatch = (c, on, onclick, title) => h("button", { class: "avsw" + (on ? " on" : "") + (c === "rainbow" ? " rb" : ""), style: c === "rainbow" ? "" : "--s:" + c, title, "aria-label": title, onclick });
+  function itemTiles(slot, list) {
+    const items = list || avItemsFor(slot, p), curId = (p.look.items || {})[slot];
+    const tiles = items.map(it => {
+      const own = it.price === 0 || p.owned.includes(it.id), on = curId === it.id || (slot === "move" && !curId && it.id === "move_jubeln");
+      const badge = on ? "✓ an" : own ? (it.price === 0 ? "gratis" : "✓ deins") : "⭐ " + it.price;
+      return avTile(avWith(p.look, l => { l.items[slot] = it.id; }), AV_VB[slot], it.name, badge, on, () => pick(it), own ? "" : " buy", slot === "move" ? it.cut : null);
+    });
+    if (slot === "move" || list) return tiles;
+    return [avTile(avWith(p.look, l => { delete l.items[slot]; }), AV_VB[slot], slot === "top" || slot === "bottom" ? "Nur Unterwäsche" : "Nichts", null, !curId, () => set(l => { delete l.items[slot]; })), ...tiles];
+  }
+  function pick(it) {
+    const own = it.price === 0 || p.owned.includes(it.id);
+    if (own) { msg.replaceChildren(); return set(l => { if (l.items[it.slot] === it.id && it.slot !== "move") delete l.items[it.slot]; else l.items[it.slot] = it.id; }, it.slot === "move"); }
+    if (p.stars < it.price) {
+      sfx.bad();
+      msg.replaceChildren(h("div", { class: "avask no" }, h("b", null, it.name + " kostet ⭐ " + it.price + "."), h("span", null, `Dir fehlen noch ${it.price - p.stars} ${it.price - p.stars === 1 ? "Stern" : "Sterne"} – spiel ein paar Runden!`), h("button", { class: "btn ghost small", onclick: () => msg.replaceChildren() }, "OK")));
+      return;
+    }
+    sfx.tick();
+    msg.replaceChildren(h("div", { class: "avask" }, h("b", null, it.name + " für ⭐ " + it.price + " kaufen?"),
+      h("button", { class: "btn green", onclick: () => { p.stars -= it.price; p.owned.push(it.id); msg.replaceChildren(); sfx.tada(); set(l => { l.items[it.slot] = it.id; }, true); } }, "⭐ Kaufen"),
+      h("button", { class: "btn ghost small", onclick: () => msg.replaceChildren() }, "Lieber nicht")));
+  }
+  const sec = (title, kids, cls = "avgrid") => [h("div", { class: "avsec" }, title), h("div", { class: cls }, kids)];
+  function drawPanel() {
+    store.set("qb_av_tab", tab);
+    const tabs = avSeasonOn("weihnachten") ? [AV_TABS.find(t => t.key === "saison"), ...AV_TABS.filter(t => t.key !== "saison")] : AV_TABS; // Saison nach vorne
+    rc(tabsEl, tabs.map(t => h("button", { class: "avtab" + (t.key === tab ? " on" : "") + (t.key === "saison" ? " season" : ""), onclick: () => { tab = t.key; msg.replaceChildren(); drawPanel(); sfx.tick(); } }, h("span", null, t.ico), h("small", null, t.t))));
+    const L = p.look;
+    let content = [];
+    if (tab === "haut") content = [...sec("Hautfarbe", AV.SKINS.slice(0, 8).map(([c, n]) => swatch(c, L.skin === c, () => set(l => { l.skin = c; }), n)), "avsws"),
+      ...sec("Fantasie-Farben", AV.SKINS.slice(8).map(([c, n]) => swatch(c, L.skin === c, () => set(l => { l.skin = c; }), n)), "avsws")];
+    if (tab === "frisur") content = [...sec("Frisur", AV_HAIRS.map(hs => avTile(avWith(L, l => { l.hair = hs; }), AV_VB.hair, { kurz: "Kurz", scheitel: "Scheitel", stachel: "Stachelig", locken: "Locken", afro: "Afro", lang: "Lang", bob: "Bob", zopf: "Zopf", zoepfe: "Zöpfe", dutt: "Dutt", irokese: "Irokese", glatze: "Glatze" }[hs], null, L.hair === hs, () => set(l => { l.hair = hs; })))),
+      ...sec("Haarfarbe", AV.HAIRCOLORS.map(([c, n]) => swatch(c, L.hairColor === c, () => set(l => { l.hairColor = c; }), n)), "avsws")];
+    if (tab === "gesicht") content = [...sec("Augen", AV_EYES.map(e => avTile(avWith(L, l => { l.eyes = e; }), AV_VB.face, { rund: "Rund", froh: "Fröhlich", keck: "Frech", muede: "Müde", sterne: "Sterne", herz: "Herzen" }[e], null, L.eyes === e, () => set(l => { l.eyes = e; })))),
+      ...sec("Mund", AV_MOUTHS.map(m => avTile(avWith(L, l => { l.mouth = m; }), AV_VB.face, { laecheln: "Lächeln", grinsen: "Grinsen", schmunzeln: "Schmunzeln", staunen: "Staunen", zunge: "Zunge", zahnluecke: "Zahnlücke" }[m], null, L.mouth === m, () => set(l => { l.mouth = m; })))),
+      ...sec("Extras", AV_EXTRAS.map(x => avTile(avWith(L, l => { l.extra = x; }), AV_VB.face, { keine: "Keine", baeckchen: "Bäckchen", sommersprossen: "Sommersprossen", pflaster: "Pflaster", sternchen: "Stern", schnurrbart: "Schnurrbart" }[x], null, L.extra === x, () => set(l => { l.extra = x; }))))];
+    if (tab === "moves") content.push(h("p", { class: "hintline" }, "Dein Sieges-Move: So tanzt dein Avatar, wenn du eine Runde gewinnst."));
+    if (tab === "saison") {
+      if (!avSeasonOn("weihnachten")) content = [h("p", { class: "hintline avseasonoff" }, "Gerade gibt es keine Saison-Sachen. Schau bald wieder vorbei – Gekauftes findest du in den anderen Bereichen.")];
+      else { content.push(h("p", { class: "hintline" }, "🎄 Nur in der Weihnachtszeit – was du kaufst, bleibt für immer!"));
+        AV_SLOTS.forEach(sl => { const its = AVCAT.filter(x => x.slot === sl && x.season === "weihnachten"); if (its.length) content.push(...sec(AV_SLOTNAME[sl], itemTiles(sl, its))); }); }
+    }
+    const T = AV_TABS.find(t => t.key === tab);
+    if (T && T.slots) T.slots.forEach(sl => content.push(...sec(AV_SLOTNAME[sl], itemTiles(sl))));
+    if (tab === "top" && L.items && L.items.top && (avItem(L.items.top) || {}).cut === "kleid") content.unshift(h("p", { class: "hintline" }, "Ein Kleid ersetzt das Unterteil."));
+    rc(panel, content);
+  }
+  const others = AVS.list().filter(q => q.id !== p.id);
+  rc(view,
+    h("div", { class: "avleft" }, h("div", { class: "avname" }, p.name), stage, potBox),
+    h("div", { class: "avright" }, tabsEl, msg, panel),
+    h("div", { class: "avfoot" },
+      h("button", { class: "btn green", onclick: () => home() }, "🎮 Zu den Spielen"),
+      others.length ? h("button", { class: "btn ghost small", onclick: () => avVisitList() }, "🏠 Besuchen & schenken") : null,
+      h("button", { class: "btn ghost small", onclick: () => avProfiles(() => avatarRoom(tab)) }, "👥 Profil wechseln"),
+      h("button", { class: "btn ghost small", onclick: () => avBackup(() => avatarRoom(tab)) }, "💾 Sicherungscode")));
+  drawStage(); drawPanel();
+  // Geschenke von anderen Profilen zeigen
+  if (p.gifts && p.gifts.length) {
+    const g = p.gifts.splice(0); AVS.save();
+    msg.replaceChildren(h("div", { class: "avask gift" }, h("b", null, "🎁 Geschenke für dich!"),
+      h("span", null, g.map(x => x.stars ? `${x.from}: ⭐ ${x.stars}` : `${x.from}: ${(avItem(x.item) || {}).name || "?"}`).join(" · ")),
+      h("button", { class: "btn green", onclick: () => msg.replaceChildren() }, "Danke!")));
+    setTimeout(() => { sfx.tada(); confetti(30); }, 300);
+  }
+}
+
+/* ---------- Besuchen & schenken ---------- */
+function avVisitList() {
+  AV.css();
+  const me = AVS.cur(), view = h("div", { class: "home avvisit" });
+  show(view, "avatar", 0); hideScore();
+  rc(view, h("h2", { class: "avvh" }, "🏠 Wen möchtest du besuchen?"),
+    h("div", { class: "avvgrid" }, AVS.list().filter(q => q.id !== me.id).map(q => {
+      const fig = h("div", { class: "avvfig" }); fig.innerHTML = AV.svg(AVS.avLook(q.look), { cls: "mv-idle" });
+      return h("button", { class: "avvcard", onclick: () => avVisit(q.id) }, fig, h("b", null, q.name), h("small", null, "⭐ " + q.stars));
+    })),
+    h("div", { class: "row" }, h("button", { class: "btn ghost", onclick: () => avatarRoom() }, "⬅ Zurück zu meinem Avatar")));
+}
+function avVisit(id) {
+  AV.css();
+  const me = AVS.cur(), fr = AVS.list().find(q => q.id === id);
+  if (!fr) return avVisitList();
+  const view = h("div", { class: "avroom avvisitroom" });
+  show(view, "avatar", 0); hideScore();
+  let tab = "hat", amount = 1, stop = null;
+  const stage = h("div", { class: "avbig" }), msg = h("div", { class: "avmsg" }), tabsEl = h("div", { class: "avtabs" }), panel = h("div", { class: "avpanel" });
+  const myStars = h("b", null, "⭐ " + me.stars);
+  function drawStage() { stage.innerHTML = AV.svg(AVS.avLook(fr.look), { cls: "mv-idle" }); if (stop) stop(); stop = avPlayMove(stage, avWinMove(fr.look), true); }
+  cleanup = () => { $("#score").style.display = ""; if (stop) stop(); };
+  const gift = g => { fr.gifts = fr.gifts || []; fr.gifts.push(Object.assign({ from: me.name }, g)); };
+  function giftStars() {
+    const n = Math.min(amount, me.stars);
+    if (n < 1) { sfx.bad(); msg.replaceChildren(h("div", { class: "avask no" }, "Du hast gerade keine Sterne zum Verschenken.")); return; }
+    me.stars -= n; fr.stars += n; gift({ stars: n }); AVS.save(); sfx.tada(); confetti(20);
+    myStars.textContent = "⭐ " + me.stars; frStars.textContent = "⭐ " + fr.stars;
+    msg.replaceChildren(h("div", { class: "avask gift" }, h("b", null, `Du hast ${fr.name} ${n} ${n === 1 ? "Stern" : "Sterne"} geschenkt!`)));
+    amount = 1; amtEl.textContent = "1";
+  }
+  const frStars = h("small", null, "⭐ " + fr.stars), amtEl = h("b", { class: "avamt" }, "1");
+  const giftTabs = (avSeasonOn("weihnachten") ? [AV_TABS.find(t => t.key === "saison"), ...AV_TABS.filter(t => t.key !== "saison")] : AV_TABS).filter(t => t.slots || (t.key === "saison" && avSeasonOn("weihnachten")));
+  function drawPanel() {
+    rc(tabsEl, giftTabs.map(t => h("button", { class: "avtab" + (t.key === tab ? " on" : ""), onclick: () => { tab = t.key; msg.replaceChildren(); drawPanel(); } }, h("span", null, t.ico), h("small", null, t.t))));
+    const T = AV_TABS.find(t => t.key === tab), out = [h("p", { class: "hintline" }, `Kauf ${fr.name} etwas mit deinen Sternen – es landet in ${fr.name}s Kleiderschrank.`)];
+    const slots = T.slots || AV_SLOTS;
+    slots.forEach(sl => {
+      const its = AVCAT.filter(x => x.slot === sl && x.price > 0 && !fr.owned.includes(x.id) && (tab === "saison" ? x.season === "weihnachten" && avSeasonOn(x.season) : (!x.season || avSeasonOn(x.season))));
+      if (!its.length) return;
+      out.push(h("div", { class: "avsec" }, AV_SLOTNAME[sl]), h("div", { class: "avgrid" }, its.map(it => avTile(avWith(fr.look, l => { l.items[sl] = it.id; }), AV_VB[sl], it.name, "⭐ " + it.price, false, () => buyFor(it), " buy", sl === "move" ? it.cut : null))));
+    });
+    if (out.length === 1) out.push(h("p", { class: "hintline" }, `${fr.name} hat hier schon alles!`));
+    rc(panel, out);
+  }
+  function buyFor(it) {
+    if (me.stars < it.price) { sfx.bad(); msg.replaceChildren(h("div", { class: "avask no" }, h("b", null, it.name + " kostet ⭐ " + it.price + "."), h("span", null, "Dafür hast du gerade nicht genug Sterne."))); return; }
+    msg.replaceChildren(h("div", { class: "avask" }, h("b", null, `${it.name} für ⭐ ${it.price} an ${fr.name} verschenken?`),
+      h("button", { class: "btn green", onclick: () => {
+        me.stars -= it.price; fr.owned.push(it.id); gift({ item: it.id }); AVS.save(); sfx.tada(); confetti(25);
+        myStars.textContent = "⭐ " + me.stars; msg.replaceChildren(h("div", { class: "avask gift" }, h("b", null, `🎁 ${fr.name} bekommt: ${it.name}!`))); drawPanel();
+      } }, "🎁 Verschenken"), h("button", { class: "btn ghost small", onclick: () => msg.replaceChildren() }, "Lieber nicht")));
+  }
+  rc(view,
+    h("div", { class: "avleft" }, h("div", { class: "avname" }, "Zu Besuch bei ", h("b", null, fr.name)), stage, frStars,
+      h("div", { class: "avgiftstars" }, h("span", null, "Sterne schenken:"),
+        h("button", { class: "btn ghost small", onclick: () => { amount = Math.max(1, amount - 1); amtEl.textContent = amount; } }, "−"), amtEl,
+        h("button", { class: "btn ghost small", onclick: () => { amount = Math.min(Math.max(1, me.stars), amount + 1); amtEl.textContent = amount; } }, "+"),
+        h("button", { class: "btn green", onclick: giftStars }, "⭐ Schenken"))),
+    h("div", { class: "avright" }, h("div", { class: "avmine" }, "Deine Sterne: ", myStars), tabsEl, msg, panel),
+    h("div", { class: "avfoot" }, h("button", { class: "btn ghost", onclick: () => avVisitList() }, "🏠 Jemand anderen besuchen"), h("button", { class: "btn green", onclick: () => avatarRoom() }, "⬅ Zurück zu meinem Avatar")));
+  drawStage(); drawPanel();
 }
 
 /* =====================================================================
