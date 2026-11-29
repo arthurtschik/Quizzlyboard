@@ -11933,7 +11933,9 @@ const AV = (() => {
     },
     afro: {
       back: c => `<g fill='${col(c)}' ${st}>` + [[52, 96, 22], [48, 66, 24], [66, 40, 26], [96, 24, 28], [130, 20, 28], [162, 32, 27], [186, 58, 24], [192, 90, 22]].map(([x, y, r]) => `<circle cx='${x}' cy='${y}' r='${r}'/>`).join("") + `</g><ellipse cx='120' cy='60' rx='70' ry='44' fill='${col(c)}'/>`,
-      front: c => P("M58,86 C62,62 92,56 120,58 C148,56 178,62 182,86 C170,74 150,70 120,70 C90,70 70,74 58,86 Z", c)
+      front: c => P("M58,86 C62,62 92,56 120,58 C148,56 178,62 182,86 C170,74 150,70 120,70 C90,70 70,74 58,86 Z", c),
+      // unter einem Hut: Locken quellen seitlich unter der Krempe hervor
+      capped: c => `<g fill='${col(c)}' ${st}>` + [[50, 84, 16], [44, 106, 15], [52, 126, 12], [190, 84, 16], [196, 106, 15], [188, 126, 12]].map(([x, y, r]) => `<circle cx='${x}' cy='${y}' r='${r}'/>`).join("") + `</g>`
     },
     lang: {
       back: c => P("M56,90 C48,150 58,196 76,206 L164,206 C182,196 192,150 184,90 Z", shade(c, -0.12)),
@@ -12156,17 +12158,17 @@ const AV = (() => {
   /* ---------- In der Hand (rechte Hand) ---------- */
   function heldSvg(t, x, y) {
     const c = t.color;
-    if (["teddy", "ball", "buch", "eis"].includes(t.cut)) x += 9; // Geschenk, Lebkuchen, Schneeball verschieben sich selbst
+    
     switch (t.cut) {
-      case "eis": return `<g transform='translate(${x - 2} ${y - 4}) rotate(-14)'><path d='M-8,0 L8,0 L0,26 Z' fill='#e0a25a' ${st}/><circle cx='-3' cy='-6' r='9' fill='#f9a8d4' ${st}/><circle cx='5' cy='-10' r='8' fill='#fde68a' ${st}/></g>`;
+      case "eis": return `<g transform='translate(${x + 2} ${y - 6}) rotate(10)'><path d='M-8,0 L8,0 L0,26 Z' fill='#e0a25a' ${st}/><circle cx='-3' cy='-6' r='9' fill='#f9a8d4' ${st}/><circle cx='5' cy='-10' r='8' fill='#fde68a' ${st}/></g>`;
       case "ballon": return `<path d='M${x},${y - 6} C${x + 6},${y - 40} ${x - 8},${y - 70} ${x + 4},${y - 96}' fill='none' stroke='${OUT}' stroke-width='1.6'/><ellipse cx='${x + 4}' cy='${y - 116}' rx='17' ry='21' fill='${c || "#ef4444"}' ${st}/><path d='M${x - 4},${y - 126} q4,-6 10,-4' stroke='#fff' stroke-width='3' fill='none' opacity='.7' stroke-linecap='round'/>`;
-      case "zauberstab": return `<g transform='translate(${x} ${y}) rotate(-35)'><rect x='-3' y='-44' width='6' height='50' rx='2' fill='#1f2937' ${st}/><rect x='-3' y='-44' width='6' height='8' fill='#fff'/><g class='sparkle'>${STAR(0, -56, 0.9, "#facc15")}</g></g>`;
-      case "lolli": return `<g transform='translate(${x} ${y}) rotate(-20)'><rect x='-2' y='-40' width='4' height='44' fill='#f4f1ea' ${st1}/><circle cx='0' cy='-52' r='16' fill='${c || "#ec4899"}' ${st}/><path d='M0,-52 m-10,0 a10,10 0 1 1 10,10 a6,6 0 1 1 -6,-6' fill='none' stroke='#fff' stroke-width='3'/></g>`;
-      case "blume": return `<g transform='translate(${x} ${y}) rotate(-15)'><path d='M0,4 C2,-20 -2,-30 0,-44' stroke='#16a34a' stroke-width='3' fill='none'/><path d='M0,-24 q10,-8 14,0 q-8,6 -14,0' fill='#22c55e' ${st1}/>` + [0, 72, 144, 216, 288].map(a => `<ellipse transform='rotate(${a} 0 -50)' cx='0' cy='-59' rx='5' ry='8' fill='${c || "#f472b6"}' ${st1}/>`).join("") + `<circle cx='0' cy='-50' r='5' fill='#facc15' ${st1}/></g>`;
-      case "mikrofon": return `<g transform='translate(${x} ${y}) rotate(-25)'><rect x='-4' y='-30' width='8' height='34' rx='3' fill='#1f2937' ${st}/><circle cx='0' cy='-38' r='10' fill='#94a3b8' ${st}/><path d='M-7,-42 h14 M-8,-36 h16' stroke='#64748b' stroke-width='1.6'/></g>`;
-      case "schwert": return `<g transform='translate(${x} ${y}) rotate(-30)'><rect x='-4' y='-4' width='8' height='14' rx='2' fill='#7c2d12' ${st}/><rect x='-13' y='-8' width='26' height='6' rx='2' fill='#b45309' ${st}/><path d='M-5,-8 L-5,-70 L0,-80 L5,-70 L5,-8 Z' fill='#d6b07a' ${st}/></g>`;
-      case "teddy": return `<g transform='translate(${x + 6} ${y - 6})'><circle cx='-10' cy='-26' r='5' fill='#b45309' ${st1}/><circle cx='10' cy='-26' r='5' fill='#b45309' ${st1}/><circle cx='0' cy='-18' r='12' fill='#d97706' ${st}/><ellipse cx='0' cy='4' rx='12' ry='14' fill='#d97706' ${st}/><circle cx='-4' cy='-19' r='1.6' fill='${OUT}'/><circle cx='4' cy='-19' r='1.6' fill='${OUT}'/><ellipse cx='0' cy='-13' rx='4' ry='3' fill='#fde68a'/></g>`;
-      case "ball": return `<g transform='translate(${x + 4} ${y - 14})'><circle r='15' fill='#fff' ${st}/><path d='M0,-6 l6,4 -2,7 h-8 l-2,-7 z' fill='${OUT}'/><path d='M0,-6 V-15 M6,-2 L14,-5 M4,5 L9,12 M-4,5 L-9,12 M-6,-2 L-14,-5' stroke='${OUT}' stroke-width='1.4'/></g>`;
+      case "zauberstab": return `<g transform='translate(${x} ${y}) rotate(18)'><rect x='-3' y='-44' width='6' height='50' rx='2' fill='#1f2937' ${st}/><rect x='-3' y='-44' width='6' height='8' fill='#fff'/><g class='sparkle'>${STAR(0, -56, 0.9, "#facc15")}</g></g>`;
+      case "lolli": return `<g transform='translate(${x} ${y}) rotate(10)'><rect x='-2' y='-40' width='4' height='44' fill='#f4f1ea' ${st1}/><circle cx='0' cy='-52' r='16' fill='${c || "#ec4899"}' ${st}/><path d='M0,-52 m-10,0 a10,10 0 1 1 10,10 a6,6 0 1 1 -6,-6' fill='none' stroke='#fff' stroke-width='3'/></g>`;
+      case "blume": return `<g transform='translate(${x} ${y}) rotate(8)'><path d='M0,4 C2,-20 -2,-30 0,-44' stroke='#16a34a' stroke-width='3' fill='none'/><path d='M0,-24 q10,-8 14,0 q-8,6 -14,0' fill='#22c55e' ${st1}/>` + [0, 72, 144, 216, 288].map(a => `<ellipse transform='rotate(${a} 0 -50)' cx='0' cy='-59' rx='5' ry='8' fill='${c || "#f472b6"}' ${st1}/>`).join("") + `<circle cx='0' cy='-50' r='5' fill='#facc15' ${st1}/></g>`;
+      case "mikrofon": return `<g transform='translate(${x} ${y}) rotate(-18)'><rect x='-4' y='-30' width='8' height='34' rx='3' fill='#1f2937' ${st}/><circle cx='0' cy='-38' r='10' fill='#94a3b8' ${st}/><path d='M-7,-42 h14 M-8,-36 h16' stroke='#64748b' stroke-width='1.6'/></g>`;
+      case "schwert": return `<g transform='translate(${x} ${y}) rotate(20)'><rect x='-4' y='-4' width='8' height='14' rx='2' fill='#7c2d12' ${st}/><rect x='-13' y='-8' width='26' height='6' rx='2' fill='#b45309' ${st}/><path d='M-5,-8 L-5,-70 L0,-80 L5,-70 L5,-8 Z' fill='#d6b07a' ${st}/></g>`;
+      case "teddy": return `<g transform='translate(${x + 4} ${y - 4})'><circle cx='-10' cy='-26' r='5' fill='#b45309' ${st1}/><circle cx='10' cy='-26' r='5' fill='#b45309' ${st1}/><circle cx='0' cy='-18' r='12' fill='#d97706' ${st}/><ellipse cx='0' cy='4' rx='12' ry='14' fill='#d97706' ${st}/><circle cx='-4' cy='-19' r='1.6' fill='${OUT}'/><circle cx='4' cy='-19' r='1.6' fill='${OUT}'/><ellipse cx='0' cy='-13' rx='4' ry='3' fill='#fde68a'/></g>`;
+      case "ball": return `<g transform='translate(${x + 2} ${y - 16})'><circle r='15' fill='#fff' ${st}/><path d='M0,-6 l6,4 -2,7 h-8 l-2,-7 z' fill='${OUT}'/><path d='M0,-6 V-15 M6,-2 L14,-5 M4,5 L9,12 M-4,5 L-9,12 M-6,-2 L-14,-5' stroke='${OUT}' stroke-width='1.4'/></g>`;
       case "buch": return `<g transform='translate(${x + 4} ${y - 10}) rotate(8)'><rect x='-14' y='-18' width='28' height='34' rx='2' fill='${c || "#2563eb"}' ${st}/><rect x='-10' y='-18' width='3' height='34' fill='${shade(c || "#2563eb", -0.25)}'/>${STAR(3, -2, 0.55, "#facc15")}</g>`;
       case "schirm": return `<g transform='translate(${x} ${y})'><path d='M0,4 V-70' stroke='${OUT}' stroke-width='3'/><path d='M0,4 q0,8 -8,8' fill='none' stroke='${OUT}' stroke-width='3' stroke-linecap='round'/><path d='M-46,-66 C-40,-104 40,-104 46,-66 C36,-74 24,-74 15,-66 C6,-74 -6,-74 -15,-66 C-24,-74 -36,-74 -46,-66 Z' fill='${c || "#ec4899"}' ${st}/></g>`;
       case "fahne": return `<g transform='translate(${x} ${y})'><path d='M0,6 V-90' stroke='#7c2d12' stroke-width='4'/><path d='M0,-90 C20,-100 36,-80 56,-88 L56,-58 C36,-50 20,-70 0,-60 Z' fill='${c || "#22c55e"}' ${st}/>${STAR(28, -74, 0.6, "#facc15")}</g>`;
@@ -12178,6 +12180,17 @@ const AV = (() => {
     return "";
   }
 
+  /* ---------- Hut-Regeln ----------
+     Bedeckende Hüte: Haare oberhalb der Krempe werden ausgeblendet (nur darunter schauen sie heraus).
+     Aufsitzende Hüte (Krone, Partyhut): sitzen oben AUF der Frisur – bei hohen Frisuren entsprechend höher. */
+  const HAT_COVER = { cap: 66, capback: 66, muetze: 76, zauberhut: 64, cowboy: 64, pirat: 60, helm: 80, weihnachtsmuetze: 70, elfenmuetze: 70 };
+  const HAT_ONTOP = { krone: 1, party: 1 };
+  const HAIR_TOP = { glatze: 38, kurz: 32, scheitel: 30, stachel: 16, locken: 24, afro: -8, lang: 32, bob: 32, zopf: 32, zoepfe: 32, dutt: 8, irokese: 2 };
+  /* ---------- Haltung beim Halten: [Oberarm, Unterarm] (Grad, rechter Arm; negativ = nach außen/oben).
+     Das gehaltene Teil wird gegengedreht und bleibt dadurch immer aufrecht. */
+  const HELD_POSE = { ballon: [-78, -8], fahne: [-58, -42], schirm: [-38, -82], zauberstab: [-52, -30], mikrofon: [-14, -98], lolli: [-34, -62], eis: [-30, -70],
+    blume: [-40, -46], schwert: [-58, -32], teddy: [-26, -52], ball: [-46, -22], buch: [-26, -56], zuckerstange: [-30, -42], geschenk: [-34, -46], lebkuchen: [-30, -56], schneeball: [-70, -44] };
+
   /* ---------- Zusammensetzen ---------- */
   let uid = 0;
   function svg(a, opts = {}) {
@@ -12186,6 +12199,10 @@ const AV = (() => {
     const bot = I.bottom && !(top && top.full) ? bottomSvg(I.bottom) : null;
     const bk = I.back ? backSvg(I.back) : { back: "", front: "" };
     const hair = HAIR[a.hair] || HAIR.kurz, hc = a.hairColor || "#5b3a1e";
+    const cover = I.hat ? HAT_COVER[I.hat.cut] : 0;
+    const hairWrap = svgStr => cover ? `<g clip-path='url(#avHC${cover})'>${svgStr}</g>` : svgStr;
+    const hatDy = I.hat && HAT_ONTOP[I.hat.cut] ? (HAIR_TOP[a.hair] ?? 32) - 32 : 0;
+    const hatSvgStr = I.hat ? (hatDy ? `<g transform='translate(0 ${hatDy})'>${hatSvg(I.hat)}</g>` : hatSvg(I.hat)) : "";
     const defaultShoe = s => { const [x] = HIP[s], dx = s === "L" ? -5 : 5; return `<ellipse cx='${x + dx}' cy='${FOOT_Y + 1}' rx='18' ry='9' fill='#2a2233' ${st}/><ellipse cx='${x + dx - 4}' cy='${FOOT_Y - 2}' rx='6' ry='2.5' fill='#fff' opacity='.25'/>`; };
     const leg = s => {
       const [x, y] = HIP[s];
@@ -12196,25 +12213,28 @@ const AV = (() => {
         + `${th}${under.th(s)}${bot ? bot["th" + s] : ""}</g>`;
     };
     const arm = s => {
-      const [x, y] = SH[s], L = s === "L", hy = y + UA + FA + 5;
+      const [x, y] = SH[s], L = s === "L", hy = y + UA + FA + 5, rest = L ? 24 : -24;
       const ua = P(limb(x, y, UA, 20), skin), fa = P(limb(x, y + UA, FA, 18), skin);
       const hand = `<circle cx='${x}' cy='${hy}' r='${HAND}' fill='${skin}' ${st}/><path d='M${x + (L ? 7 : -7)},${hy - 6} q${L ? 7 : -7},-3 ${L ? 6 : -6},5' fill='${skin}' ${st}/>`;
-      const held = !L && I.held ? heldSvg(I.held, x, hy) : "";
-      return `<g transform='rotate(${L ? 24 : -24} ${x} ${y})'><g class='av-ua${s}' style='transform-origin:${x}px ${y}px'>`
-        + `<g class='av-fa${s}' style='transform-origin:${x}px ${y + UA}px'>${fa}${top ? top["fa" + s] : ""}${held}${hand}</g>`
-        + `${ua}${top ? top["ua" + s] : ""}</g></g>`;
+      const pose = !L && I.held ? (HELD_POSE[I.held.cut] || [0, 0]) : [0, 0];
+      const held = !L && I.held ? `<g class='av-heldrot' style='--hr:${-(rest + pose[0] + pose[1])}deg;--hr0:${-rest}deg;transform-origin:${x}px ${hy}px'>${heldSvg(I.held, x, hy)}</g>` : "";
+      const P1 = pose[0] ? `<g class='av-pose' style='transform:rotate(${pose[0]}deg);transform-origin:${x}px ${y}px'>` : "<g>";
+      const P2 = pose[1] ? `<g class='av-pose' style='transform:rotate(${pose[1]}deg);transform-origin:${x}px ${y + UA}px'>` : "<g>";
+      return `<g transform='rotate(${rest} ${x} ${y})'>${P1}<g class='av-ua${s}' style='transform-origin:${x}px ${y}px'>`
+        + `${P2}<g class='av-fa${s}' style='transform-origin:${x}px ${y + UA}px'>${fa}${top ? top["fa" + s] : ""}${held}${hand}</g></g>`
+        + `${ua}${top ? top["ua" + s] : ""}</g></g></g>`;
     };
     const eyesSvg = (EYES[a.eyes] || EYES.rund)().replace(/VAR_SKIN/g, skin);
     const face = `<g class='eyes'>${eyesSvg}</g>` + (MOUTH[a.mouth] || MOUTH.laecheln) + (EXTRAS[a.extra] || "");
     const headFront = `<ellipse cx='${HEAD.x}' cy='${HEAD.y}' rx='${HEAD.rx}' ry='${HEAD.ry}' fill='${skin}' ${st}/><ellipse cx='120' cy='126' rx='50' ry='14' fill='${shade(skin, -0.06)}' opacity='.5'/>`
-      + face + hair.front(hc) + (I.eyewear ? eyewearSvg(I.eyewear) : "") + (I.hat ? hatSvg(I.hat) : "");
+      + face + (cover && hair.capped ? "" : hairWrap(hair.front(hc))) + (I.eyewear ? eyewearSvg(I.eyewear) : "") + hatSvgStr;
     const id = "av" + (++uid);
     return `<svg class='avsvg${opts.cls ? " " + opts.cls : ""}' viewBox='${opts.viewBox || "0 -40 240 360"}' aria-hidden='true'>`
-      + `<defs><clipPath id='avTorsoClip'><path d='${torsoPath(2)}'/></clipPath><linearGradient id='avRb' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ef4444'/><stop offset='.25' stop-color='#facc15'/><stop offset='.5' stop-color='#22c55e'/><stop offset='.75' stop-color='#3b82f6'/><stop offset='1' stop-color='#a855f7'/></linearGradient></defs>`
+      + `<defs><clipPath id='avTorsoClip'><path d='${torsoPath(2)}'/></clipPath>${cover ? `<clipPath id='avHC${cover}'><rect x='-200' y='${cover}' width='640' height='700'/></clipPath>` : ""}<linearGradient id='avRb' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ef4444'/><stop offset='.25' stop-color='#facc15'/><stop offset='.5' stop-color='#22c55e'/><stop offset='.75' stop-color='#3b82f6'/><stop offset='1' stop-color='#a855f7'/></linearGradient></defs>`
       + `<ellipse class='av-shadow' cx='120' cy='${FOOT_Y + 8}' rx='62' ry='8' fill='rgba(0,0,0,.25)'/>`
       + `<g class='av-body' style='transform-origin:120px 280px'>`
       + `<g class='av-backpack'>${bk.back}</g>`
-      + `<g class='av-head' style='transform-origin:120px 150px'>${hair.back(hc)}${top && top.back ? top.back : ""}</g>`
+      + `<g class='av-head' style='transform-origin:120px 150px'>${cover && hair.capped ? hair.capped(hc) : hairWrap(hair.back(hc))}${top && top.back ? top.back : ""}</g>`
       + leg("L") + leg("R") + arm("L") + arm("R")
       + `<g class='av-torso' style='transform-origin:120px 230px'>${P(torsoPath(), skin)}${under.torso()}${under.pelvis()}${bot ? bot.pelvis : ""}${top ? top.torso : ""}${bot ? bot.over + bot.skirt : ""}${top ? top.skirt : ""}${bk.front}${I.neck ? neckSvg(I.neck) : ""}</g>`
       + `<g class='av-head' style='transform-origin:120px 150px'>${headFront}</g>`
@@ -12234,6 +12254,11 @@ const AV = (() => {
 .avsvg .blink{animation:avTw 1.2s steps(1) infinite}.avsvg .blink.b1{animation-delay:-.4s}.avsvg .blink.b2{animation-delay:-.8s}
 @keyframes avTw{50%{opacity:.35}}
 .avsvg.still *,.avsvg.still{animation:none!important}
+.avsvg .av-heldrot{transform:rotate(var(--hr))}
+.avsvg .av-pose,.avsvg .av-heldrot{transition:transform .35s ease}
+/* beim Tanzen ist der Arm frei – das Teil hängt dann normal in der Hand */
+.avsvg[class*="mv-"]:not(.mv-idle) .av-pose{transform:none!important}
+.avsvg[class*="mv-"]:not(.mv-idle) .av-heldrot{transform:rotate(var(--hr0))!important}
 /* Ruhe */
 .mv-idle .av-body{animation:avBob 2.4s ease-in-out infinite}
 .mv-idle .av-head{animation:avHeadIdle 4.8s ease-in-out infinite}
