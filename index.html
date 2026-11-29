@@ -1152,6 +1152,29 @@ body.sek .game h2{font-weight:900}
 .avmine{font-weight:800;margin:0 0 6px 4px}
 .avvisitroom .avname b{color:#facc15}
 @media (max-width:520px){.avtopbtn .tml{display:none}}
+/* Anprobe */
+.avbig{position:relative}
+.avbig.trying::after{content:"👀 Anprobe";position:absolute;top:6px;left:50%;transform:translateX(-50%);padding:3px 12px;border-radius:99px;background:#0ea5e9;color:#fff;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.avtile.tried{border-color:#38bdf8;background:rgba(56,189,248,.18)}
+.avtile.tried .avtb{background:#0ea5e9;color:#fff}
+.avtry{background:rgba(56,189,248,.16);border-color:#38bdf8}
+.avtrylist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.avtrychip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-radius:99px;background:rgba(0,0,0,.3);font-weight:700;font-size:14px}
+.avtrybuy{border:0;border-radius:99px;padding:4px 10px;background:#22c55e;color:#06361a;font-weight:800;cursor:pointer}
+.avtrybuy:disabled{background:#475569;color:#cbd5e1;cursor:default}
+.avtryx{border:0;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;font-weight:800}
+.avtrysum{font-weight:800;color:#fde68a}
+/* Handy: Avatar bleibt beim Scrollen oben sichtbar, Anprobe-Leiste unten */
+@media (max-width:760px){
+  .avleft{position:sticky;top:-6px;z-index:4;background:linear-gradient(180deg,#2b2170,#231b5e);box-shadow:0 8px 18px rgba(0,0,0,.35);flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 10px;padding:6px 10px}
+  .avleft .avname{width:100%;text-align:center;font-size:18px}
+  .avbig{height:26vh;width:auto;aspect-ratio:.75;min-height:0}
+  .avpotbox{align-self:center}
+  .avleft .avmsg{width:100%}
+  .avleft .avask{margin:2px 0 0;padding:6px;gap:6px;font-size:14px}
+  .avtry{background:#173a5c}
+}
+@media (max-width:760px){.avleft .avtry > b{display:none}}
 
 </style>
 </head>
@@ -9260,7 +9283,7 @@ function legalPage(which) {
     H("3. Speicherung auf deinem Gerät (Local Storage)"),
     P("Damit Einstellungen erhalten bleiben, speichert Quizzlyboard folgende Angaben im lokalen Speicher deines Browsers (Local Storage bzw. Session Storage):"),
     UL(["Teamnamen und Punktestände", "Einstellungen (Lautstärke, Ton an/aus, Musik, Vorlesen, Start-Animation)", "Themenauswahl, Zeiten und Rekorde einzelner Spiele", "im Alleinspiel: Profilnamen, gesammelte Sterne, das Aussehen des Avatars und die erworbenen Sachen"]),
-    P("Der Sicherungscode im Avatar-Bereich enthält genau diese Angaben (Profilname, Sterne, Avatar). Er wird nur auf dem Bildschirm angezeigt und nirgendwohin übertragen. Tipp: Als Profilnamen reicht ein Vorname oder Spitzname."),
+    P("Der 8-stellige Sicherungscode im Avatar-Bereich enthält nur das Aussehen des Avatars und eine Sternezahl – keinen Namen. Er wird nur auf dem Bildschirm angezeigt und nirgendwohin übertragen. Tipp: Als Profilnamen reicht ein Vorname oder Spitzname."),
     P("Diese Daten verlassen dein Gerät nicht und werden nicht an uns oder Dritte übertragen. Die Speicherung ist für die von dir gewünschte Funktion technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit löschen, indem du die Websitedaten in deinem Browser entfernst oder im Spielmenü die Punkte zurücksetzt."),
     P(h("b", null, "Tipp für Lehrkräfte: "), "Verwende als Teamnamen bitte keine vollständigen Namen von Kindern."),
     H("4. Schriften, Töne und Sprachaufnahmen"),
@@ -12533,47 +12556,41 @@ const soloBestOf = () => AVS.cur().best;
 
 /* ---------- Sicherungscode (kurz, ohne Server) ---------- */
 const AVCODE = (() => {
+  /* 8 Zeichen (40 Bit): Aussehen (21 Bit) + Sterne-Wert (10 Bit) + Prüfsumme (9 Bit).
+     Gekaufte Sachen stecken als Sterne-Wert drin (Topf + Preis aller gekauften Teile):
+     beim Zurückholen gibt es diese Sterne zurück, damit kann man alles neu kaufen. */
   const ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // ohne 0/O/1/I – gut abzuschreiben
-  const NAMECH = " abcdefghijklmnopqrstuvwxyzäöüß-0123456789";
+  const KEY = 0x5A3C96F; // mischt die Bits, damit ähnliche Avatare nicht ähnliche Codes haben
+  const value = p => Math.min(1023, (p.stars || 0) + (p.owned || []).reduce((a, id) => a + ((avItem(id) || {}).price || 0), 0));
+  const chk = n => { let x = n >>> 0, c = 0; for (let i = 0; i < 4; i++) { c = (c * 31 + (x & 255) + 7) % 509; x >>>= 8; } return c; };
   function encode(p) {
-    const bits = [];
-    const put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
-    const nm = [...p.name.toLowerCase()].filter(c => NAMECH.includes(c)).slice(0, 14);
-    put(2, 4); put(nm.length, 4); nm.forEach(c => put(NAMECH.indexOf(c), 6));
-    put(Math.min(1023, p.stars), 10);
-    const L = p.look;
-    put(Math.max(0, AV.SKINS.findIndex(s => s[0] === L.skin)), 4); put(Math.max(0, AV_HAIRS.indexOf(L.hair)), 4);
-    put(Math.max(0, AV.HAIRCOLORS.findIndex(s => s[0] === L.hairColor)), 4);
-    put(Math.max(0, AV_EYES.indexOf(L.eyes)), 3); put(Math.max(0, AV_MOUTHS.indexOf(L.mouth)), 3); put(Math.max(0, AV_EXTRAS.indexOf(L.extra)), 3);
-    AV_SLOTS.forEach(s => { const i = AVCAT.findIndex(x => x.id === (L.items || {})[s]); put(i + 1, 8); });
-    const own = p.owned.map(id => AVCAT.findIndex(x => x.id === id)).filter(i => i >= 0).slice(0, 255);
-    put(own.length, 8); own.forEach(i => put(i, 8));
-    while (bits.length % 5) bits.push(0);
-    let sum = 0; for (let i = 0; i < bits.length; i += 5) sum = (sum * 7 + parseInt(bits.slice(i, i + 5).join(""), 2) + 1) % 1024;
-    put(sum, 10);
-    let out = ""; for (let i = 0; i < bits.length; i += 5) out += ABC[parseInt(bits.slice(i, i + 5).join(""), 2)];
-    return "QZ-" + out.match(/.{1,4}/g).join("-");
+    const L = p.look || {};
+    const ix = (list, v, d) => Math.max(0, list.indexOf(v)) || d;
+    let pay = Math.max(0, AV.SKINS.findIndex(x => x[0] === L.skin));
+    pay = pay * 16 + Math.max(0, AV_HAIRS.indexOf(L.hair));
+    pay = pay * 16 + Math.max(0, AV.HAIRCOLORS.findIndex(x => x[0] === L.hairColor));
+    pay = pay * 8 + Math.max(0, AV_EYES.indexOf(L.eyes));
+    pay = pay * 8 + Math.max(0, AV_MOUTHS.indexOf(L.mouth));
+    pay = pay * 8 + Math.max(0, AV_EXTRAS.indexOf(L.extra));
+    pay = pay * 1024 + value(p);                       // 31 Bit
+    const mixed = (pay ^ KEY) >>> 0, all = mixed * 512 + chk(pay); // 40 Bit
+    let out = "", n = all;
+    for (let i = 0; i < 8; i++) { out = ABC[n % 32] + out; n = Math.floor(n / 32); }
+    return out.slice(0, 4) + "-" + out.slice(4);
   }
   function decode(code) {
-    const s = String(code).toUpperCase().replace(/^QZ/, "").replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/I/g, "1");
-    const bits = [];
-    for (const ch of s) { const v = ABC.indexOf(ch); if (v < 0) return null; for (let i = 4; i >= 0; i--) bits.push((v >> i) & 1); }
-    if (bits.length < 60) return null;
-    const body = bits.slice(0, bits.length - 10), chk = parseInt(bits.slice(-10).join(""), 2);
-    let sum = 0; for (let i = 0; i < body.length; i += 5) sum = (sum * 7 + parseInt(body.slice(i, i + 5).join(""), 2) + 1) % 1024;
-    if (sum !== chk) return null;
-    let pos = 0; const get = n => { let v = 0; for (let i = 0; i < n; i++) v = v * 2 + (body[pos++] || 0); return v; };
-    if (get(4) !== 2) return null;
-    const n = get(4); let name = ""; for (let i = 0; i < n; i++) name += NAMECH[get(6)] || "";
-    name = name.trim().replace(/(^|[ -])(\S)/g, (m, a, b) => a + b.toUpperCase()) || "Ich";
-    const stars = get(10);
-    const look = { skin: (AV.SKINS[get(4)] || AV.SKINS[0])[0], hair: AV_HAIRS[get(4)] || "kurz", hairColor: (AV.HAIRCOLORS[get(4)] || AV.HAIRCOLORS[2])[0],
-      eyes: AV_EYES[get(3)] || "rund", mouth: AV_MOUTHS[get(3)] || "laecheln", extra: AV_EXTRAS[get(3)] || "keine", items: {} };
-    AV_SLOTS.forEach(s => { const i = get(8) - 1; if (i >= 0 && AVCAT[i] && AVCAT[i].slot === s) look.items[s] = AVCAT[i].id; });
-    const owned = []; const k = get(8); for (let i = 0; i < k; i++) { const it = AVCAT[get(8)]; if (it) owned.push(it.id); }
-    return { name, stars, look, owned };
+    const t = String(code).toUpperCase().replace(/O/g, "0").replace(/I/g, "1").replace(/[^0-9A-Z]/g, "");
+    if (t.length !== 8) return null;
+    let n = 0; for (const ch of t) { const v = ABC.indexOf(ch); if (v < 0) return null; n = n * 32 + v; }
+    const c = n % 512, pay = ((Math.floor(n / 512) ^ KEY) >>> 0);
+    if (pay >= 2 ** 31 || chk(pay) !== c) return null;
+    let x = pay; const stars = x % 1024; x = Math.floor(x / 1024);
+    const extra = x % 8; x = Math.floor(x / 8); const mouth = x % 8; x = Math.floor(x / 8); const eyes = x % 8; x = Math.floor(x / 8);
+    const hc = x % 16; x = Math.floor(x / 16); const hair = x % 16; x = Math.floor(x / 16); const skin = x;
+    if (!AV.SKINS[skin] || !AV_HAIRS[hair] || !AV.HAIRCOLORS[hc] || !AV_EYES[eyes] || !AV_MOUTHS[mouth] || !AV_EXTRAS[extra]) return null;
+    return { stars, look: { skin: AV.SKINS[skin][0], hair: AV_HAIRS[hair], hairColor: AV.HAIRCOLORS[hc][0], eyes: AV_EYES[eyes], mouth: AV_MOUTHS[mouth], extra: AV_EXTRAS[extra], items: {} } };
   }
-  return { encode, decode };
+  return { encode, decode, value };
 })();
 
 /* ---------- Sterne-Topf (SVG) ---------- */
@@ -12633,22 +12650,26 @@ function avProfiles(onChange) {
 
 /* ---------- Sicherungscode (Fenster) ---------- */
 function avBackup(onDone) {
-  const p = AVS.cur(), code = AVCODE.encode(p), msg = h("div", { class: "duomsg" });
-  const inp = h("input", { type: "text", class: "duoin avcodein", placeholder: "QZ-…", autocomplete: "off", spellcheck: "false", style: "--c:#38bdf8" });
+  const p = AVS.cur(), code = AVCODE.encode(p), worth = AVCODE.value(p), msg = h("div", { class: "duomsg" });
+  const inp = h("input", { type: "text", class: "duoin avcodein", placeholder: "ABCD-EFGH", maxlength: 9, autocomplete: "off", spellcheck: "false", style: "--c:#38bdf8" });
+  const nameIn = h("input", { type: "text", class: "duoin", placeholder: "Dein Name", maxlength: 14, autocomplete: "off", style: "--c:#facc15" });
   const box = h("div", { class: "sheet avbackup" },
     h("button", { class: "qx", "aria-label": "Schließen", onclick: closeOverlay }, "✕"),
     h("h3", null, "💾 Sicherungscode"),
-    h("p", null, "Schreib dir diesen Code auf oder mach ein Foto. Damit kannst du deine Sterne, deinen Avatar und deine Sachen später oder auf einem anderen Gerät zurückholen."),
+    h("p", null, "Schreib dir diesen Code auf. Damit holst du dein Aussehen und deine Sterne zurück – auch auf einem anderen Gerät."),
     h("div", { class: "avcode" }, code),
-    h("div", { class: "row" }, h("button", { class: "btn ghost small", onclick: () => { try { navigator.clipboard.writeText(code); msg.textContent = "Kopiert!"; msg.style.color = "#86efac"; } catch (e) {} } }, "📋 Kopieren")),
+    h("p", { class: "hintline" }, `Im Code stecken ⭐ ${worth}: deine Sterne im Topf plus der Wert deiner gekauften Sachen. Beim Zurückholen bekommst du sie als Sterne und kannst alles neu kaufen.`),
     h("hr"),
     h("p", null, h("b", null, "Code eingeben:"), " Holt den Avatar als neues Profil auf dieses Gerät."),
-    inp,
+    nameIn, inp,
     h("div", { class: "row" }, h("button", { class: "btn green", onclick: () => {
-      const d = AVCODE.decode(inp.value);
-      if (!d) { msg.style.color = ""; msg.textContent = "Dieser Code stimmt leider nicht. Prüf bitte jedes Zeichen."; sfx.bad(); return; }
-      const np = AVS.add(d.name); if (!np) { msg.style.color = ""; msg.textContent = "Es sind schon 30 Profile angelegt."; return; }
-      np.stars = d.stars; np.look = d.look; np.owned = d.owned; AVS.save();
+      const d = AVCODE.decode(inp.value), nm = nameIn.value.trim().replace(/\s+/g, " ");
+      msg.style.color = "";
+      if (!nm) { msg.textContent = "Bitte gib deinen Namen ein."; nameIn.focus(); return; }
+      if (nameBad(nm)) { msg.textContent = "Dieser Name geht leider nicht. Denk dir bitte einen netten Namen aus!"; sfx.bad(); return; }
+      if (!d) { msg.textContent = "Dieser Code stimmt leider nicht. Prüf bitte jedes Zeichen."; sfx.bad(); return; }
+      const np = AVS.add(nm); if (!np) { msg.textContent = "Es sind schon 30 Profile angelegt."; return; }
+      np.stars = d.stars; np.look = d.look; AVS.save();
       sfx.tada(); confetti(); closeOverlay(); if (onDone) onDone();
     } }, "✔ Zurückholen")), msg);
   openOverlay(box);
@@ -12671,50 +12692,79 @@ function avatarRoom(tab0) {
   const view = h("div", { class: "avroom" });
   show(view, "avatar", 0); hideScore();
   let tab = tab0 || store.get("qb_av_tab", "top"), stopMove = null, idleT = null;
+  /* Anprobe: noch nicht gekaufte Teile nur zum Ausprobieren (pro Platz eins) – wird NIE gespeichert */
+  let tryOn = {};
+  const shown = () => avWith(p.look, l => Object.assign(l.items, tryOn));
   const p = AVS.cur();
   const stage = h("button", { class: "avbig", title: "Antippen: Sieges-Move", onclick: () => showMove() }), potBox = h("div", { class: "avpotbox" }), msg = h("div", { class: "avmsg" });
   const tabsEl = h("div", { class: "avtabs" }), panel = h("div", { class: "avpanel" });
-  function drawStage() { stage.innerHTML = AV.svg(AVS.avLook(p.look), { cls: "mv-idle" }); potBox.replaceChildren(avPot(p)); }
+  function drawStage() {
+    stage.innerHTML = AV.svg(AVS.avLook(shown()), { cls: "mv-idle" }); potBox.replaceChildren(avPot(p));
+    stage.classList.toggle("trying", Object.keys(tryOn).length > 0);
+  }
   function showMove() {
     if (stopMove) stopMove();
-    const cut = avWinMove(p.look), stop = avPlayMove(stage, cut, false);
+    const cut = avWinMove(shown()), stop = avPlayMove(stage, cut, false);
     const t = setTimeout(() => { if (stop) stop(); stopMove = null; }, cut === "party" ? 16000 : 3200);
     stopMove = () => { clearTimeout(t); if (stop) stop(); };
   }
   const tick = () => { showMove(); idleT = setTimeout(tick, 9000); };
   idleT = setTimeout(tick, 2500);
   cleanup = () => { $("#score").style.display = ""; clearTimeout(idleT); if (stopMove) stopMove(); };
-  const set = (mod, celebrate) => { mod(p.look); AVS.save(); drawStage(); drawPanel(); if (celebrate) showMove(); else sfx.tick(); };
+  const set = (mod, celebrate) => {
+    const before = JSON.stringify(p.look.items || {});
+    mod(p.look); AVS.save();
+    // was echt angezogen/ausgezogen wurde, ersetzt die Anprobe auf diesem Platz
+    Object.keys(tryOn).forEach(sl => { if (JSON.stringify((p.look.items || {})[sl]) !== JSON.stringify(JSON.parse(before)[sl])) delete tryOn[sl]; });
+    drawStage(); drawPanel(); drawTry(); if (celebrate) showMove(); else sfx.tick();
+  };
   const swatch = (c, on, onclick, title) => h("button", { class: "avsw" + (on ? " on" : "") + (c === "rainbow" ? " rb" : ""), style: c === "rainbow" ? "" : "--s:" + c, title, "aria-label": title, onclick });
   function itemTiles(slot, list) {
-    const items = list || avItemsFor(slot, p), curId = (p.look.items || {})[slot];
+    const base = shown(), items = list || avItemsFor(slot, p), curId = (base.items || {})[slot];
     const tiles = items.map(it => {
-      const own = it.price === 0 || p.owned.includes(it.id), on = curId === it.id || (slot === "move" && !curId && it.id === "move_jubeln");
-      const badge = on ? "✓ an" : own ? (it.price === 0 ? "gratis" : "✓ deins") : "⭐ " + it.price;
-      return avTile(avWith(p.look, l => { l.items[slot] = it.id; }), AV_VB[slot], it.name, badge, on, () => pick(it), own ? "" : " buy", slot === "move" ? it.cut : null);
+      const own = it.price === 0 || p.owned.includes(it.id), tried = tryOn[slot] === it.id;
+      const on = curId === it.id || (slot === "move" && !curId && it.id === "move_jubeln");
+      const badge = tried ? "👀 Anprobe" : on ? "✓ an" : own ? (it.price === 0 ? "gratis" : "✓ deins") : "⭐ " + it.price;
+      return avTile(avWith(base, l => { l.items[slot] = it.id; }), AV_VB[slot], it.name, badge, on, () => pick(it), (own ? "" : " buy") + (tried ? " tried" : ""), slot === "move" ? it.cut : null);
     });
     if (slot === "move" || list) return tiles;
-    return [avTile(avWith(p.look, l => { delete l.items[slot]; }), AV_VB[slot], slot === "top" || slot === "bottom" ? "Nur Unterwäsche" : "Nichts", null, !curId, () => set(l => { delete l.items[slot]; })), ...tiles];
+    return [avTile(avWith(base, l => { delete l.items[slot]; }), AV_VB[slot], slot === "top" || slot === "bottom" ? "Nur Unterwäsche" : "Nichts", null, !curId, () => { delete tryOn[slot]; set(l => { delete l.items[slot]; }); }), ...tiles];
   }
   function pick(it) {
     const own = it.price === 0 || p.owned.includes(it.id);
-    if (own) { msg.replaceChildren(); return set(l => { if (l.items[it.slot] === it.id && it.slot !== "move") delete l.items[it.slot]; else l.items[it.slot] = it.id; }, it.slot === "move"); }
-    if (p.stars < it.price) {
-      sfx.bad();
-      msg.replaceChildren(h("div", { class: "avask no" }, h("b", null, it.name + " kostet ⭐ " + it.price + "."), h("span", null, `Dir fehlen noch ${it.price - p.stars} ${it.price - p.stars === 1 ? "Stern" : "Sterne"} – spiel ein paar Runden!`), h("button", { class: "btn ghost small", onclick: () => msg.replaceChildren() }, "OK")));
-      return;
-    }
-    sfx.tick();
-    msg.replaceChildren(h("div", { class: "avask" }, h("b", null, it.name + " für ⭐ " + it.price + " kaufen?"),
-      h("button", { class: "btn green", onclick: () => { p.stars -= it.price; p.owned.push(it.id); msg.replaceChildren(); sfx.tada(); set(l => { l.items[it.slot] = it.id; }, true); } }, "⭐ Kaufen"),
-      h("button", { class: "btn ghost small", onclick: () => msg.replaceChildren() }, "Lieber nicht")));
+    if (own) { delete tryOn[it.slot]; return set(l => { if (l.items[it.slot] === it.id && it.slot !== "move") delete l.items[it.slot]; else l.items[it.slot] = it.id; }, it.slot === "move"); }
+    // noch nicht gekauft → anprobieren (nochmal antippen = wieder ausziehen)
+    if (tryOn[it.slot] === it.id) delete tryOn[it.slot]; else tryOn[it.slot] = it.id;
+    sfx.tick(); drawStage(); drawPanel(); drawTry();
+    if (tryOn[it.slot] && it.slot === "move") showMove();
+  }
+  function buy(list) {
+    const cost = list.reduce((a, it) => a + it.price, 0);
+    if (p.stars < cost) return;
+    p.stars -= cost; list.forEach(it => { p.owned.push(it.id); delete tryOn[it.slot]; });
+    sfx.tada(); confetti(20);
+    set(l => { list.forEach(it => { l.items[it.slot] = it.id; }); }, true);
+  }
+  /* Anprobe-Leiste: was ist an, was kostet es, kaufen oder beenden */
+  function drawTry() {
+    const tried = Object.values(tryOn).map(avItem).filter(Boolean);
+    if (!tried.length) { if (msg.querySelector(".avtry")) msg.replaceChildren(); return; }
+    const cost = tried.reduce((a, it) => a + it.price, 0), miss = cost - p.stars;
+    msg.replaceChildren(h("div", { class: "avask avtry" },
+      h("b", null, "👀 Anprobe"),
+      h("div", { class: "avtrylist" }, tried.map(it => h("span", { class: "avtrychip" }, it.name + " ⭐" + it.price,
+        h("button", { class: "avtrybuy", title: it.name + " kaufen", disabled: p.stars < it.price, onclick: () => buy([it]) }, "kaufen"),
+        h("button", { class: "avtryx", "aria-label": it.name + " ausziehen", onclick: () => { delete tryOn[it.slot]; drawStage(); drawPanel(); drawTry(); } }, "✕")))),
+      tried.length > 1 || miss > 0 ? h("span", { class: "avtrysum" }, (tried.length > 1 ? `Zusammen ⭐ ${cost}` : "") + (miss > 0 ? `${tried.length > 1 ? " – " : ""}dir fehlen noch ${miss} ${miss === 1 ? "Stern" : "Sterne"}` : "")) : null,
+      tried.length > 1 && miss <= 0 ? h("button", { class: "btn green", onclick: () => buy(tried) }, `⭐ Alles kaufen (${cost})`) : null,
+      h("button", { class: "btn ghost small", onclick: () => { tryOn = {}; drawStage(); drawPanel(); drawTry(); } }, "Anprobe beenden")));
   }
   const sec = (title, kids, cls = "avgrid") => [h("div", { class: "avsec" }, title), h("div", { class: cls }, kids)];
   function drawPanel() {
     store.set("qb_av_tab", tab);
     const tabs = avSeasonOn("weihnachten") ? [AV_TABS.find(t => t.key === "saison"), ...AV_TABS.filter(t => t.key !== "saison")] : AV_TABS; // Saison nach vorne
-    rc(tabsEl, tabs.map(t => h("button", { class: "avtab" + (t.key === tab ? " on" : "") + (t.key === "saison" ? " season" : ""), onclick: () => { tab = t.key; msg.replaceChildren(); drawPanel(); sfx.tick(); } }, h("span", null, t.ico), h("small", null, t.t))));
-    const L = p.look;
+    rc(tabsEl, tabs.map(t => h("button", { class: "avtab" + (t.key === tab ? " on" : "") + (t.key === "saison" ? " season" : ""), onclick: () => { tab = t.key; drawPanel(); drawTry(); sfx.tick(); } }, h("span", null, t.ico), h("small", null, t.t))));
+    const L = shown();
     let content = [];
     if (tab === "haut") content = [...sec("Hautfarbe", AV.SKINS.slice(0, 8).map(([c, n]) => swatch(c, L.skin === c, () => set(l => { l.skin = c; }), n)), "avsws"),
       ...sec("Fantasie-Farben", AV.SKINS.slice(8).map(([c, n]) => swatch(c, L.skin === c, () => set(l => { l.skin = c; }), n)), "avsws")];
@@ -12735,9 +12785,11 @@ function avatarRoom(tab0) {
     rc(panel, content);
   }
   const others = AVS.list().filter(q => q.id !== p.id);
+  // Handy: Anprobe-/Kauf-Hinweise direkt unter dem (oben festen) Avatar, damit man sie beim Scrollen sieht
+  const narrow = (() => { try { return matchMedia("(max-width:760px)").matches; } catch (e) { return false; } })();
   rc(view,
-    h("div", { class: "avleft" }, h("div", { class: "avname" }, p.name), stage, potBox),
-    h("div", { class: "avright" }, tabsEl, msg, panel),
+    h("div", { class: "avleft" }, h("div", { class: "avname" }, p.name), stage, potBox, narrow ? msg : null),
+    h("div", { class: "avright" }, tabsEl, narrow ? null : msg, panel),
     h("div", { class: "avfoot" },
       h("button", { class: "btn green", onclick: () => home() }, "🎮 Zu den Spielen"),
       others.length ? h("button", { class: "btn ghost small", onclick: () => avVisitList() }, "🏠 Besuchen & schenken") : null,
@@ -12775,7 +12827,12 @@ function avVisit(id) {
   let tab = "hat", amount = 1, stop = null;
   const stage = h("div", { class: "avbig" }), msg = h("div", { class: "avmsg" }), tabsEl = h("div", { class: "avtabs" }), panel = h("div", { class: "avpanel" });
   const myStars = h("b", null, "⭐ " + me.stars);
-  function drawStage() { stage.innerHTML = AV.svg(AVS.avLook(fr.look), { cls: "mv-idle" }); if (stop) stop(); stop = avPlayMove(stage, avWinMove(fr.look), true); }
+  let preview = null; // Geschenk, das der Freund gerade zur Probe trägt
+  function drawStage() {
+    const look = preview ? avWith(fr.look, l => { l.items[preview.slot] = preview.id; }) : fr.look;
+    stage.innerHTML = AV.svg(AVS.avLook(look), { cls: "mv-idle" }); if (stop) stop(); stop = avPlayMove(stage, avWinMove(look), true);
+    stage.classList.toggle("trying", !!preview);
+  }
   cleanup = () => { $("#score").style.display = ""; if (stop) stop(); };
   const gift = g => { fr.gifts = fr.gifts || []; fr.gifts.push(Object.assign({ from: me.name }, g)); };
   function giftStars() {
@@ -12801,12 +12858,13 @@ function avVisit(id) {
     rc(panel, out);
   }
   function buyFor(it) {
-    if (me.stars < it.price) { sfx.bad(); msg.replaceChildren(h("div", { class: "avask no" }, h("b", null, it.name + " kostet ⭐ " + it.price + "."), h("span", null, "Dafür hast du gerade nicht genug Sterne."))); return; }
+    preview = it; drawStage();
+    if (me.stars < it.price) { sfx.bad(); msg.replaceChildren(h("div", { class: "avask no" }, h("b", null, "👀 " + it.name + " kostet ⭐ " + it.price + "."), h("span", null, "Dafür hast du gerade nicht genug Sterne."))); return; }
     msg.replaceChildren(h("div", { class: "avask" }, h("b", null, `${it.name} für ⭐ ${it.price} an ${fr.name} verschenken?`),
       h("button", { class: "btn green", onclick: () => {
-        me.stars -= it.price; fr.owned.push(it.id); gift({ item: it.id }); AVS.save(); sfx.tada(); confetti(25);
+        me.stars -= it.price; fr.owned.push(it.id); gift({ item: it.id }); AVS.save(); sfx.tada(); confetti(25); preview = null; drawStage();
         myStars.textContent = "⭐ " + me.stars; msg.replaceChildren(h("div", { class: "avask gift" }, h("b", null, `🎁 ${fr.name} bekommt: ${it.name}!`))); drawPanel();
-      } }, "🎁 Verschenken"), h("button", { class: "btn ghost small", onclick: () => msg.replaceChildren() }, "Lieber nicht")));
+      } }, "🎁 Verschenken"), h("button", { class: "btn ghost small", onclick: () => { msg.replaceChildren(); preview = null; drawStage(); } }, "Lieber nicht")));
   }
   rc(view,
     h("div", { class: "avleft" }, h("div", { class: "avname" }, "Zu Besuch bei ", h("b", null, fr.name)), stage, frStars,
