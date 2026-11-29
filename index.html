@@ -1016,7 +1016,7 @@ body.sek .game h2{font-weight:900}
 /* Baumeister: große Uhr unten, Start mit „Auf die Plätze – fertig – los!“ */
 .bmrow{gap:14px;align-items:stretch;flex-wrap:nowrap}
 .bmrow .btn{white-space:nowrap}
-.bmclock{display:flex;align-items:center;gap:.25em;padding:0 22px;border-radius:18px;background:rgba(0,0,0,.4);border:3px solid rgba(255,255,255,.25);font-family:var(--display);font-weight:800;line-height:1;
+.bmclock{display:flex;align-items:center;gap:.25em;padding:0 22px;min-height:clamp(54px,8vmin,72px);border-radius:18px;background:rgba(0,0,0,.4);border:3px solid rgba(255,255,255,.25);font-family:var(--display);font-weight:800;line-height:1;
   font-size:clamp(26px,4.6vmin,46px);font-variant-numeric:tabular-nums;min-width:4.4em;justify-content:center}
 .bmclock small{font-size:.42em;opacity:.8;align-self:flex-end;margin-bottom:.45em}
 .bmclock.run{border-color:#facc15}
@@ -1030,6 +1030,34 @@ body.sek .game h2{font-weight:900}
 .bmready.show{animation:bmready .75s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes bmready{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}35%{transform:translate(-50%,-50%) scale(1.08);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
 @media (max-width:520px){.bmclock{padding:0 12px;min-width:3.4em}.bmrow{gap:8px}.bmrow .btn{font-size:clamp(15px,4.4vw,22px);padding-left:14px;padding-right:14px}.bmready{font-size:clamp(30px,9vw,60px)}.bmready.s3{font-size:clamp(48px,14vw,90px)}}
+/* Wortsalat (Alleinspiel Kl. 3/4): Buchstaben bis „Los!“ verdeckt, Zeit-um-Buchstaben gelb */
+.ltiles.wait .ltile{filter:blur(7px) grayscale(.4);opacity:.7}
+.slot.filled.fix{background:linear-gradient(180deg,#fde047,#eab308);color:#422006}
+/* Zweier-Leiste: Punkte von Hand ändern */
+#duoscore .dadj{width:clamp(30px,4vmin,40px);height:clamp(30px,4vmin,40px);border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:clamp(18px,2.6vmin,24px);line-height:1;display:grid;place-items:center;flex:none}
+#duoscore .dadj:active{transform:scale(.9)}
+#duoscore .dside.r{flex-direction:row}
+/* Alleinspiel: großer „Los!“-Knopf, Antworten erst danach */
+.slos{font-size:clamp(28px,5vmin,48px);padding:.4em 1.6em;margin:6px auto 10px}
+.schoices.gated{display:none}
+@media (max-width:640px){#duoscore{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#duoscore .dside.l,#duoscore .dside.r{justify-self:stretch}#duoscore .dside{gap:6px;padding:4px 6px;min-width:0;overflow:hidden}#duoscore .dnm{font-size:15px;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}#duoscore .dpt{font-size:24px}#duoscore .dadj{width:28px;height:28px;font-size:17px}}
+@media (max-width:640px){#duoscore .dside{flex-wrap:wrap;justify-content:center;row-gap:2px}#duoscore .dnm{flex:1 1 100%;order:-1}}
+/* Bereichs-Knopf oben links: die drei Symbole der Startseite statt Pfeilen */
+.topmode.area{display:inline-flex;align-items:center;gap:8px}
+.topmode.area .aicons{display:inline-flex;align-items:center;gap:3px;font-size:1.25em;line-height:1}
+.topmode.area .aicons i{font-style:normal}
+@media (max-width:860px){
+  .topmode.area{padding:8px 10px}
+  .topmode.area .aicons{gap:0;font-size:15px}
+}
+/* schmale Handys: Kopfzeilen-Knöpfe kompakter, damit links (Bereich, Duell, Teams, Buzzer) und rechts (Ton, Vollbild, Menü) nebeneinander passen */
+@media (max-width:520px){
+  #top .tside{gap:6px}
+  #top .topmode{padding:7px 9px;font-size:16px}
+  #top .btn.round{width:40px;height:40px;font-size:19px}
+  .topmode.area .aicons{font-size:13px;letter-spacing:-1px}
+}
+@media (max-width:380px){#top .tside.right .btn.round[title="Vollbild"]{display:none}}
 
 </style>
 </head>
@@ -7921,7 +7949,7 @@ function renderTop(gameId, grade) {
   // Dreispaltig (links | Titel | rechts), damit der Titel immer genau in der Mitte steht
   const t = $("#top"); t.replaceChildren();
   const spick = location.hash === "#spickzettel"; // Handy-Spickzettel: keine Modus-Knöpfe
-  const areaBtn = h("button", { class: "btn small topmode area", title: "Bereich wechseln (alleine / Grundschule / weiterführende Schule)", onclick: () => { store.set("qb_area", null); home(); } }, "⇄", h("span", { class: "tml" }, " Bereich"));
+  const areaBtn = h("button", { class: "btn small topmode area", title: "Bereich wechseln (alleine / Grundschule / weiterführende Schule)", onclick: () => { store.set("qb_area", null); home(); } }, h("span", { class: "aicons" }, h("i", null, "🎮"), h("i", null, "🏫"), h("i", null, "🎓")), h("span", { class: "tml" }, " Bereich"));
   const left = h("div", { class: "tside" }, gameId ? h("button", { class: "btn small", onclick: () => home() }, "🏠 Start")
     : spick || !curArea ? null : curArea === "solo" ? areaBtn : [areaBtn, h("button", { class: "btn small topmode duel", title: "Duell-Modus: Das Glücksrad wählt die Spiele", onclick: () => { ac(); duelSetup(); } }, "⚔️", h("span", { class: "tml" }, " Duell-Modus")),
        h("button", { class: "btn small topmode split", title: sekWords("Kinder zufällig auf die Teams verteilen"), onclick: () => { ac(); teamSplit(); } }, "👥", h("span", { class: "tml" }, " Teams einteilen")),
@@ -11289,7 +11317,8 @@ function duoOn() {
 function duoOff() { const b = $("#duoscore"); if (b) b.parentNode.removeChild(b); }
 function duoDraw() {
   const bar = $("#duoscore"); if (!bar || !DUO) return;
-  const side = i => h("div", { class: "dside" + (DUO.t === i ? " on" : "") + (i ? " r" : " l"), style: "--c:" + COLORS[i] }, h("span", { class: "dnm" }, DUO.n[i]), h("span", { class: "dpt" }, String(DUO.p[i])));
+  const adj = (i, d) => h("button", { class: "dadj", "aria-label": (d > 0 ? "Punkt dazu für " : "Punkt weg für ") + DUO.n[i], onclick: e => { e.stopPropagation(); DUO.p[i] += d; sfx.tick(); duoDraw(); } }, d > 0 ? "+" : "−");
+  const side = i => h("div", { class: "dside" + (DUO.t === i ? " on" : "") + (i ? " r" : " l"), style: "--c:" + COLORS[i] }, adj(i, -1), h("span", { class: "dnm" }, DUO.n[i]), h("span", { class: "dpt" }, String(DUO.p[i])), adj(i, 1));
   bar.style.setProperty("--c", COLORS[DUO.t]);
   rc(bar, side(0), h("div", { class: "dturn" }, h("span", { class: "dhand" }, DUO.t ? "👉" : "👈"), h("b", null, DUO.n[DUO.t]), " ist dran!"), side(1));
 }
@@ -11442,9 +11471,13 @@ function soloMC(g, k, rounds, opts = {}) {
     const extra = h("div", { class: "sextra" });
     const readBtn = (!r.noRead || readChoices) ? h("button", { class: "btn ghost small", onclick: () => speakSeq(readList()) }, r.noRead ? "🔊 Antworten vorlesen" : "🔊 Vorlesen") : null;
     const choiceEls = btns.map((b, j) => readChoices ? h("div", { class: "schw" }, b, h("button", { class: "sspk", "aria-label": "Antwort vorlesen", title: "Antwort vorlesen", onclick: e => { e.stopPropagation(); speak(choices[j]); } }, "🔊")) : b);
-    rc(view, 
+    const choiceBox = h("div", { class: "schoices" + (choices.length === 2 ? " two" : "") + (r.gate ? " gated" : "") }, choiceEls);
+    /* r.gate: erst ein großer „Los!“-Knopf, danach startet r.go (z. B. das Aufdecken) und die Antworten erscheinen */
+    const goBtn = r.gate ? h("button", { class: "btn green big slos", onclick: () => { goBtn.parentNode.removeChild(goBtn); choiceBox.classList.remove("gated"); if (readBtn) readBtn.style.display = ""; sfx.tada(); if (r.go) r.go(timers); } }, "▶ Los!") : null;
+    rc(view,
       h("div", { class: "vinfo" }, h("span", { class: "pill" }, `Frage ${i + 1} / ${rounds.length}`), duo ? null : scorePill),
-      extra, qBox, readBtn, h("div", { class: "schoices" + (choices.length === 2 ? " two" : "") }, choiceEls), fb);
+      extra, qBox, r.gate ? null : readBtn, goBtn, choiceBox, fb);
+    if (r.gate && readBtn) { readBtn.style.display = "none"; choiceBox.before(readBtn); }
     if (r.pre) r.pre(extra, timers);
     if (!r.noRead && (k <= 2 || opts.autoRead)) timers.push(setTimeout(() => speakSeq(readList()), 350)); // Kl. 1–2: automatisch vorlesen (Frage + Antworten)
     function answer(c) {
@@ -11528,12 +11561,15 @@ function soloVerdreht(k) {
 function soloBild(k) {
   const g = soloById("bild"), all = BILD[k].map(x => x[1]), pool = fairShuffle("solobild" + k, BILD[k]).slice(0, 8);
   soloMC(g, k, pool.map(x => { markUsed(x); const [em, name, hint] = x; let tiles = [];
-    return { q: "💬 " + hint, a: name, wrong: wrongAnswers(name, all), noRead: true,
-      pre: (box, timers) => {
+    return { q: "💬 " + hint, a: name, wrong: wrongAnswers(name, all), noRead: true, gate: true,
+      pre: box => {
         tiles = Array.from({ length: 16 }, () => h("div", { class: "tile" }));
         box.append(h("div", { class: "picwrap spic" }, h("div", { class: "pic" }, h("div", { class: "em" }, picEl(em)), h("div", { class: "tiles s16" }, tiles))));
+      },
+      /* nach „Los!“: Kachel für Kachel aufdecken – bis das ganze Bild zu sehen ist */
+      go: timers => {
         const order = shuffle(tiles); let n = 0;
-        timers.push(setInterval(() => { if (n < order.length - 2) order[n++].classList.add("gone"); }, 900)); // Intervall-IDs lassen sich wie Timeouts beenden
+        timers.push(setInterval(() => { if (n < order.length) order[n++].classList.add("gone"); }, 900)); // Intervall-IDs lassen sich wie Timeouts beenden
       },
       stop: () => tiles.forEach(t => t.classList.add("gone")) }; }));
 }
@@ -11542,25 +11578,72 @@ function soloWortsalat(k) {
   const g = soloById("wortsalat"), pool = fairShuffle("solows" + k, WORTE[k]).slice(0, 8);
   if (duoFor(g)) duoStart();
   const view = soloScreen(g, k), duo = duoFor(g);
-  let i = 0, clean = 0;
+  /* Klasse 3/4: Countdown pro Wort wie beim Baumeister („Zeit starten“ → „Auf die Plätze – fertig – los!“, große Uhr unten).
+     Zeit nach Wortlänge: Kl. 3 = 10 s + 2 s je Buchstabe, Kl. 4 = 8 s + 1,6 s je Buchstabe. */
+  const timed = k >= 3, tl = [];
+  const later = (fn, ms) => { tl.push(setTimeout(fn, ms)); };
+  cleanup = () => { $("#score").style.display = ""; tl.forEach(clearTimeout); };
+  let i = 0, clean = 0, timeouts = 0;
   next();
   function next() {
-    if (i >= pool.length) { soloFinish(g, k, ratioStars(clean / pool.length), `${clean} von ${pool.length} Wörtern ohne Fehler`, clean, false); return; }
+    tl.forEach(clearTimeout); tl.length = 0;
+    if (i >= pool.length) { soloFinish(g, k, ratioStars(clean / pool.length), `${clean} von ${pool.length} Wörtern ohne Fehler` + (timeouts ? ` · ${timeouts}× Zeit um` : ""), clean, false); return; }
     if (duo) duoTurn(i % 2);
     const x = pool[i]; markUsed(x); const [word, pic] = x, L = [...word];
     let mix = shuffle(L); while (mix.join("") === word && L.length > 1) mix = shuffle(L);
-    let pos = 0, miss = 0;
+    let pos = 0, miss = 0, done = false, started = !timed;
+    const myWord = i;
+    let left = timed ? Math.round(k === 3 ? 10 + 2 * L.length : 8 + 1.6 * L.length) : 0;
     const slots = L.map(() => h("span", { class: "slot" }));
     const fb = h("div", { class: "sfb" });
+    const lastBtnTxt = () => i + 1 >= pool.length ? "🏁 Ergebnis" : "➡ Nächstes Wort";
+    const goBtn = h("button", { class: "btn green big bmgo-btn", style: timed ? "" : "display:none", onclick: () => started ? null : ready() }, "⏱ Zeit starten");
+    const clock = timed ? h("div", { class: "bmclock" }, h("span", { class: "ci" }, "⏱"), h("b", null, String(left)), h("small", null, "Sek.")) : null;
+    const ltiles = h("div", { class: "ltiles" + (timed ? " wait" : "") });
+    function toNext() {
+      done = true; if (clock) clock.classList.remove("run");
+      goBtn.style.display = ""; goBtn.disabled = false; goBtn.textContent = lastBtnTxt(); goBtn.classList.add("pulse");
+      goBtn.onclick = () => { i++; next(); };
+    }
+    function ready() {
+      if (started || goBtn.disabled) return;
+      goBtn.disabled = true; goBtn.textContent = "Gleich geht’s los …";
+      const big = h("div", { class: "bmready" }); view.append(big);
+      const step = (txt, cls, tone, ms, then) => { if (i !== myWord) return; big.className = "bmready " + cls; big.textContent = txt; void big.offsetWidth; big.classList.add("show"); sfx.soft(tone); later(then, ms); };
+      step("Auf die Plätze …", "s1", 440, 800, () => step("Fertig …", "s2", 520, 800, () => step("Los!", "s3", 880, 650, () => {
+        if (i !== myWord) return;
+        if (big.parentNode) big.parentNode.removeChild(big);
+        started = true; ltiles.classList.remove("wait"); clock.classList.add("run");
+        goBtn.style.display = "none"; later(tick, 1000);
+      })));
+    }
+    function tick() {
+      if (done || i !== myWord) return;
+      left--; clock.querySelector("b").textContent = String(Math.max(0, left)); clock.classList.toggle("low", left <= 5);
+      if (left <= 5 && left > 0) sfx.soft(880);
+      if (left <= 0) return timeUp();
+      later(tick, 1000);
+    }
+    function timeUp() {
+      timeouts++; sfx.bad();
+      /* fehlende Buchstaben gelb einsetzen, damit man das Wort sieht */
+      for (let p2 = pos; p2 < L.length; p2++) { slots[p2].textContent = L[p2]; slots[p2].classList.add("filled", "fix"); }
+      tiles.forEach(t => t.classList.add("used"));
+      rc(fb, h("div", { class: "sfbt no" }, "⏰ Die Zeit ist um!"), h("div", { class: "sexp" }, "Das Wort war: " + word + (duo ? " – leider kein Punkt" : "")));
+      toNext();
+    }
     const tiles = mix.map(ch => { const t = h("button", { class: "ltile" }, ch);
       t.addEventListener("click", () => {
-        if (t.classList.contains("used") || pos >= L.length) return;
+        if (!started) { goBtn.classList.remove("nudge"); void goBtn.offsetWidth; goBtn.classList.add("nudge"); return; } // erst „Zeit starten“
+        if (done || t.classList.contains("used") || pos >= L.length) return;
         if (ch === L[pos]) { t.classList.add("used"); slots[pos].textContent = ch; slots[pos].classList.add("filled"); pos++; sfx.soft(400 + pos * 25);
-          if (pos === L.length) { if (miss <= 1) { clean++; if (duo) duoPoint(); } sfx.ok(); rc(fb, h("div", { class: "sfbt ok" }, miss ? `Geschafft! (${miss} Fehler)` + (duo ? (miss <= 1 ? " – Punkt!" : " – leider kein Punkt") : "") : "Perfekt! 🎉" + (duo ? " Punkt!" : "")), h("button", { class: "btn green", onclick: () => { i++; next(); } }, i + 1 >= pool.length ? "🏁 Ergebnis" : "➡ Nächstes Wort")); } }
+          if (pos === L.length) { if (miss <= 1) { clean++; if (duo) duoPoint(); } sfx.ok(); rc(fb, h("div", { class: "sfbt ok" }, miss ? `Geschafft! (${miss} Fehler)` + (duo ? (miss <= 1 ? " – Punkt!" : " – leider kein Punkt") : "") : "Perfekt! 🎉" + (duo ? " Punkt!" : ""))); toNext(); } }
         else { miss++; t.classList.remove("nope"); void t.offsetWidth; t.classList.add("nope"); sfx.bad(); }
       }); return t; });
+    ltiles.append(...tiles);
     rc(view, h("div", { class: "vinfo" }, h("span", { class: "pill" }, `Wort ${i + 1} / ${pool.length}`), duo ? null : h("span", { class: "pill star" }, "✅ " + clean)),
-      h("div", { class: "wspic" }, picEl(pic)), h("div", { class: "slots", "data-w": word }, slots), h("div", { class: "ltiles" }, tiles), fb);
+      h("div", { class: "wspic" }, picEl(pic)), h("div", { class: "slots", "data-w": word }, slots), ltiles,
+      h("div", { class: "row bmrow" }, clock, goBtn), fb);
   }
 }
 /* ---------- Tier-Memory ---------- */
@@ -11638,6 +11721,7 @@ function bauTimers() {
   return (fn, ms) => { const t = setTimeout(fn, ms); list.push(t); return t; };
 }
 const mistakeStars = m => m === 0 ? 3 : m <= 2 ? 2 : m <= 5 ? 1 : 0;
+const mistakeStars10 = m => m <= 1 ? 3 : m <= 4 ? 2 : m <= 10 ? 1 : 0; // für 10 Runden
 const svgEl = (html, cls) => { const d = h("div", { class: cls }); d.innerHTML = html; return d; };
 
 /* ---------- 1) Rohr-Profi ---------- */
@@ -11747,7 +11831,12 @@ function pipeSpray(grid, el, d) {
 }
 function soloRohr(k) {
   const g = soloById("rohr"), view = soloScreen(g, k), later = bauTimers();
-  const SIZES = { 1: [[3, 4], [3, 4], [4, 4]], 2: [[4, 4], [4, 5], [5, 5]], 3: [[5, 5], [5, 6], [6, 6]], 4: [[6, 6], [6, 7], [7, 7]] }[k];
+  /* 10 Level, langsam größer werdend */
+  const SIZES = {
+    1: [[3, 4], [3, 4], [3, 4], [3, 5], [4, 4], [4, 4], [4, 5], [4, 5], [4, 5], [4, 6]],
+    2: [[4, 4], [4, 4], [4, 5], [4, 5], [5, 5], [5, 5], [5, 5], [5, 6], [5, 6], [6, 6]],
+    3: [[5, 5], [5, 5], [5, 6], [5, 6], [6, 6], [6, 6], [6, 6], [6, 7], [6, 7], [7, 7]],
+    4: [[6, 6], [6, 6], [6, 7], [6, 7], [7, 7], [7, 7], [7, 7], [7, 8], [7, 8], [8, 8]] }[k];
   let lvl = 0, taps = 0, minSum = 0;
   level();
   function makePath(R, C, rs, rt) {
@@ -11895,10 +11984,10 @@ function bridgeTask(k) {
 const bFmt = (k, v) => k === 4 ? (v >= 100 ? Math.floor(v / 100) + " m" + (v % 100 ? " " + (v % 100) + " cm" : "") : v + " cm") : v + " m";
 function soloBruecke(k) {
   const g = soloById("bruecke"), view = soloScreen(g, k), later = bauTimers();
-  const ROUNDS = 5; let round = 0, mistakes = 0;
+  const ROUNDS = 10; let round = 0, mistakes = 0;
   next();
   function next() {
-    if (round >= ROUNDS) return soloFinish(g, k, mistakeStars(mistakes), `${ROUNDS} Brücken · ${mistakes} ${mistakes === 1 ? "Fehler" : "Fehler"}`, mistakes, true);
+    if (round >= ROUNDS) return soloFinish(g, k, mistakeStars10(mistakes), `${ROUNDS} Brücken · ${mistakes} Fehler`, mistakes, true);
     const t = bridgeTask(k); let placed = [], busy = false, won = false;
     const sum = () => placed.reduce((a, p) => a + p.v, 0);
     const deck = h("div", { class: "bdeck" });
@@ -11959,9 +12048,9 @@ const BM_COL = [["rot", "#ef4444"], ["blau", "#3b82f6"], ["gelb", "#facc15"], ["
 function soloBaumeister(k) {
   const g = soloById("baumeister"), view = soloScreen(g, k), later = bauTimers();
   const cfg = { 1: { R: 3, C: 3, n: 2, mirror: false }, 2: { R: 4, C: 4, n: 3, mirror: false }, 3: { R: 4, C: 6, n: 3, mirror: true }, 4: { R: 5, C: 8, n: 4, mirror: true } }[k];
-  const ROUNDS = 4; let round = 0, mistakes = 0, timeouts = 0;
+  const ROUNDS = 10; let round = 0, mistakes = 0, timeouts = 0;
   /* Klasse 3 und 4: Countdown pro Bauplan (Zeit um = Lösung wird gezeigt, zählt wie 2 Fehler) */
-  const LIMIT = { 3: 60, 4: 90 }[k] || 0;
+  const LIMIT = { 3: 35, 4: 50 }[k] || 0; // 29.11.: testweise etwa halbiert (vorher 60 / 90)
   next();
   function pattern(R, C) {
     for (;;) {
@@ -11971,7 +12060,7 @@ function soloBaumeister(k) {
     }
   }
   function next() {
-    if (round >= ROUNDS) return soloFinish(g, k, mistakeStars(mistakes), `${ROUNDS} Baupläne · ${mistakes} Fehler` + (timeouts ? ` · ${timeouts}× Zeit um` : ""), mistakes, true);
+    if (round >= ROUNDS) return soloFinish(g, k, mistakeStars10(mistakes), `${ROUNDS} Baupläne · ${mistakes} Fehler` + (timeouts ? ` · ${timeouts}× Zeit um` : ""), mistakes, true);
     const { R, C, mirror } = cfg, half = C / 2;
     let sel = 1, won = false, left = LIMIT, started = !LIMIT;
     const myRound = round;
