@@ -943,8 +943,6 @@ body.sek .game h2{font-weight:900}
 .mctrl .row{flex-wrap:nowrap}
 @media (max-width:520px){.mctrl .row{flex-wrap:wrap}}
 /* Baumeister: Countdown (Kl. 3/4), ergänzte Felder bei „Zeit um“, Weiter-Knopf pulsiert */
-.pill.bmtime{font-variant-numeric:tabular-nums}
-.pill.bmtime.low{background:#dc2626;color:#fff;animation:bmlow 1s infinite}
 @keyframes bmlow{50%{transform:scale(1.08)}}
 .bmcell.fix{outline:4px solid #facc15;outline-offset:-2px}
 .btn.pulse{animation:btnpulse 1.4s ease-in-out infinite}
@@ -958,24 +956,80 @@ body.sek .game h2{font-weight:900}
 .sspk{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);font-size:20px;display:grid;place-items:center;z-index:1}
 .sspk:active{transform:translateY(-50%) scale(.92)}
 /* Alleinspiel zu zweit */
-.duobtn{background:linear-gradient(180deg,#38bdf8,#2563eb);box-shadow:0 5px 0 #1e3a8a;font-size:clamp(16px,2.4vmin,22px);margin:4px auto 2px}
-.duoform,.duoon{display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:20px;padding:14px 18px;margin:4px auto;max-width:min(720px,94vw)}
-.duoon{flex-direction:row;flex-wrap:wrap;justify-content:center;font-weight:800}
+.sset{display:flex;flex-direction:column;gap:10px;align-items:stretch;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:12px 18px;margin:0 auto 2vmin;width:min(900px,94vw)}
+.sset .srow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.sset .slab{font-weight:800;min-width:7em;text-align:right}
+.sset .kp.mode{font-size:clamp(15px,2vmin,18px)}
+.sset .kp.mode.on{background:linear-gradient(180deg,#38bdf8,#2563eb);color:#fff;box-shadow:0 0 0 3px rgba(56,189,248,.35)}
+@media (max-width:640px){.sset .slab{min-width:0;width:100%;text-align:center}.sset{padding:10px}}
+.duoform,.duoon{display:flex;flex-direction:column;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
+.duoon{flex-direction:row;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:clamp(17px,2.2vmin,22px)}
 .duorow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
 .duoin{font:inherit;font-weight:800;font-size:20px;padding:10px 14px;border-radius:14px;border:3px solid var(--c);background:rgba(0,0,0,.35);color:#fff;width:min(240px,70vw);text-align:center}
 .duoin.bad{border-color:#ef4444;animation:bmbad .45s 2}
 .duomsg{min-height:1.2em;color:#fca5a5;font-weight:800;text-align:center}
 .game.solo1{opacity:.55}
-.duobar{display:flex;gap:12px;justify-content:center;padding:6px 10px 2px;flex-wrap:wrap}
-.duop{display:flex;align-items:center;gap:10px;padding:6px 16px;border-radius:16px;background:rgba(0,0,0,.35);border:3px solid transparent;font-family:var(--display);font-weight:800;transition:transform .2s}
-.duop .dnm{color:var(--c);font-size:clamp(16px,2.4vmin,24px)}
-.duop .dpt{font-size:clamp(22px,3.4vmin,34px);min-width:1.2em;text-align:center}
-.duop.on{border-color:var(--c);transform:scale(1.06);box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
-.duop.pop{animation:duopop .5s}
+/* Leiste unten: wer ist dran + Punkte */
+#duoscore{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:10px max(16px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:linear-gradient(0deg,color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.55)),rgba(0,0,0,.45));border-top:4px solid var(--c);transition:background .4s,border-color .4s}
+#duoscore .dturn{grid-column:2;font-family:var(--display);font-weight:800;font-size:clamp(26px,5vmin,52px);line-height:1.1;text-align:center;color:#fff;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+#duoscore .dturn b{color:var(--c)}
+#duoscore .dturn .dhand{display:inline-block;margin:0 .25em}
+#duoscore .dturn.swap{animation:dswap .5s}
+@keyframes dswap{0%{transform:scale(.7);opacity:.2}60%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+#duoscore .dside{display:flex;align-items:center;gap:12px;padding:6px 16px;border-radius:16px;background:rgba(0,0,0,.35);border:3px solid transparent;font-family:var(--display);font-weight:800;opacity:.75;transition:opacity .3s,transform .3s}
+#duoscore .dside.l{justify-self:end}#duoscore .dside.r{justify-self:start;flex-direction:row-reverse}
+#duoscore .dside.on{opacity:1;border-color:var(--c)}
+#duoscore .dnm{color:var(--c);font-size:clamp(17px,2.6vmin,26px)}
+#duoscore .dpt{font-size:clamp(24px,4vmin,40px);min-width:1.2em;text-align:center;color:#fff}
+#duoscore .dside.pop{animation:duopop .5s}
+#duoscore .dturn .dhand{display:none}
 @keyframes duopop{40%{transform:scale(1.18)}}
-.duowho{font-family:var(--display);font-weight:800;font-size:clamp(18px,2.8vmin,28px);color:var(--c);text-align:center;margin:2px 0 4px}
+@media (max-width:640px){#duoscore{grid-template-columns:1fr 1fr;gap:8px}#duoscore .dturn{grid-column:1 / -1;grid-row:1;font-size:clamp(24px,7vw,34px)}#duoscore .dside{justify-self:stretch;justify-content:center}#duoscore .dside.r{flex-direction:row}}
+.duop{display:flex;align-items:center;gap:10px;padding:6px 16px;border-radius:16px;background:rgba(0,0,0,.35);border:3px solid transparent;font-family:var(--display);font-weight:800}
+.duop .dnm{color:var(--c);font-size:clamp(18px,2.8vmin,28px)}
+.duop .dpt{font-size:clamp(24px,4vmin,40px);min-width:1.2em;text-align:center}
+.duop.on{border-color:var(--c);transform:scale(1.06)}
 .duores{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:8px 0 14px}
 .duoend .trophy{font-size:clamp(60px,12vmin,110px)}
+/* Rohr-Profi: Wasser spritzt aus dem Leck */
+.pgrid{position:relative}
+.spray{position:absolute;width:0;height:0;z-index:5;pointer-events:none}
+.sjet{position:absolute;left:0;top:0;width:calc(var(--s) * .9);height:calc(var(--s) * .56);margin-top:calc(var(--s) * -.28);transform-origin:0 50%}
+.sjet svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 1.5px #075985) drop-shadow(0 0 6px rgba(56,189,248,.9))}
+.sjet .sj1{transform-origin:0 50%;animation:sjet .18s ease-in-out infinite alternate}
+.sjet .sj2{animation:sjet2 .3s linear infinite}
+@keyframes sjet{from{transform:scaleY(.82) scaleX(.94)}to{transform:scaleY(1.08) scaleX(1.04)}}
+@keyframes sjet2{from{stroke-dasharray:14 10;stroke-dashoffset:0}to{stroke-dasharray:14 10;stroke-dashoffset:-24}}
+.sdrop{position:absolute;left:0;top:0;width:var(--sz);height:calc(var(--sz) * 1.25);margin:calc(var(--sz) * -.6) 0 0 calc(var(--sz) * -.5);border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  background:radial-gradient(circle at 35% 30%,#fff 0 16%,#7dd3fc 30%,#0ea5e9 65%,#0369a1);box-shadow:0 0 0 1.5px rgba(7,89,133,.55),0 0 6px rgba(56,189,248,.8);
+  animation:sdrop var(--du) cubic-bezier(.25,.6,.6,1) var(--dl) infinite}
+@keyframes sdrop{0%{transform:translate(0,0) scale(.4);opacity:0}8%{opacity:1}55%{transform:translate(var(--x1),var(--y1)) scale(1)}100%{transform:translate(var(--x2),var(--y2)) scale(.75);opacity:0}}
+.smist{position:absolute;left:0;top:0;width:calc(var(--s) * .4);height:calc(var(--s) * .4);margin:calc(var(--s) * -.2) 0 0 calc(var(--s) * -.2);border-radius:50%;
+  background:radial-gradient(circle,rgba(224,242,254,.9),rgba(56,189,248,.45) 45%,transparent 70%);animation:smist .9s ease-out var(--dl) infinite}
+@keyframes smist{0%{transform:translate(0,0) scale(.3);opacity:.9}100%{transform:translate(var(--x2),var(--y2)) scale(1.4);opacity:0}}
+.spud{position:absolute;left:0;top:0;width:calc(var(--s) * .9);height:calc(var(--s) * .2);margin:calc(var(--s) * -.1) 0 0 calc(var(--s) * -.45);border-radius:50%;
+  background:radial-gradient(ellipse at 40% 40%,rgba(224,242,254,.95),rgba(14,165,233,.85) 45%,rgba(3,105,161,.75) 75%,transparent 76%);
+  transform:translate(var(--px),var(--py)) scale(0);animation:spud 1.6s ease-out .2s forwards,spudw 1.4s ease-in-out 1.8s infinite alternate}
+@keyframes spud{to{transform:translate(var(--px),var(--py)) scale(1)}}
+@keyframes spudw{from{transform:translate(var(--px),var(--py)) scale(1)}to{transform:translate(var(--px),var(--py)) scale(1.08,.9)}}
+/* Baumeister: große Uhr unten, Start mit „Auf die Plätze – fertig – los!“ */
+.bmrow{gap:14px;align-items:stretch;flex-wrap:nowrap}
+.bmrow .btn{white-space:nowrap}
+.bmclock{display:flex;align-items:center;gap:.25em;padding:0 22px;border-radius:18px;background:rgba(0,0,0,.4);border:3px solid rgba(255,255,255,.25);font-family:var(--display);font-weight:800;line-height:1;
+  font-size:clamp(26px,4.6vmin,46px);font-variant-numeric:tabular-nums;min-width:4.4em;justify-content:center}
+.bmclock small{font-size:.42em;opacity:.8;align-self:flex-end;margin-bottom:.45em}
+.bmclock.run{border-color:#facc15}
+.bmclock.low{background:#dc2626;border-color:#fecaca;animation:bmlow 1s infinite}
+.bmgrid.wait{filter:grayscale(.5) brightness(.7)}
+.btn.nudge{animation:bmnudge .45s}
+@keyframes bmnudge{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.bmready{position:fixed;left:50%;top:45%;z-index:60;pointer-events:none;font-family:var(--display);font-weight:800;font-size:clamp(40px,10vmin,110px);white-space:nowrap;padding:.15em .6em;border-radius:.5em;background:rgba(15,10,40,.82);box-shadow:0 10px 40px rgba(0,0,0,.5);
+  transform:translate(-50%,-50%) scale(.4);opacity:0;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 30px rgba(0,0,0,.5)}
+.bmready.s1{color:#f87171}.bmready.s2{color:#facc15}.bmready.s3{color:#4ade80;font-size:clamp(60px,16vmin,170px)}
+.bmready.show{animation:bmready .75s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes bmready{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}35%{transform:translate(-50%,-50%) scale(1.08);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@media (max-width:520px){.bmclock{padding:0 12px;min-width:3.4em}.bmrow{gap:8px}.bmrow .btn{font-size:clamp(15px,4.4vw,22px);padding-left:14px;padding-right:14px}.bmready{font-size:clamp(30px,9vw,60px)}.bmready.s3{font-size:clamp(48px,14vw,90px)}}
 
 </style>
 </head>
@@ -7858,6 +7912,7 @@ function show(node, gameId, grade) {
   closeOverlay(); stopClip(); stopCountdown();
   $$(".flyclone,.bigx,.boom").forEach(e => e.remove()); // laufende Animationen beim Wechsel entfernen
   $("#score").style.display = "";
+  if (typeof duoOff === "function") duoOff(); // Zweier-Leiste des Alleinspiels nur dort, wo soloScreen sie setzt
   $("#view").replaceChildren(node);
   document.body.classList.toggle("sek", curArea === "wf"); // weiterführende Schule: ruhigerer Look
   renderTop(gameId, grade);
@@ -7877,7 +7932,20 @@ function renderTop(gameId, grade) {
   right.append(h("button", { class: "btn round ghost", title: "Vollbild", onclick: toggleFS }, "⛶"));
   right.append(h("button", { class: "btn round ghost", title: "Spielmenü", onclick: () => settingsMenu() }, "⚙️"));
   t.append(left, h("div", { class: "titlebox" }, gameId ? gameTitle(gameId) : null), right);
+  fitTitle();
 }
+/* Schmale Bildschirme: Spieltitel so weit verkleinern, dass er zwischen die Knöpfe links und rechts passt */
+function fitTitle() {
+  const t = $("#top"), box = t && t.querySelector(".titlebox"), gt = box && box.firstElementChild;
+  if (!gt) return;
+  gt.style.fontSize = "";
+  const sides = [...t.querySelectorAll(".tside")].map(s => [...s.children].reduce((w, c) => w + c.getBoundingClientRect().width + 8, 0));
+  const cs = getComputedStyle(t), gap = parseFloat(cs.columnGap) || 10;
+  const avail = t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2 * Math.max(...sides, 0) - 2 * gap;
+  const w = gt.getBoundingClientRect().width;
+  if (w > avail && avail > 0) gt.style.fontSize = Math.max(10, parseFloat(getComputedStyle(gt).fontSize) * avail / w * 0.97) + "px";
+}
+addEventListener("resize", () => fitTitle());
 function toggleFS() {
   try {
     const d = document.documentElement;
@@ -11212,21 +11280,29 @@ let DUO = null; // { n: [Name1, Name2], p: [0, 0], t: 0 }
 const DUO_IDS = ["memory", "jeopardy", "abc", "wf", "verdreht", "bild", "wortsalat", "hoehe"];
 const duoFor = g => DUO && DUO_IDS.includes(g.id);
 function duoStart() { DUO.p = [0, 0]; DUO.t = 0; }
-function duoBar() {
-  const bar = h("div", { class: "duobar" });
-  bar.__draw = () => rc(bar, DUO.n.map((n, i) => h("div", { class: "duop" + (DUO.t === i ? " on" : ""), style: "--c:" + COLORS[i] },
-    h("span", { class: "dnm" }, (DUO.t === i ? "👉 " : "") + n), h("span", { class: "dpt" }, String(DUO.p[i])))));
-  bar.__draw(); return bar;
+/* Leiste unten (wie die Teamleiste der Quiz-Show): groß „… ist dran!“ in der Spielerfarbe, links und rechts die Punkte */
+function duoOn() {
+  duoOff();
+  const bar = h("div", { id: "duoscore" });
+  $("#app").append(bar); duoDraw();
 }
-const duoDraw = () => { const b = $(".duobar"); if (b) b.__draw(); };
-function duoTurn(t) { DUO.t = t; duoDraw(); }
-function duoPoint() { DUO.p[DUO.t]++; duoDraw(); const b = $$(".duop")[DUO.t]; if (b) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } }
-const duoWho = () => h("div", { class: "duowho", style: "--c:" + COLORS[DUO.t] }, DUO.n[DUO.t] + " ist dran!");
+function duoOff() { const b = $("#duoscore"); if (b) b.parentNode.removeChild(b); }
+function duoDraw() {
+  const bar = $("#duoscore"); if (!bar || !DUO) return;
+  const side = i => h("div", { class: "dside" + (DUO.t === i ? " on" : "") + (i ? " r" : " l"), style: "--c:" + COLORS[i] }, h("span", { class: "dnm" }, DUO.n[i]), h("span", { class: "dpt" }, String(DUO.p[i])));
+  bar.style.setProperty("--c", COLORS[DUO.t]);
+  rc(bar, side(0), h("div", { class: "dturn" }, h("span", { class: "dhand" }, DUO.t ? "👉" : "👈"), h("b", null, DUO.n[DUO.t]), " ist dran!"), side(1));
+}
+function duoTurn(t) {
+  const changed = DUO.t !== t; DUO.t = t; duoDraw();
+  const tb = $("#duoscore .dturn"); if (changed && tb) { tb.classList.remove("swap"); void tb.offsetWidth; tb.classList.add("swap"); }
+}
+function duoPoint() { DUO.p[DUO.t]++; duoDraw(); const b = $$("#duoscore .dside")[DUO.t]; if (b) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } }
 /* Ende im Zweiermodus: Sieger statt Sterne */
 function duoFinish(g, k) {
   const [a, b] = DUO.p, win = a === b ? -1 : a > b ? 0 : 1;
   win < 0 ? sfx.soft(520) : (sfx.fan(), confetti());
-  const view = soloScreen(g, k); $$(".duobar").forEach(b => b.parentNode.removeChild(b));
+  const view = soloScreen(g, k); duoOff();
   view.append(h("div", { class: "soloend duoend" },
     h("div", { class: "trophy" }, win < 0 ? "🤝" : "🏆"),
     h("h2", null, win < 0 ? "Unentschieden!" : DUO.n[win] + " gewinnt!"),
@@ -11264,7 +11340,7 @@ function duoForm(onDone) {
   }
   return h("div", { class: "duoform" },
     h("div", { class: "duorow" }, inp[0], h("b", null, "gegen"), inp[1]), msg,
-    h("div", { class: "row" }, h("button", { class: "btn green", onclick: go }, "▶ Los geht’s!"), h("button", { class: "btn ghost small", onclick: () => onDone(true) }, "Abbrechen")));
+    h("div", { class: "row" }, h("button", { class: "btn green", onclick: go }, "✔ Namen übernehmen"), h("button", { class: "btn ghost small", onclick: () => onDone(true) }, "Abbrechen")));
 }
 
 /* ---------- Übersicht ---------- */
@@ -11275,16 +11351,20 @@ function soloHome() {
   let form = false;
   function draw() {
     const best = soloBest();
-    const duoBox = DUO
-      ? h("div", { class: "duoon" }, h("span", null, "👫 Zu zweit: ", h("b", { style: "color:" + COLORS[0] }, DUO.n[0]), " gegen ", h("b", { style: "color:" + COLORS[1] }, DUO.n[1])),
-          h("button", { class: "btn ghost small", onclick: () => { form = true; DUO = null; draw(); } }, "✏️ Namen ändern"),
-          h("button", { class: "btn ghost small", onclick: () => { DUO = null; sfx.tick(); draw(); } }, "🙋 Wieder allein spielen"))
-      : form ? duoForm(cancel => { form = false; draw(); })
-      : h("button", { class: "btn duobtn", onclick: () => { form = true; sfx.tick(); draw(); setTimeout(() => { const i = $(".duoin"); if (i) i.focus(); }, 50); } }, "👫 Ich spiele mit einem Freund / einer Freundin");
-    rc(wrap, makeLogo(DUO ? "Zu zweit – wer holt mehr Punkte?" : "Allein spielen – sammle Sterne!"),
-      h("div", { class: "solok" }, h("span", null, "Ich bin in"),
+    const two = !!DUO || form;
+    const modeBtn = (on, label, fn) => h("button", { class: "kp mode" + (on ? " on" : ""), onclick: fn }, label);
+    const setRow = h("div", { class: "sset" },
+      h("div", { class: "srow" }, h("span", { class: "slab" }, "Ich bin in"),
         h("div", { class: "kpills" }, [1, 2, 3, 4].map(x => h("button", { class: "kp" + (x === k ? " on" : ""), onclick: () => { k = x; store.set("qb_solo_k", x); sfx.tick(); draw(); } }, x + ". Klasse")))),
-      duoBox,
+      h("div", { class: "srow" }, h("span", { class: "slab" }, "Wer spielt?"),
+        h("div", { class: "kpills" },
+          modeBtn(!two, "🙋 Ich spiele alleine", () => { DUO = null; form = false; sfx.tick(); draw(); }),
+          modeBtn(two, "👫 Ich spiele mit einem Freund / einer Freundin", () => { if (two) return; form = true; sfx.tick(); draw(); setTimeout(() => { const i = $(".duoin"); if (i) i.focus(); }, 50); }))),
+      DUO ? h("div", { class: "duoon" }, h("span", null, h("b", { style: "color:" + COLORS[0] }, DUO.n[0]), " gegen ", h("b", { style: "color:" + COLORS[1] }, DUO.n[1])),
+              h("button", { class: "btn ghost small", onclick: () => { form = true; DUO = null; draw(); } }, "✏️ Namen ändern"))
+        : form ? duoForm(cancel => { form = false; draw(); }) : null);
+    rc(wrap, makeLogo(DUO ? "Zu zweit – wer holt mehr Punkte?" : "Allein spielen – sammle Sterne!"),
+      setRow,
       h("div", { class: "games solog" }, SOLO.map(g => {
         const b = best[g.id + "_" + k], two = DUO_IDS.includes(g.id);
         return h("button", { class: "game sgame2" + (DUO && !two ? " solo1" : ""), style: `--c1:${g.c1};--c2:${g.c2}`, onclick: () => { ac(); g.run(k); } },
@@ -11303,7 +11383,7 @@ function soloHome() {
 function soloScreen(g, k) {
   const view = h("div", { class: "lwrap solo" });
   show(view, g.id, k); hideScore();
-  if (duoFor(g)) $("#view").prepend(duoBar());
+  if (duoFor(g)) duoOn(); else duoOff();
   cleanup = () => { $("#score").style.display = ""; };
   return view;
 }
@@ -11364,7 +11444,7 @@ function soloMC(g, k, rounds, opts = {}) {
     const choiceEls = btns.map((b, j) => readChoices ? h("div", { class: "schw" }, b, h("button", { class: "sspk", "aria-label": "Antwort vorlesen", title: "Antwort vorlesen", onclick: e => { e.stopPropagation(); speak(choices[j]); } }, "🔊")) : b);
     rc(view, 
       h("div", { class: "vinfo" }, h("span", { class: "pill" }, `Frage ${i + 1} / ${rounds.length}`), duo ? null : scorePill),
-      duo ? duoWho() : null, extra, qBox, readBtn, h("div", { class: "schoices" + (choices.length === 2 ? " two" : "") }, choiceEls), fb);
+      extra, qBox, readBtn, h("div", { class: "schoices" + (choices.length === 2 ? " two" : "") }, choiceEls), fb);
     if (r.pre) r.pre(extra, timers);
     if (!r.noRead && (k <= 2 || opts.autoRead)) timers.push(setTimeout(() => speakSeq(readList()), 350)); // Kl. 1–2: automatisch vorlesen (Frage + Antworten)
     function answer(c) {
@@ -11480,7 +11560,7 @@ function soloWortsalat(k) {
         else { miss++; t.classList.remove("nope"); void t.offsetWidth; t.classList.add("nope"); sfx.bad(); }
       }); return t; });
     rc(view, h("div", { class: "vinfo" }, h("span", { class: "pill" }, `Wort ${i + 1} / ${pool.length}`), duo ? null : h("span", { class: "pill star" }, "✅ " + clean)),
-      duo ? duoWho() : null, h("div", { class: "wspic" }, picEl(pic)), h("div", { class: "slots", "data-w": word }, slots), h("div", { class: "ltiles" }, tiles), fb);
+      h("div", { class: "wspic" }, picEl(pic)), h("div", { class: "slots", "data-w": word }, slots), h("div", { class: "ltiles" }, tiles), fb);
   }
 }
 /* ---------- Tier-Memory ---------- */
@@ -11498,9 +11578,7 @@ function soloMemory(k) {
     c.el = h("div", { class: "mcard", onclick: () => flip(c) }, h("div", { class: "in" }, h("div", { class: "face back" }, "?"), c.front));
     grid.append(c.el);
   });
-  const who = duo ? duoWho() : null;
-  view.append(h("div", { class: "vinfo" }, h("span", { class: "pill" }, "Finde alle " + pairs + " Paare!"), duo ? null : movesEl), who, grid);
-  const whoUpd = () => { if (who) { who.textContent = DUO.n[DUO.t] + " ist dran!"; who.style.setProperty("--c", COLORS[DUO.t]); } };
+  view.append(h("div", { class: "vinfo" }, h("span", { class: "pill" }, "Finde alle " + pairs + " Paare!"), duo ? h("span", { class: "pill" }, "Paar gefunden = nochmal dran") : movesEl), grid);
   function flip(c) {
     if (lock || c.el.classList.contains("up") || c.el.classList.contains("done")) return;
     c.el.classList.add("up"); playClip(c.a.id);
@@ -11508,7 +11586,7 @@ function soloMemory(k) {
     moves++; movesEl.textContent = "Züge: " + moves;
     if (first.a === c.a) { const a = first; first = null; setTimeout(() => { a.el.classList.add("done"); c.el.classList.add("done"); sfx.ok(); found++; if (duo) duoPoint(); /* Paar gefunden: nochmal dran */
       if (found === pairs) setTimeout(() => soloFinish(g, k, moves <= pairs * 1.5 ? 3 : moves <= pairs * 2 ? 2 : moves <= pairs * 3 ? 1 : 0, `${moves} Züge für ${pairs} Paare`, moves, true), 900); }, 500); }
-    else { lock = true; const a = first; first = null; setTimeout(() => { a.el.classList.remove("up"); c.el.classList.remove("up"); lock = false; if (duo) { duoTurn(1 - DUO.t); whoUpd(); } }, 1300); }
+    else { lock = true; const a = first; first = null; setTimeout(() => { a.el.classList.remove("up"); c.el.classList.remove("up"); lock = false; if (duo) duoTurn(1 - DUO.t); }, 1300); }
   }
 }
 /* ---------- Höher oder Tiefer ---------- */
@@ -11537,7 +11615,7 @@ function soloHoehe(k) {
         rc(fb, h("div", { class: "sfbt no" }, "Leider falsch!"), h("button", { class: "btn green", onclick: () => soloFinish(g, k, st, "Kette: " + chain, chain, false) }, "🏁 Ergebnis")); }
     };
     rc(view, h("div", { class: "vinfo" }, h("span", { class: "pill" }, theme.t), duo ? h("span", { class: "pill" }, `Tipp ${turns + 1} / ${DUO_TURNS}`) : h("span", { class: "pill star" }, "🔗 Kette: " + chain)),
-      duo ? duoWho() : null, h("div", { class: "hrow" }, card(cur, true),
+      h("div", { class: "hrow" }, card(cur, true),
         h("div", { class: "hbtns" }, h("button", { class: "hup", onclick: () => choose(true) }, "⬆", h("small", null, "MEHR")), h("button", { class: "hdn", onclick: () => choose(false) }, "⬇", h("small", null, "WENIGER"))),
         card(nxt, false)), fb);
   }
@@ -11633,6 +11711,40 @@ function bedSvg() {
     <g class='bfly'><g class='bw'><ellipse cx='-4' cy='0' rx='5' ry='7' fill='#f97316'/><ellipse cx='4' cy='0' rx='5' ry='7' fill='#f97316'/><ellipse cx='-3.5' cy='6' rx='3' ry='4' fill='#fb923c'/><ellipse cx='3.5' cy='6' rx='3' ry='4' fill='#fb923c'/></g><rect x='-1' y='-6' width='2' height='15' rx='1' fill='#1f2937'/></g>
   </svg>`;
 }
+/* Leck-Animation: Wasser spritzt aus einer offenen Rohrseite (selbst gezeichnet: Strahl, Tropfen mit Schwerkraft, Gischt, Pfütze) */
+function pipeSpray(grid, el, d) {
+  const cw = el.offsetWidth, ch = el.offsetHeight;
+  const x = el.offsetLeft + cw / 2 + P_D[d][1] * cw / 2, y = el.offsetTop + ch / 2 + P_D[d][0] * ch / 2;
+  const ang = { 1: -90, 2: 0, 4: 90, 8: 180 }[d];
+  const box = h("div", { class: "spray", style: `left:${x}px;top:${y}px;--s:${cw}px` });
+  /* Strahl: sich auffächernder, flackernder Wasserkegel in Richtung der Öffnung */
+  const jet = h("div", { class: "sjet", style: `transform:rotate(${ang}deg)` });
+  jet.innerHTML = `<svg viewBox='0 0 100 60' aria-hidden='true'><defs><linearGradient id='sjg${d}' x1='0' x2='1'><stop offset='0' stop-color='#bae6fd'/><stop offset='.25' stop-color='#38bdf8' stop-opacity='.95'/><stop offset='.7' stop-color='#0ea5e9' stop-opacity='.6'/><stop offset='1' stop-color='#0284c7' stop-opacity='0'/></linearGradient></defs>`
+    + `<path class='sj1' d='M0 24 C30 20 60 8 100 0 L100 60 C60 52 30 40 0 36 Z' fill='url(#sjg${d})'/>`
+    + `<path class='sj2' d='M0 27 C35 25 65 18 96 12 M0 33 C35 35 65 42 96 48' stroke='#fff' stroke-opacity='.7' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>`;
+  box.append(jet);
+  /* Tropfen: fliegen in Strahlrichtung los (gestreut) und fallen dann nach unten */
+  const rad = a => a * Math.PI / 180;
+  for (let i = 0; i < 26; i++) {
+    const a = rad(ang + (Math.random() - 0.5) * 60), v = cw * (0.7 + Math.random() * 0.8), g = cw * (0.55 + Math.random() * 0.4);
+    const vx = Math.cos(a) * v, vy = Math.sin(a) * v;
+    const sz = cw * (0.06 + Math.random() * 0.06);
+    box.append(h("i", { class: "sdrop", style: `--x1:${(vx * 0.55).toFixed(1)}px;--y1:${(vy * 0.55 + g * 0.12).toFixed(1)}px;--x2:${vx.toFixed(1)}px;--y2:${(vy + g).toFixed(1)}px;`
+      + `--sz:${sz.toFixed(1)}px;--du:${(0.65 + Math.random() * 0.45).toFixed(2)}s;--dl:${(-Math.random() * 1.1).toFixed(2)}s` }));
+  }
+  /* Gischt: ein paar weiche, helle Wolken direkt an der Öffnung */
+  for (let i = 0; i < 4; i++) {
+    const a = rad(ang + (Math.random() - 0.5) * 40), r = cw * (0.15 + Math.random() * 0.2);
+    box.append(h("i", { class: "smist", style: `--x2:${(Math.cos(a) * r).toFixed(1)}px;--y2:${(Math.sin(a) * r).toFixed(1)}px;--dl:${(-Math.random() * 0.9).toFixed(2)}s` }));
+  }
+  /* Pfütze dort, wo die Tropfen landen (nicht bei Lecks nach oben – da fällt alles aufs Rohr zurück) */
+  if (d !== 1) {
+    const px = P_D[d][1] * cw * 0.75, py = d === 4 ? ch * 0.95 : ch * 0.5;
+    box.append(h("i", { class: "spud", style: `--px:${px.toFixed(1)}px;--py:${py.toFixed(1)}px` }));
+  }
+  grid.append(box);
+  return box;
+}
 function soloRohr(k) {
   const g = soloById("rohr"), view = soloScreen(g, k), later = bauTimers();
   const SIZES = { 1: [[3, 4], [3, 4], [4, 4]], 2: [[4, 4], [4, 5], [5, 5]], 3: [[5, 5], [5, 6], [6, 6]], 4: [[6, 6], [6, 7], [7, 7]] }[k];
@@ -11724,19 +11836,23 @@ function soloRohr(k) {
       cells.forEach(c => { c.el.style.setProperty("--wd", delay(c).toFixed(2) + "s"); c.el.classList.toggle("wet", c.wet); });
       const end = at(rt, C - 1);
       flowNo++; cells.forEach(c => c.el.classList.remove("leak"));
+      grid.querySelectorAll(".spray").forEach(x => x.parentNode.removeChild(x));
       if (!(end.wet && (mask(end) & 2))) { if (leakShown) { leakShown = false; rc(fb, hint0()); } return; }
       /* Verbindung steht – aber läuft irgendwo Wasser ins Leere? (offene Seite zum Rand oder zu einem nicht passenden Rohr) */
-      const leaks = cells.filter(c => c.wet && [1, 2, 4, 8].some(d => {
+      const open = (c, d) => {
         if (!(mask(c) & d)) return false;
         if ((c === start && d === 8) || (c === end && d === 2)) return false; // Tank und Beet
         const nr = c.r + P_D[d][0], nc = c.c + P_D[d][1];
         return nr < 0 || nc < 0 || nr >= R || nc >= C || !(mask(at(nr, nc)) & P_OPP[d]);
-      }));
+      };
+      const leaks = cells.filter(c => c.wet && [1, 2, 4, 8].some(d => open(c, d)));
       view.__leaks = leaks.length; /* nur für automatische Tests */
       if (!leaks.length) return done(delay(end) + 0.35);
       const t = Math.max(...cells.map(delay)) * 1000 + 250;
       const my = ++flowNo;
-      later(() => { if (solved || my !== flowNo) return; leaks.forEach(c => { c.el.classList.remove("leak"); void c.el.offsetWidth; c.el.classList.add("leak"); }); sfx.soft(240); }, t);
+      later(() => { if (solved || my !== flowNo) return;
+        leaks.forEach(c => { c.el.classList.remove("leak"); void c.el.offsetWidth; c.el.classList.add("leak"); [1, 2, 4, 8].filter(d => open(c, d)).forEach(d => pipeSpray(grid, c.el, d)); });
+        sfx.soft(240); }, t);
       if (!leakShown) { leakShown = true; rc(fb, h("div", { class: "sfbt no" }, "Fast! Hier läuft noch Wasser aus."), h("div", { class: "sexp" }, leaks.length === 1 ? "Dreh das rot blinkende Rohr, damit kein Wasser ins Leere läuft." : "Dreh die rot blinkenden Rohre, damit kein Wasser ins Leere läuft.")); }
     }
     function done(t0) {
@@ -11857,7 +11973,7 @@ function soloBaumeister(k) {
   function next() {
     if (round >= ROUNDS) return soloFinish(g, k, mistakeStars(mistakes), `${ROUNDS} Baupläne · ${mistakes} Fehler` + (timeouts ? ` · ${timeouts}× Zeit um` : ""), mistakes, true);
     const { R, C, mirror } = cfg, half = C / 2;
-    let sel = 1, won = false, left = LIMIT;
+    let sel = 1, won = false, left = LIMIT, started = !LIMIT;
     const myRound = round;
     /* Spiegeln: linke Hälfte ist vorgegeben, rechte Hälfte wird gebaut */
     const plan = pattern(R, mirror ? half : C);
@@ -11879,27 +11995,41 @@ function soloBaumeister(k) {
     }
     function drawCells() { cellsEl.forEach((b, i) => { b.replaceChildren(block(build[i])); }); }
     function paint(i) {
+      if (!started) { goBtn.classList.remove("nudge"); void goBtn.offsetWidth; goBtn.classList.add("nudge"); return; } // erst „Zeit starten“
       if (won || fixed(i)) return;
       build[i] = build[i] === sel ? 0 : sel; sfx.soft(build[i] ? 520 : 330);
       cellsEl[i].classList.remove("bad"); drawCells();
     }
     /* Nach dem Lösen (oder wenn die Zeit um ist) wird der Prüfen-Knopf selbst zum Weiter-Knopf – kein Scrollen nötig */
-    const goBtn = h("button", { class: "btn green big", onclick: () => check() }, "✔ Fertig – prüfen");
+    const goBtn = h("button", { class: "btn green big bmgo-btn", onclick: () => started ? check() : ready() }, LIMIT ? "⏱ Zeit starten" : "✔ Fertig – prüfen");
+    /* Klasse 3/4: große Uhr unten neben dem Knopf; vor dem Start „Auf die Plätze – fertig – los!“ */
+    const clock = LIMIT ? h("div", { class: "bmclock" }, h("span", { class: "ci" }, "⏱"), h("b", null, String(left)), h("small", null, "Sek.")) : null;
+    const clockSet = () => { clock.querySelector("b").textContent = String(Math.max(0, left)); clock.classList.toggle("low", left <= 10); };
+    function ready() {
+      if (started || goBtn.disabled) return;
+      goBtn.disabled = true; goBtn.textContent = "Gleich geht’s los …";
+      const big = h("div", { class: "bmready" }); view.append(big);
+      const step = (txt, cls, tone, ms, then) => later(() => { if (round !== myRound) return; big.className = "bmready " + cls; big.textContent = txt; void big.offsetWidth; big.classList.add("show"); sfx.soft(tone); later(then, ms); }, 0);
+      step("Auf die Plätze …", "s1", 440, 800, () => step("Fertig …", "s2", 520, 800, () => step("Los!", "s3", 880, 650, () => {
+        if (round !== myRound) return;
+        if (big.parentNode) big.parentNode.removeChild(big);
+        started = true; buildGrid.classList.remove("wait"); clock.classList.add("run");
+        goBtn.disabled = false; goBtn.textContent = "✔ Fertig – prüfen"; later(tick, 1000);
+      })));
+    }
     function toNext() {
       goBtn.textContent = round + 1 >= ROUNDS ? "🏁 Ergebnis" : "➡ Nächster Bauplan";
       goBtn.classList.add("pulse"); goBtn.onclick = () => { round++; next(); };
     }
-    const timePill = LIMIT ? h("span", { class: "pill bmtime" }, "⏱ " + left + " s") : null;
     function tick() {
-      if (won || round !== myRound || !timePill.isConnected) return;
-      left--; timePill.textContent = "⏱ " + Math.max(0, left) + " s";
-      timePill.classList.toggle("low", left <= 10);
+      if (won || round !== myRound || !clock.isConnected) return;
+      left--; clockSet();
       if (left <= 10 && left > 0) sfx.soft(880);
       if (left <= 0) return timeUp();
       later(tick, 1000);
     }
     function timeUp() {
-      won = true; timeouts++; mistakes += 2; sfx.bad();
+      won = true; timeouts++; mistakes += 2; sfx.bad(); clock.classList.remove("run");
       view.querySelector(".pill.star").textContent = "❌ " + mistakes;
       build.forEach((v, i) => { if (v !== target[i]) { build[i] = target[i]; cellsEl[i].classList.add("fix"); } });
       drawCells();
@@ -11910,7 +12040,7 @@ function soloBaumeister(k) {
       if (won) return;
       const bad = []; build.forEach((v, i) => { if (v !== target[i]) bad.push(i); });
       if (!bad.length) {
-        won = true; sfx.ok(); buildGrid.classList.add("done"); confetti(25);
+        won = true; sfx.ok(); buildGrid.classList.add("done"); confetti(25); if (clock) clock.classList.remove("run");
         rc(fb, h("div", { class: "sfbt ok" }, mirror ? "Perfekt gespiegelt! 🎉" : "Genau wie im Bauplan! 🎉"));
         toNext();
         return;
@@ -11920,15 +12050,15 @@ function soloBaumeister(k) {
       later(() => bad.forEach(i => cellsEl[i] && cellsEl[i].classList.remove("bad")), 1800);
       rc(fb, h("div", { class: "sfbt no" }, bad.length === 1 ? "Fast! Ein Stein stimmt noch nicht." : `Noch ${bad.length} Steine stimmen nicht.`), h("div", { class: "sexp" }, "Die rot blinkenden Felder musst du ändern."));
     }
-    rc(view, h("div", { class: "vinfo" }, h("span", { class: "pill" }, `Bauplan ${round + 1} / ${ROUNDS}`), h("span", { class: "pill star" }, "❌ " + mistakes), timePill),
+    rc(view, h("div", { class: "vinfo" }, h("span", { class: "pill" }, `Bauplan ${round + 1} / ${ROUNDS}`), h("span", { class: "pill star" }, "❌ " + mistakes)),
       h("div", { class: "blbl" }, mirror ? "Spiegle die Steine an der roten Linie – baue die rechte Seite!" : "Baue den Bauplan genau nach: Farbe wählen, dann Felder antippen."),
       h("div", { class: "bmwrap" + (mirror ? " one" : "") },
         planGrid ? h("div", { class: "bmbox" }, h("div", { class: "bmt" }, "📋 Bauplan"), planGrid) : null,
         h("div", { class: "bmbox" }, h("div", { class: "bmt" }, mirror ? "↔️ Spiegel-Baustelle" : "🏗️ Deine Baustelle"), buildGrid)),
-      pal, h("div", { class: "row" }, goBtn), fb);
+      pal, h("div", { class: "row bmrow" }, clock, goBtn), fb);
     view.__target = target; view.__fixed = fixed; /* nur für automatische Tests */
     drawPal(); drawCells();
-    if (LIMIT) later(tick, 1000);
+    if (LIMIT) buildGrid.classList.add("wait");
   }
 }
 
