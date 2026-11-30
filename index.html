@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EdL/usZ0JIPtPMM7rp1SS2ii7yyfApKKbxG0vP2P2Os='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JqgJYKom4Z6ief/xqMefz8uA2o1wNKbGtFlwjP1ndz4='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quizzlyboard</title>
@@ -1184,6 +1184,7 @@ body.sek .game h2{font-weight:900}
 }
 @media (max-width:760px){.avleft .avtry > b{display:none}}
 .avtile.giftpulse{border-color:#4ade80;animation:btnpulse 1.4s ease-in-out 3}
+.sheet.navleave{width:min(480px,100%);padding:22px;border-radius:24px;background:#2a2560;border:3px solid #facc15;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 
 </style>
 </head>
@@ -7958,9 +7959,87 @@ let overlayEl = null;
 function openOverlay(node, onBackdrop) {
   closeOverlay();
   overlayEl = h("div", { class: "overlay", onclick: e => { if (e.target === overlayEl && onBackdrop) onBackdrop(); } }, node);
+  overlayEl._bd = onBackdrop;
   document.body.append(overlayEl);
 }
 function closeOverlay() { if (overlayEl) { overlayEl.remove(); overlayEl = null; } stopSpeech(); }
+/* =====================================================================
+   Zurück-Taste / Zurück-Geste des Browsers
+   Jede Ebene (Startseite → Seite/Spiel → Fenster) bekommt einen Eintrag in der Browser-Historie.
+   „Zurück“ geht eine Ebene hoch; auf der Startseite fragt ein Fenster, ob man die Seite verlassen will.
+   Einträge werden erst nach der ersten Berührung angelegt (Browser überspringen sonst solche Einträge).
+   ===================================================================== */
+const NAV = { d: 0, armed: false, sync: 0, screen: 0, up: null, fromLanding: false, leaving: false, atHome: false };
+function navLevel() {
+  let L = NAV.screen;
+  if (typeof TUT !== "undefined" && TUT) L++;
+  else if (document.querySelector(".rflip")) L++;
+  else if (overlayEl && !overlayEl.dataset.nav) L++;
+  return L;
+}
+function navSync() {
+  if (!NAV.armed || window.__introRunning || (overlayEl && overlayEl.dataset.nav)) return; // „Verlassen?“-Fenster: nichts anlegen, nochmal Zurück verlässt die Seite
+  const want = navLevel() + 1;
+  try {
+    if (NAV.d < want) { while (NAV.d < want) history.pushState({ qb: ++NAV.d }, ""); }
+    else if (NAV.d > want) { const n = NAV.d - want; NAV.d = want; NAV.sync++; history.go(-n); }
+  } catch (e) {}
+}
+let navT = 0;
+const navLater = () => { clearTimeout(navT); navT = setTimeout(navSync, 0); };
+/* eine Ebene zurück – genau so, als hätte man den passenden Knopf auf der Seite gedrückt */
+function navBack() {
+  if (typeof TUT !== "undefined" && TUT) { TUT.stop = true; return; }
+  if (document.querySelector(".rflip")) { const bd = document.querySelector(".rbd"); if (bd) bd.click(); return; }
+  if (overlayEl && !overlayEl.dataset.nav) {
+    const x = overlayEl.querySelector(".qx");
+    if (x) x.click(); else if (overlayEl._bd) overlayEl._bd(); else closeOverlay();
+    return;
+  }
+  if (NAV.up) { NAV.up(); return; }
+  if (NAV.screen > 0) {
+    if (location.hash) { try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {} }
+    if (NAV.atHome) { store.set("qb_area", null); NAV.fromLanding = false; } // Bereichs-Startseite → Bereichsauswahl
+    return home();
+  }
+}
+function navLeaveAsk() {
+  const box = h("div", { class: "sheet navleave" },
+    h("h3", null, "👋 Quizzlyboard verlassen?"),
+    h("p", null, "Möchtest du die Seite wirklich verlassen?"),
+    h("div", { class: "row" },
+      h("button", { class: "btn green", onclick: () => { closeOverlay(); navLater(); } }, "Hierbleiben"),
+      h("button", { class: "btn ghost", onclick: () => {
+        NAV.armed = false; NAV.leaving = true; closeOverlay();
+        try { history.back(); } catch (e) {}
+        setTimeout(() => { if (NAV.leaving && document.visibilityState === "visible") { NAV.leaving = false; NAV.armed = true;
+          const b = h("div", { class: "sheet navleave" }, h("h3", null, "Du kannst diesen Tab jetzt schließen."), h("div", { class: "row" }, h("button", { class: "btn", onclick: () => { closeOverlay(); navLater(); } }, "OK")));
+          openOverlay(b, () => { closeOverlay(); navLater(); }); overlayEl.dataset.nav = "leave"; } }, 700);
+      } }, "Ja, verlassen")));
+  openOverlay(box, () => { closeOverlay(); navLater(); });
+  overlayEl.dataset.nav = "leave";
+}
+function navInit() {
+  const arm = () => {
+    if (!NAV.armed && !NAV.leaving) { NAV.armed = true; NAV.d = 0; try { history.replaceState({ qb: 0 }, ""); } catch (e) {} }
+    navLater();
+  };
+  addEventListener("click", arm); addEventListener("keydown", arm); addEventListener("touchend", arm, { passive: true });
+  new MutationObserver(navLater).observe(document.body, { childList: true });
+  addEventListener("popstate", e => {
+    const t = e.state && typeof e.state.qb === "number" ? e.state.qb : 0;
+    if (NAV.sync) { NAV.sync--; NAV.d = t; return; }
+    if (!NAV.armed) return;
+    NAV.d = t;
+    if (window.__introRunning) return;
+    if (overlayEl && overlayEl.dataset.nav === "leave") { closeOverlay(); return; } // Vor-Taste im Frage-Fenster
+    const L = navLevel();
+    if (t >= L + 1) return navLater(); // Vor-Taste oder schon passend
+    if (L === 0) return navLeaveAsk();
+    navBack(); navLater();
+  });
+}
+
 function confetti(n = 45) {
   if (REDUCED) return;
   const em = ["🎉", "⭐", "🎈", "✨", "🏆", "🎊"];
@@ -8074,6 +8153,7 @@ function show(node, gameId, grade) {
   $("#score").style.display = "";
   if (typeof duoOff === "function") duoOff(); // Zweier-Leiste des Alleinspiels nur dort, wo soloScreen sie setzt
   $("#view").replaceChildren(node);
+  NAV.screen = 1; NAV.up = null; NAV.atHome = false; navLater();
   document.body.classList.toggle("sek", curArea === "wf"); // weiterführende Schule: ruhigerer Look
   renderTop(gameId, grade);
 }
@@ -8229,13 +8309,11 @@ const makeLogo = sub => h("div", { class: "logo" }, h("div", { class: "word", "a
 function home() {
   DUEL = null;
   const a = store.get("qb_area", null);
-  if (a === "gs") return gsHome();
-  if (a === "solo") return soloHome();
-  if (a === "wf") return wfHome();
-  return landing();
+  if (a === "gs") gsHome(); else if (a === "solo") soloHome(); else if (a === "wf") wfHome(); else landing();
+  NAV.screen = a && NAV.fromLanding ? 1 : 0; NAV.up = null; NAV.atHome = true; navLater(); // Bereich in dieser Sitzung gewählt → „Zurück“ führt zur Bereichsauswahl
 }
 function chooseArea(a) {
-  ac(); store.set("qb_area", a); home();
+  ac(); store.set("qb_area", a); NAV.fromLanding = true; home();
   if (a === "gs" && !session.get("qb_menu")) { session.set("qb_menu", "1"); settingsMenu(); } // beim ersten Mal: Teams anlegen
 }
 function landing() {
@@ -8683,13 +8761,14 @@ function spickzettel() {
     h("div", { class: "kpills" }, h("small", { class: "spklab" }, "Klasse 5–10"), [5, 7, 9].map(pill)));
   function draw() {
     if (!st.game) {
+      NAV.screen = 1; NAV.up = null;
       page.replaceChildren(
         h("h2", null, "📱 Spickzettel"),
         h("p", { class: "hintline" }, "Nur für dich – nicht casten! Wähle Klasse und Spiel."),
         kp(),
         h("div", { class: "sgames" }, SPICK.filter(s => spickHas(s, st.k)).map(s => h("button", { class: "sgame", onclick: () => { st.game = s; st.q = ""; st.open = null; draw(); } },
           h("b", null, s.label), h("small", null, s.items(st.k).length + " Fragen")))),
-        h("div", { class: "row" }, h("button", { class: "btn ghost small", onclick: () => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} home(); } }, "🏠 Zur Startseite")));
+        h("div", { class: "row" }, h("button", { class: "btn ghost small", onclick: () => { try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {} home(); } }, "🏠 Zur Startseite")));
       return;
     }
     const list = h("div", { class: "slist" });
@@ -8727,6 +8806,7 @@ function spickzettel() {
       });
       if (items.length === 1 && q && (!st.open || st.open.nr !== items[0].nr)) { st.open = items[0]; renderDetail(); renderList(); }
     }
+    NAV.screen = 2; NAV.up = () => { st.game = null; draw(); };
     page.replaceChildren(
       h("div", { class: "shead" }, h("button", { class: "btn ghost small", onclick: () => { st.game = null; draw(); } }, "← Spiele"), h("h2", null, st.game.label)),
       kp(), st.game.note ? h("div", { class: "hintline" }, st.game.note) : "",
@@ -9317,7 +9397,7 @@ function legalPage(which) {
 
   const page = h("div", { class: "legal" },
     h("div", { class: "row left" },
-      h("button", { class: "btn small", onclick: () => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} home(); } }, "🏠 Zur Startseite"),
+      h("button", { class: "btn small", onclick: () => { try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {} home(); } }, "🏠 Zur Startseite"),
       h("button", { class: "btn ghost small", onclick: () => impressum.scrollIntoView({ behavior: "smooth" }) }, "Impressum"),
       h("button", { class: "btn ghost small", onclick: () => ds.scrollIntoView({ behavior: "smooth" }) }, "Datenschutz")),
     impressum, ds);
@@ -12909,7 +12989,7 @@ function avatarRoom(tab0) {
 function avVisitList() {
   AV.css();
   const me = AVS.cur(), view = h("div", { class: "home avvisit" });
-  show(view, "avatar", 0); hideScore();
+  show(view, "avatar", 0); hideScore(); NAV.screen = 2; NAV.up = () => avatarRoom();
   rc(view, h("h2", { class: "avvh" }, "🏠 Wen möchtest du besuchen?"),
     h("div", { class: "avvgrid" }, AVS.list().filter(q => q.id !== me.id).map(q => {
       const fig = h("div", { class: "avvfig" }); fig.innerHTML = AV.svg(AVS.avLook(q.look), { cls: "mv-idle" });
@@ -12922,7 +13002,7 @@ function avVisit(id) {
   const me = AVS.cur(), fr = AVS.list().find(q => q.id === id);
   if (!fr) return avVisitList();
   const view = h("div", { class: "avroom avvisitroom" });
-  show(view, "avatar", 0); hideScore();
+  show(view, "avatar", 0); hideScore(); NAV.screen = 3; NAV.up = () => avVisitList();
   let tab = "hat", amount = 1, stop = null;
   const stage = h("div", { class: "avbig" }), msg = h("div", { class: "avmsg" }), tabsEl = h("div", { class: "avtabs" }), panel = h("div", { class: "avpanel" });
   const myStars = h("b", null, "⭐ " + me.stars);
@@ -14458,6 +14538,7 @@ function boot() {
   else if (location.hash === "#impressum" || location.hash === "#datenschutz") { legalPage(location.hash.slice(1)); }
   else if (S.intro && !session.get("qb_intro")) { session.set("qb_intro", "1"); intro(firstMenu); }
   else { home(); firstMenu(); }
+  navInit();
   addEventListener("hashchange", () => { if (location.hash === "#spickzettel") spickzettel(); else if (location.hash === "#impressum" || location.hash === "#datenschutz") legalPage(location.hash.slice(1)); });
   logoSwapLoop();
 }
