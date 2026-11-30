@@ -1175,6 +1175,7 @@ body.sek .game h2{font-weight:900}
   .avtry{background:#173a5c}
 }
 @media (max-width:760px){.avleft .avtry > b{display:none}}
+.avtile.giftpulse{border-color:#4ade80;animation:btnpulse 1.4s ease-in-out 3}
 
 </style>
 </head>
@@ -11902,7 +11903,10 @@ const AV = (() => {
     rund: () => eyeWhites + `<circle cx='109' cy='95' r='4.2' fill='${OUT}'/><circle cx='131' cy='95' r='4.2' fill='${OUT}'/>`,
     froh: () => eyeWhites + `<circle cx='108' cy='93' r='5' fill='${OUT}'/><circle cx='132' cy='93' r='5' fill='${OUT}'/><circle cx='109.5' cy='91' r='1.6' fill='#fff'/><circle cx='133.5' cy='91' r='1.6' fill='#fff'/><path d='M88,78 q15,-8 30,0 M122,78 q15,-8 30,0' fill='none' stroke='${OUT}' stroke-width='2.6' stroke-linecap='round'/>`,
     keck: () => eyeWhites + `<circle cx='110' cy='96' r='4.2' fill='${OUT}'/><circle cx='133' cy='96' r='4.2' fill='${OUT}'/><path d='M86,80 L119,86 M154,80 L121,86' stroke='${OUT}' stroke-width='3' stroke-linecap='round'/>`,
-    muede: () => eyeWhites + `<circle cx='108' cy='98' r='4.2' fill='${OUT}'/><circle cx='132' cy='98' r='4.2' fill='${OUT}'/><path d='M86,90 Q103,82 120,90 L120,78 L86,78 Z M120,90 Q137,82 154,90 L154,78 L120,78 Z' fill='VAR_SKIN'/><path d='M86,90 Q103,82 120,90 M120,90 Q137,82 154,90' fill='none' stroke='${OUT}' stroke-width='2.4'/>`,
+    muede: () => eyeWhites + `<circle cx='108' cy='98' r='4.2' fill='${OUT}'/><circle cx='132' cy='98' r='4.2' fill='${OUT}'/>`
+      + `<clipPath id='avEyeC'><ellipse cx='103' cy='92' rx='17' ry='20'/><ellipse cx='137' cy='92' rx='17' ry='20'/></clipPath>`
+      + `<g clip-path='url(#avEyeC)'><rect x='80' y='66' width='80' height='25' fill='VAR_SKIN'/><path d='M84,91 Q103,84 122,91 M118,91 Q137,84 156,91' fill='none' stroke='${OUT}' stroke-width='2.6'/></g>`
+      + `<ellipse cx='103' cy='92' rx='17' ry='20' fill='none' ${st}/><ellipse cx='137' cy='92' rx='17' ry='20' fill='none' ${st}/>`,
     sterne: () => eyeWhites + [109, 131].map(x => `<path transform='translate(${x} 94) scale(.55)' d='M0,-11 l3,7 8,1 -6,5 2,8 -7,-4 -7,4 2,-8 -6,-5 8,-1z' fill='#f59e0b' ${st1}/>`).join(""),
     herz: () => eyeWhites + [109, 131].map(x => `<path transform='translate(${x} 95) scale(.5)' d='M0,8 C-14,-2 -9,-14 0,-6 C9,-14 14,-2 0,8z' fill='#ef4444' ${st1}/>`).join("")
   };
@@ -11935,7 +11939,9 @@ const AV = (() => {
     },
     afro: {
       back: c => `<g fill='${col(c)}' ${st}>` + [[52, 96, 22], [48, 66, 24], [66, 40, 26], [96, 24, 28], [130, 20, 28], [162, 32, 27], [186, 58, 24], [192, 90, 22]].map(([x, y, r]) => `<circle cx='${x}' cy='${y}' r='${r}'/>`).join("") + `</g><ellipse cx='120' cy='60' rx='70' ry='44' fill='${col(c)}'/>`,
-      front: c => P("M58,86 C62,62 92,56 120,58 C148,56 178,62 182,86 C170,74 150,70 120,70 C90,70 70,74 58,86 Z", c),
+      // Haaransatz mit Locken-Bögen; Umriss nur am Ansatz, damit keine Linie quer durchs Haar läuft
+      front: c => `<path d='M54,94 C48,42 90,26 120,28 C150,26 192,42 186,94 C182,80 174,70 162,70 A10,8 0 0 0 142,68 A10,8 0 0 0 122,68 A10,8 0 0 0 102,68 A10,8 0 0 0 82,70 C68,70 58,80 54,94 Z' fill='${col(c)}'/>`
+        + `<path d='M186,94 C182,80 174,70 162,70 A10,8 0 0 0 142,68 A10,8 0 0 0 122,68 A10,8 0 0 0 102,68 A10,8 0 0 0 82,70 C68,70 58,80 54,94' fill='none' ${st}/>`,
       // unter einem Hut: Locken quellen seitlich unter der Krempe hervor
       capped: c => `<g fill='${col(c)}' ${st}>` + [[50, 84, 16], [44, 106, 15], [52, 126, 12], [190, 84, 16], [196, 106, 15], [188, 126, 12]].map(([x, y, r]) => `<circle cx='${x}' cy='${y}' r='${r}'/>`).join("") + `</g>`
     },
@@ -12771,7 +12777,8 @@ function avatarRoom(tab0) {
     const own = it.price === 0 || p.owned.includes(it.id);
     if (own) { delete tryOn[it.slot]; return set(l => { if (l.items[it.slot] === it.id && it.slot !== "move") delete l.items[it.slot]; else l.items[it.slot] = it.id; }, it.slot === "move"); }
     // noch nicht gekauft → anprobieren (nochmal antippen = wieder ausziehen)
-    if (tryOn[it.slot] === it.id) delete tryOn[it.slot]; else tryOn[it.slot] = it.id;
+    // immer nur EIN Teil zur Anprobe (kein Kombinieren)
+    tryOn = tryOn[it.slot] === it.id ? {} : { [it.slot]: it.id };
     sfx.tick(); drawStage(); drawPanel(); drawTry();
     if (tryOn[it.slot] && it.slot === "move") showMove();
   }
@@ -12792,8 +12799,7 @@ function avatarRoom(tab0) {
       h("div", { class: "avtrylist" }, tried.map(it => h("span", { class: "avtrychip" }, it.name + " ⭐" + it.price,
         h("button", { class: "avtrybuy", title: it.name + " kaufen", disabled: p.stars < it.price, onclick: () => buy([it]) }, "kaufen"),
         h("button", { class: "avtryx", "aria-label": it.name + " ausziehen", onclick: () => { delete tryOn[it.slot]; drawStage(); drawPanel(); drawTry(); } }, "✕")))),
-      tried.length > 1 || miss > 0 ? h("span", { class: "avtrysum" }, (tried.length > 1 ? `Zusammen ⭐ ${cost}` : "") + (miss > 0 ? `${tried.length > 1 ? " – " : ""}dir fehlen noch ${miss} ${miss === 1 ? "Stern" : "Sterne"}` : "")) : null,
-      tried.length > 1 && miss <= 0 ? h("button", { class: "btn green", onclick: () => buy(tried) }, `⭐ Alles kaufen (${cost})`) : null,
+      miss > 0 ? h("span", { class: "avtrysum" }, `Dir fehlen noch ${miss} ${miss === 1 ? "Stern" : "Sterne"}`) : null,
       h("button", { class: "btn ghost small", onclick: () => { tryOn = {}; drawStage(); drawPanel(); drawTry(); } }, "Anprobe beenden")));
   }
   const sec = (title, kids, cls = "avgrid") => [h("div", { class: "avsec" }, title), h("div", { class: cls }, kids)];
@@ -12833,12 +12839,25 @@ function avatarRoom(tab0) {
       h("button", { class: "btn ghost small", onclick: () => avProfiles(() => avatarRoom(tab)) }, "👥 Profil wechseln"),
       h("button", { class: "btn ghost small", onclick: () => avBackup(() => avatarRoom(tab)) }, "💾 Sicherungscode")));
   drawStage(); drawPanel();
+  /* Geschenk ansehen: passender Bereich, Teil kurz anziehen, dann anlegen oder später */
+  function showGift(it, from) {
+    const SLOT_TAB = { hat: "hat", eyewear: "acc", neck: "acc", back: "acc", top: "top", bottom: "bottom", shoes: "shoes", held: "held", move: "moves" };
+    tab = SLOT_TAB[it.slot]; tryOn = { [it.slot]: it.id }; drawStage(); drawPanel();
+    if (it.slot === "move") showMove();
+    msg.replaceChildren(h("div", { class: "avask gift" }, h("b", null, `🎁 ${it.name} von ${from} gehört jetzt dir!`),
+      h("button", { class: "btn green", onclick: () => { tryOn = {}; msg.replaceChildren(); set(l => { l.items[it.slot] = it.id; }, true); } }, "👕 Anlegen"),
+      h("button", { class: "btn ghost small", onclick: () => { tryOn = {}; msg.replaceChildren(); drawStage(); drawPanel(); } }, "Später")));
+    const tileEl = [...panel.querySelectorAll(".avtile")].find(t => t.title === it.name);
+    if (tileEl) { tileEl.classList.add("giftpulse"); tileEl.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  }
   // Geschenke von anderen Profilen zeigen
   if (p.gifts && p.gifts.length) {
     const g = p.gifts.splice(0); AVS.save();
+    const stars = g.filter(x => x.stars), items = g.filter(x => avItem(x.item));
     msg.replaceChildren(h("div", { class: "avask gift" }, h("b", null, "🎁 Geschenke für dich!"),
-      h("span", null, g.map(x => x.stars ? `${x.from}: ⭐ ${x.stars}` : `${x.from}: ${(avItem(x.item) || {}).name || "?"}`).join(" · ")),
-      h("button", { class: "btn green", onclick: () => msg.replaceChildren() }, "Danke!")));
+      stars.length ? h("span", null, stars.map(x => `${x.from}: ⭐ ${x.stars}`).join(" · ")) : null,
+      items.map(x => h("button", { class: "btn green", onclick: () => showGift(avItem(x.item), x.from) }, `🎁 ${avItem(x.item).name} von ${x.from} ansehen`)),
+      items.length ? null : h("button", { class: "btn green", onclick: () => msg.replaceChildren() }, "Danke!")));
     setTimeout(() => { sfx.tada(); confetti(30); }, 300);
   }
 }
