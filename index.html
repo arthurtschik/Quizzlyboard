@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WQhDYlmOEOPkcLszoE7CNluoO1tFdDwJJQbqjROwzCI='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EdL/usZ0JIPtPMM7rp1SS2ii7yyfApKKbxG0vP2P2Os='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quizzlyboard</title>
@@ -1120,6 +1120,12 @@ body.sek .game h2{font-weight:900}
 .avpsel b{font-size:16px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .avpact{display:flex;gap:4px}
 .avnewp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.avprof{position:relative}
+.avpopbg{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;border-radius:inherit;background:rgba(10,8,40,.72);animation:pop .2s}
+.avpop{width:min(340px,100%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:20px;background:#2a2560;border:3px solid #facc15;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.avpop h4{margin:0;font-size:20px}
+.avpop .avpfig{width:90px;height:150px}
+.avpop .avnewp .duoin{width:100%;max-width:none}
 .avbackup{max-width:min(620px,94vw);text-align:center}
 .avcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(18px,3vmin,26px);font-weight:800;letter-spacing:.06em;padding:12px;border-radius:14px;background:#0f172a;color:#facc15;word-break:break-all;margin:8px 0}
 .avcodein{width:min(460px,86vw);font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase}
@@ -12702,7 +12708,6 @@ function avProfiles(onChange) {
       h("div", { class: "avplist" }, D.list.map(p => {
         const fig = h("div", { class: "avpfig" }); fig.innerHTML = AV.svg(AVS.avLook(p.look), { cls: "still", viewBox: "20 -30 200 340" });
         const isCur = p.id === D.cur;
-        if (mode && mode.rename === p.id) return h("div", { class: "avpcard on" }, fig, nameForm(p.name, n => { p.name = n; AVS.save(); mode = null; draw(); }));
         return h("div", { class: "avpcard" + (isCur ? " on" : "") },
           h("button", { class: "avpsel", onclick: () => { AVS.select(p.id); sfx.tick(); closeOverlay(); if (onChange) onChange(); } }, fig, h("b", null, p.name), h("small", null, "⭐ " + p.stars)),
           h("div", { class: "avpact" },
@@ -12712,6 +12717,14 @@ function avProfiles(onChange) {
       })),
       mode === "neu" ? nameForm("", n => { AVS.add(n); mode = null; sfx.tada(); closeOverlay(); if (onChange) onChange(); })
         : D.list.length < AVS.MAX ? h("button", { class: "btn green", onclick: () => { mode = "neu"; draw(); } }, "➕ Neues Profil") : h("p", { class: "hintline" }, "Es sind schon 30 Profile angelegt."));
+    /* Umbenennen: kleines Fenster über der Profilliste */
+    const rp = mode && mode.rename && D.list.find(q => q.id === mode.rename);
+    if (rp) {
+      const fig = h("div", { class: "avpfig" }); fig.innerHTML = AV.svg(AVS.avLook(rp.look), { cls: "still", viewBox: "20 -30 200 340" });
+      box.append(h("div", { class: "avpopbg", onclick: e => { if (e.target === e.currentTarget) { mode = null; draw(); } } },
+        h("div", { class: "avpop", role: "dialog", "aria-label": "Namen ändern" }, fig, h("h4", null, "✏️ Namen ändern"),
+          nameForm(rp.name, n => { rp.name = n; AVS.save(); mode = null; draw(); }))));
+    }
   }
   draw(); openOverlay(box);
 }
