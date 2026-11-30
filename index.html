@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LcP1cRVTBPd2s0zxB0Ojy1283VqBssMhrR1vrVOfRlI='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quizzlyboard</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YzFkOTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNDBhMzgiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJxIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY3YWI4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmYyZDg3Ii8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZTA2NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYjgwMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJnbG93IiB4PSItMzAlIiB5PSItMzAlIiB3aWR0aD0iMTYwJSIgaGVpZ2h0PSIxNjAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxNiIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNiIgZmlsbD0idXJsKCNiZykiLz4KICA8ZyBvcGFjaXR5PSIuNTUiIGZpbHRlcj0idXJsKCNnbG93KSI+PGNpcmNsZSBjeD0iMjQ0IiBjeT0iMjM4IiByPSIxMzQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGQ5ZCIgc3Ryb2tlLXdpZHRoPSI3NCIvPjxwYXRoIGQ9Ik0zMTggMzEyIEwzOTIgMzg2IiBzdHJva2U9IiNmZmQyM2YiIHN0cm9rZS13aWR0aD0iNzQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDEyKSIgb3BhY2l0eT0iLjM1Ij48Y2lyY2xlIGN4PSIyNDQiIGN5PSIyMzgiIHI9IjEzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9Ijc0Ii8+PHBhdGggZD0iTTMxOCAzMTIgTDM5MiAzODYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSI3NCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPgogIDxjaXJjbGUgY3g9IjI0NCIgY3k9IjIzOCIgcj0iMTM0IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcSkiIHN0cm9rZS13aWR0aD0iNzQiLz4KICA8cGF0aCBkPSJNMzE4IDMxMiBMMzkyIDM4NiIgc3Ryb2tlPSJ1cmwoI3QpIiBzdHJva2Utd2lkdGg9Ijc0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTY4IDE2OCBBMTEwIDExMCAwIDAgMSAyMzYgMTI2IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxjaXJjbGUgY3g9IjQxNCIgY3k9IjExOCIgcj0iMjAiIGZpbGw9IiMyMmQzZWUiLz48Y2lyY2xlIGN4PSIxMDQiIGN5PSI0MDQiIHI9IjE2IiBmaWxsPSIjM2RkYzg0Ii8+PGNpcmNsZSBjeD0iNDQ2IiBjeT0iMTk2IiByPSIxMSIgZmlsbD0iI2E3OGJmYSIvPgo8L3N2Zz4K">
@@ -7902,7 +7904,12 @@ function speak(text) { speakSeq([text]); }
    ===================================================================== */
 const COLORS = ["#ff4d9d", "#22d3ee", "#ffd23f", "#3ddc84", "#a78bfa", "#fb923c", "#a3e635", "#f87171"];
 const TEAM_NAMES = ["Team Sonne", "Team Mond", "Team Stern", "Team Blitz", "Team Wolke", "Team Rakete", "Team Regenbogen", "Team Komet"];
-let teams = store.get("qb_teams", null) || [{ name: "Team Sonne", score: 0 }, { name: "Team Mond", score: 0 }];
+/* gespeicherte Teams prüfen – beschädigte Daten fallen auf die Standard-Teams zurück */
+let teams = (() => {
+  const t = store.get("qb_teams", null);
+  const ok = Array.isArray(t) && t.length >= 1 && t.length <= 8 && t.every(x => x && typeof x.name === "string" && Number.isFinite(+x.score));
+  return ok ? t.map(x => ({ name: x.name.slice(0, 30), score: +x.score })) : [{ name: "Team Sonne", score: 0 }, { name: "Team Mond", score: 0 }];
+})();
 let active = 0;
 const saveTeams = () => store.set("qb_teams", teams);
 function renderScore() {
@@ -9255,7 +9262,7 @@ const TUTS = {
    QUIZZLYBOARD – Impressum & Datenschutz
    Hinweis: Vorlage nach bestem Wissen, keine Rechtsberatung. Stand siehe LEGAL_STAND.
    ===================================================================== */
-const LEGAL_STAND = "November 2026";
+const LEGAL_STAND = "30. November 2026";
 const OPERATOR = { name: "Arthurtschik", co: "c/o Block Services", street: "Stuttgarter Str. 106", city: "70736 Fellbach", mail: "arthurtschik.business@gmail.com" };
 
 function legalPage(which) {
@@ -9278,23 +9285,24 @@ function legalPage(which) {
     P(h("b", null, "Kurz gesagt: "), "Quizzlyboard verwendet keine Cookies, kein Tracking, keine Werbung und keine Benutzerkonten. Es werden keine Daten der Kinder erhoben. Alle Einstellungen bleiben auf dem Gerät, auf dem gespielt wird."),
     H("1. Verantwortlicher"), addr, P("E-Mail: ", mail),
     H("2. Hosting und Server-Protokolle"),
-    P("Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA – ein Unternehmen der Microsoft Corporation). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Verbindungsdaten, insbesondere die IP-Adresse, Datum und Uhrzeit des Abrufs sowie Browser- und Geräteinformationen, um die Seite auszuliefern und vor Missbrauch zu schützen."),
+    P("Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA – ein Unternehmen der Microsoft Corporation). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Verbindungsdaten, insbesondere die IP-Adresse, Datum und Uhrzeit des Abrufs sowie Browser- und Geräteinformationen, um die Seite auszuliefern und vor Missbrauch zu schützen. Wie lange GitHub diese Protokolle aufbewahrt, legt GitHub fest; wir selbst erhalten keine Zugriffsdaten."),
     P("Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung der Website). Eine Übermittlung in die USA kann nicht ausgeschlossen werden; GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen: ",
       h("a", { href: "https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement", target: "_blank", rel: "noopener" }, "Datenschutzerklärung von GitHub"), "."),
     H("3. Speicherung auf deinem Gerät (Local Storage)"),
     P("Damit Einstellungen erhalten bleiben, speichert Quizzlyboard folgende Angaben im lokalen Speicher deines Browsers (Local Storage bzw. Session Storage):"),
-    UL(["Teamnamen und Punktestände", "Einstellungen (Lautstärke, Ton an/aus, Musik, Vorlesen, Start-Animation)", "Themenauswahl, Zeiten und Rekorde einzelner Spiele", "im Alleinspiel: Profilnamen, gesammelte Sterne, das Aussehen des Avatars und die erworbenen Sachen"]),
+    UL(["Teamnamen und Punktestände", "Einstellungen (Lautstärke, Ton an/aus, Musik, Vorlesen, Start-Animation)", "Themenauswahl, Zeiten und Rekorde einzelner Spiele", "welche Fragen schon gestellt wurden (damit sich Fragen nicht so schnell wiederholen)", "im Alleinspiel: Profilnamen, gesammelte Sterne, das Aussehen des Avatars und die erworbenen Sachen", "im Modus „zu zweit“: die beiden eingegebenen Namen"]),
     P("Der 8-stellige Sicherungscode im Avatar-Bereich enthält nur das Aussehen des Avatars und eine Sternezahl – keinen Namen. Er wird nur auf dem Bildschirm angezeigt und nirgendwohin übertragen. Tipp: Als Profilnamen reicht ein Vorname oder Spitzname."),
-    P("Diese Daten verlassen dein Gerät nicht und werden nicht an uns oder Dritte übertragen. Die Speicherung ist für die von dir gewünschte Funktion technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit löschen, indem du die Websitedaten in deinem Browser entfernst oder im Spielmenü die Punkte zurücksetzt."),
+    P("Diese Daten verlassen dein Gerät nicht und werden nicht an uns oder Dritte übertragen. Die Speicherung ist für die von dir gewünschte Funktion technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie bleiben gespeichert, bis du sie löschst – über die Websitedaten in deinem Browser, im Spielmenü (Punkte zurücksetzen) oder beim Löschen eines Profils."),
+    P("Du musst keine Angaben machen: Namen für Teams und Profile sind freiwillig, Spitznamen reichen. Eine automatisierte Entscheidungsfindung oder Profilbildung findet nicht statt."),
     P(h("b", null, "Tipp für Lehrkräfte: "), "Verwende als Teamnamen bitte keine vollständigen Namen von Kindern."),
     H("4. Schriften, Töne und Sprachaufnahmen"),
     P("Alle Schriften, Tierlaute und Sprachaufnahmen sind fest in die Website eingebaut und werden mit ihr von GitHub Pages geladen. Es werden dabei keine Inhalte von Google Fonts oder anderen Drittanbietern nachgeladen. Die Sprachaufnahmen wurden vorab mit ElevenLabs erzeugt – beim Spielen findet keine Verbindung zu ElevenLabs statt."),
     H("5. Browser-Sprachausgabe"),
     P("Gibt es für einen Text keine fertige Aufnahme, nutzt Quizzlyboard die Sprachausgabe deines Browsers bzw. Betriebssystems. Je nach Gerät und gewählter Stimme kann der vorzulesende Text (z. B. eine Quizfrage) dabei vom Anbieter deines Browsers oder Betriebssystems verarbeitet werden. Es handelt sich ausschließlich um Spieltexte, nicht um personenbezogene Daten. Du kannst das Vorlesen im Spielmenü ausschalten."),
     H("6. Spickzettel und Kontakt"),
-    P("Der Handy-Spickzettel (#spickzettel) ist Teil derselben Website; es gelten dieselben Hinweise. Wenn du uns per E-Mail kontaktierst, verarbeiten wir deine Angaben nur zur Bearbeitung deiner Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO) und löschen sie, sobald sie nicht mehr benötigt werden."),
+    P("Der Handy-Spickzettel (#spickzettel) ist Teil derselben Website; es gelten dieselben Hinweise. Wenn du uns per E-Mail kontaktierst, verarbeiten wir deine Angaben nur zur Bearbeitung deiner Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO) und löschen sie, sobald sie nicht mehr benötigt werden. Für E-Mails nutzen wir Gmail (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland); dabei kann eine Übermittlung in die USA stattfinden, Google ist nach dem EU-US Data Privacy Framework zertifiziert."),
     H("7. Deine Rechte"),
-    P("Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg."),
+    P("Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg. Ein Datenschutzbeauftragter ist nicht bestellt, da dies nicht erforderlich ist."),
     h("div", { class: "row left" },
       mailBtn("Datenschutzanfrage Quizzlyboard", "✉️ Datenschutzanfrage stellen"),
       mailBtn("Auskunftsersuchen Quizzlyboard (Art. 15 DSGVO)", "✉️ Auskunft anfordern")),
@@ -12553,6 +12561,15 @@ const AVS = (() => {
       p.best = old; Object.keys(old).forEach(k => { p.got[k] = old[k].stars || 0; p.stars += p.got[k]; });
       D.list.push(p); D.cur = p.id; save();
     }
+    // beschädigte Profile reparieren (fehlende oder falsche Felder → Standardwerte)
+    const obj = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+    D.list = D.list.filter(p => p && typeof p === "object").slice(0, MAX).map(p => ({
+      id: typeof p.id === "string" ? p.id : rid(), name: typeof p.name === "string" && p.name.trim() ? p.name.slice(0, 14) : "Ich",
+      stars: Number.isFinite(+p.stars) && +p.stars >= 0 ? Math.floor(+p.stars) : 0, got: obj(p.got), best: obj(p.best),
+      owned: Array.isArray(p.owned) ? p.owned.filter(id => typeof id === "string") : [],
+      look: Object.assign(defaultLook(), obj(p.look), { items: obj(obj(p.look).items) }),
+      gifts: Array.isArray(p.gifts) ? p.gifts.filter(g => g && typeof g === "object") : [], daily: obj(p.daily) }));
+    if (!D.list.length) D.list.push(fresh("Ich"));
     if (!D.list.some(p => p.id === D.cur)) D.cur = D.list[0].id;
     return D;
   }
