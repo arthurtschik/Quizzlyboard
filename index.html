@@ -11410,7 +11410,6 @@ Botanik | Geologie
 const SOLO = [
   { id: "memory", ico: "🐯", t: "Tier-Memory", d: "Finde alle Paare mit möglichst wenigen Zügen.", c1: "#fb923c", c2: "#db2777", run: soloMemory },
   { id: "jeopardy", ico: "❓", t: "Wissens-Quiz", d: "10 Fragen – tippe die richtige Antwort.", c1: "#6366f1", c2: "#7c3aed", run: soloQuiz },
-  { id: "abc", ico: "🔢", t: "1, 2 oder 3", d: "Welche der drei Antworten stimmt?", c1: "#f59e0b", c2: "#ea580c", run: soloAbc },
   { id: "wf", ico: "✅", t: "Wahr oder Falsch", d: "Stimmt der Satz oder nicht?", c1: "#22c55e", c2: "#0f766e", run: soloWf },
   { id: "verdreht", ico: "🔀", t: "Verdreht!", d: "Lies die verdrehte Frage und finde die Antwort.", c1: "#14b8a6", c2: "#0891b2", run: soloVerdreht },
   { id: "bild", ico: "🖼️", t: "Bilderrätsel", d: "Das Bild deckt sich auf – was ist es?", c1: "#ec4899", c2: "#9333ea", run: soloBild },
@@ -11426,7 +11425,7 @@ const starsTxt = n => "⭐".repeat(n) + "☆".repeat(3 - n);
 /* ---------- Zu zweit: zwei Namen, abwechselnd spielen, Punkte wie bei den Teams ----------
    Gilt bis zum Beenden oder Neuladen (keine Sterne/Rekorde im Zweiermodus). Die Bau-Spiele bleiben Einzelspiele. */
 let DUO = null; // { n: [Name1, Name2], p: [0, 0], t: 0 }
-const DUO_IDS = ["memory", "jeopardy", "abc", "wf", "verdreht", "bild", "wortsalat", "hoehe"];
+const DUO_IDS = ["memory", "jeopardy", "wf", "verdreht", "bild", "wortsalat", "hoehe"];
 const duoFor = g => DUO && DUO_IDS.includes(g.id);
 function duoStart() { DUO.p = [0, 0]; DUO.t = 0; }
 /* Leiste unten (wie die Teamleiste der Quiz-Show): groß „… ist dran!“ in der Spielerfarbe, links und rechts die Punkte */
@@ -11674,11 +11673,6 @@ function soloQuiz(k) {
     return { q, a, wrong: quizWrong(k, c, q, a), pre: box => box.append(h("span", { class: "pill" }, c.cat + " · " + (p + 1) + (p ? " Punkte" : " Punkt"))) };
   });
   soloMC(g, k, rounds);
-}
-/* ---------- 1, 2 oder 3 ---------- */
-function soloAbc(k) {
-  const g = soloById("abc"), pool = fairShuffle("soloabc" + k, ABC[k]).slice(0, 10);
-  soloMC(g, k, pool.map(x => { markUsed(x); const [q, o] = x; return { q, a: o[0], wrong: o.slice(1) }; }));
 }
 /* ---------- Wahr oder Falsch ---------- */
 function soloWf(k) {
