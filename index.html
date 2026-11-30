@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LcP1cRVTBPd2s0zxB0Ojy1283VqBssMhrR1vrVOfRlI='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WQhDYlmOEOPkcLszoE7CNluoO1tFdDwJJQbqjROwzCI='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quizzlyboard</title>
@@ -9267,14 +9267,15 @@ const OPERATOR = { name: "Arthurtschik", co: "c/o Block Services", street: "Stut
 
 function legalPage(which) {
   const P = (...k) => h("p", null, ...k), H = t => h("h3", null, t), UL = items => h("ul", null, items.map(x => h("li", null, x)));
-  const addr = h("p", { class: "addr" }, OPERATOR.name, h("br"), OPERATOR.co, h("br"), OPERATOR.street, h("br"), OPERATOR.city);
-  const mail = h("a", { href: "mailto:" + OPERATOR.mail }, OPERATOR.mail);
+  // jedes Mal neue Elemente – ein DOM-Element kann nur an EINER Stelle stehen (sonst fehlt es im Impressum)
+  const addr = () => h("p", { class: "addr" }, OPERATOR.name, h("br"), OPERATOR.co, h("br"), OPERATOR.street, h("br"), OPERATOR.city);
+  const mail = () => h("a", { href: "mailto:" + OPERATOR.mail }, OPERATOR.mail);
   const mailBtn = (subject, label) => h("a", { class: "btn small", href: `mailto:${OPERATOR.mail}?subject=${encodeURIComponent(subject)}` }, label);
 
   const impressum = h("section", { id: "impressum" },
     h("h2", null, "Impressum"),
-    P("Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG):"), addr,
-    H("Kontakt"), P("E-Mail: ", mail),
+    P("Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG):"), addr(),
+    H("Kontakt"), P("E-Mail: ", mail()),
     H("Haftung für Inhalte"),
     P("Die Inhalte dieser Seite wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden. Hinweise auf Fehler – etwa in Quizfragen – nehmen wir gern per E-Mail entgegen."),
     H("Urheberrecht & Lizenzen"),
@@ -9283,7 +9284,7 @@ function legalPage(which) {
   const ds = h("section", { id: "datenschutz" },
     h("h2", null, "Datenschutzerklärung"),
     P(h("b", null, "Kurz gesagt: "), "Quizzlyboard verwendet keine Cookies, kein Tracking, keine Werbung und keine Benutzerkonten. Es werden keine Daten der Kinder erhoben. Alle Einstellungen bleiben auf dem Gerät, auf dem gespielt wird."),
-    H("1. Verantwortlicher"), addr, P("E-Mail: ", mail),
+    H("1. Verantwortlicher"), addr(), P("E-Mail: ", mail()),
     H("2. Hosting und Server-Protokolle"),
     P("Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA – ein Unternehmen der Microsoft Corporation). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Verbindungsdaten, insbesondere die IP-Adresse, Datum und Uhrzeit des Abrufs sowie Browser- und Geräteinformationen, um die Seite auszuliefern und vor Missbrauch zu schützen. Wie lange GitHub diese Protokolle aufbewahrt, legt GitHub fest; wir selbst erhalten keine Zugriffsdaten."),
     P("Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung der Website). Eine Übermittlung in die USA kann nicht ausgeschlossen werden; GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen: ",
@@ -12119,7 +12120,20 @@ const AV = (() => {
       case "kopfhoerer": return `<path d='M52,96 C48,30 192,30 188,96' fill='none' stroke='${c}' stroke-width='9'/><path d='M52,96 C48,30 192,30 188,96' fill='none' ${st1}/><rect x='40' y='80' width='22' height='34' rx='9' fill='${c}' ${st}/><rect x='178' y='80' width='22' height='34' rx='9' fill='${c}' ${st}/><rect x='46' y='86' width='10' height='22' rx='4' fill='${c2}'/><rect x='184' y='86' width='10' height='22' rx='4' fill='${c2}'/>`;
       case "katzenohren": return `<path d='M62,70 C58,30 182,30 178,70' fill='none' stroke='${c}' stroke-width='7'/>` + P("M70,52 L66,14 L98,38 Z", c) + P("M170,52 L174,14 L142,38 Z", c) + `<path d='M74,44 L72,24 L88,38 Z M166,44 L168,24 L152,38 Z' fill='#f9a8d4'/>`;
       case "stirnband": return `<path d='M54,76 C80,58 160,58 186,76 L186,90 C160,72 80,72 54,90 Z' fill='${c}' ${st}/><path d='M60,82 C84,68 156,68 180,82' stroke='#fff' stroke-width='3' fill='none'/>`;
-      case "helm": return P("M52,84 C46,26 194,26 188,84 Z", c) + `<path d='M80,40 v-6 M100,32 v-8 M120,30 v-9 M140,32 v-8 M160,40 v-6' stroke='${c2}' stroke-width='5' stroke-linecap='round'/><path d='M54,84 H186' stroke='${c2}' stroke-width='6'/>` + `<path d='M116,46 C140,38 168,46 180,60' fill='none' stroke='#fff' stroke-width='4' opacity='.5' stroke-linecap='round'/>`;
+      case "helm": {
+        // geschlossener Ritterhelm: deckt Kopf und Gesicht, Sehschlitz (Augen schauen durch), Gitter vor dem Mund
+        const shell = "M46,100 C44,44 80,22 120,22 C160,22 196,44 194,100 C194,132 178,156 152,164 L88,164 C62,156 46,132 46,100 Z";
+        const slit = "M80,86 L160,86 L156,100 L84,100 Z";
+        return `<path d='${shell} ${slit}' fill='${c}' fill-rule='evenodd' ${st}/>`
+          + `<path d='M120,24 C114,40 114,70 120,84 C126,70 126,40 120,24 Z' fill='${c3}' ${st1}/>`
+          + `<path d='M58,74 C70,60 96,52 120,52 C144,52 170,60 182,74' fill='none' stroke='${c2}' stroke-width='3'/>`
+          + `<path d='M84,104 L156,104' stroke='${c2}' stroke-width='3'/>`
+          + `<rect x='94' y='112' width='52' height='36' rx='8' fill='#1e293b' ${st}/>`
+          + [102, 112, 122, 132, 140].map(x => `<path d='M${x + 2},114 V146' stroke='${c3}' stroke-width='3.4' stroke-linecap='round'/>`).join("")
+          + `<path d='M96,130 H144' stroke='${c3}' stroke-width='3'/>`
+          + [[60, 112], [180, 112], [70, 138], [170, 138]].map(([x, y]) => `<circle cx='${x}' cy='${y}' r='3' fill='${c2}'/>`).join("")
+          + `<path d='M66,60 C78,46 98,38 116,36' fill='none' stroke='#fff' stroke-width='5' opacity='.45' stroke-linecap='round'/>`;
+      }
       case "weihnachtsmuetze": return P("M56,66 C60,20 120,8 160,30 C180,42 196,70 204,96 C190,86 180,74 170,62 Z", c) + `<circle cx='204' cy='98' r='11' fill='#f8fafc' ${st}/><rect x='48' y='58' width='144' height='20' rx='9' fill='#f8fafc' ${st}/>`;
       case "elfenmuetze": return P("M58,66 C64,26 110,14 150,8 L200,-4 C180,16 176,40 182,66 Z", c) + `<circle cx='202' cy='-6' r='8' fill='#facc15' ${st}/><path d='M50,62 L62,78 L74,62 L86,78 L98,62 L110,78 L122,62 L134,78 L146,62 L158,78 L170,62 L182,78 L192,62 L190,70 L54,70 Z' fill='#ef4444' ${st}/>`;
       case "geweih": return `<path d='M62,70 C58,30 182,30 178,70' fill='none' stroke='${OUT}' stroke-width='6'/>` + [1, -1].map(k => `<path transform='translate(120 0) scale(${k} 1) translate(-120 0)' d='M84,44 C74,26 70,10 76,-4 M78,20 C66,18 58,8 56,-2 M74,6 C84,2 90,-6 92,-14' fill='none' stroke='#92400e' stroke-width='7' stroke-linecap='round'/>`).join("") + `<circle cx='120' cy='112' r='7' fill='#ef4444' ${st1}/>`;
@@ -12195,7 +12209,7 @@ const AV = (() => {
   /* ---------- Hut-Regeln ----------
      Bedeckende Hüte: Haare oberhalb der Krempe werden ausgeblendet (nur darunter schauen sie heraus).
      Aufsitzende Hüte (Krone, Partyhut): sitzen oben AUF der Frisur – bei hohen Frisuren entsprechend höher. */
-  const HAT_COVER = { cap: 66, capback: 66, muetze: 76, zauberhut: 64, cowboy: 64, pirat: 60, helm: 80, weihnachtsmuetze: 70, elfenmuetze: 70 };
+  const HAT_COVER = { cap: 66, capback: 66, muetze: 76, zauberhut: 64, cowboy: 64, pirat: 60, helm: 400, weihnachtsmuetze: 70, elfenmuetze: 70 };
   const HAT_ONTOP = { krone: 1, party: 1 };
   const HAIR_TOP = { glatze: 38, kurz: 32, scheitel: 30, stachel: 16, locken: 24, afro: -8, lang: 32, bob: 32, zopf: 32, zoepfe: 32, dutt: 8, irokese: 2 };
   /* ---------- Haltung beim Halten: [Oberarm, Unterarm] (Grad, rechter Arm; negativ = nach außen/oben).
@@ -12249,7 +12263,7 @@ const AV = (() => {
       + `<ellipse class='av-shadow' cx='120' cy='${FOOT_Y + 8}' rx='62' ry='8' fill='rgba(0,0,0,.25)'/>`
       + `<g class='av-body' style='transform-origin:120px 280px'>`
       + `<g class='av-backpack'>${bk.back}</g>`
-      + `<g class='av-head' style='transform-origin:120px 150px'>${cover && hair.capped ? hair.capped(hc) : hairWrap(hair.back(hc))}${top && top.back ? top.back : ""}</g>`
+      + `<g class='av-head' style='transform-origin:120px 150px'>${cover >= 400 ? "" : cover && hair.capped ? hair.capped(hc) : hairWrap(hair.back(hc))}${top && top.back ? top.back : ""}</g>`
       + leg("L") + leg("R") + arm("L") + arm("R")
       + `<g class='av-torso' style='transform-origin:120px 230px'>${P(torsoPath(), skin)}${under.torso()}${under.pelvis()}${bot ? bot.pelvis : ""}${top ? top.torso : ""}${bot ? bot.over + bot.skirt : ""}${top ? top.skirt : ""}${bk.front}${I.neck ? neckSvg(I.neck) : ""}</g>`
       + `<g class='av-head' style='transform-origin:120px 150px'>${headFront}</g>`
@@ -12706,26 +12720,31 @@ function avProfiles(onChange) {
 function avBackup(onDone) {
   const p = AVS.cur(), code = AVCODE.encode(p), worth = AVCODE.value(p), msg = h("div", { class: "duomsg" });
   const inp = h("input", { type: "text", class: "duoin avcodein", placeholder: "ABCD-EFGH", maxlength: 9, autocomplete: "off", spellcheck: "false", style: "--c:#38bdf8" });
-  const nameIn = h("input", { type: "text", class: "duoin", placeholder: "Dein Name", maxlength: 14, autocomplete: "off", style: "--c:#facc15" });
+  const confirmRow = h("div", { class: "row" });
   const box = h("div", { class: "sheet avbackup" },
     h("button", { class: "qx", "aria-label": "Schließen", onclick: closeOverlay }, "✕"),
     h("h3", null, "💾 Sicherungscode"),
-    h("p", null, "Schreib dir diesen Code auf. Damit holst du dein Aussehen und deine Sterne zurück – auch auf einem anderen Gerät."),
+    h("p", null, "Schreib dir diesen Code auf. Er merkt sich dein Aussehen und deine Sterne – auch für ein anderes Gerät."),
     h("div", { class: "avcode" }, code),
-    h("p", { class: "hintline" }, `Im Code stecken ⭐ ${worth}: deine Sterne im Topf plus der Wert deiner gekauften Sachen. Beim Zurückholen bekommst du sie als Sterne und kannst alles neu kaufen.`),
+    h("p", { class: "hintline" }, `Im Code stecken ⭐ ${worth}: deine Sterne im Topf plus der Wert deiner gekauften Sachen. Gekaufte Sachen selbst stecken nicht im Code – beim Zurückholen bekommst du dafür die Sterne zurück und kaufst sie neu.`),
     h("hr"),
-    h("p", null, h("b", null, "Code eingeben:"), " Holt den Avatar als neues Profil auf dieses Gerät."),
-    nameIn, inp,
+    h("p", null, h("b", null, "Code eingeben:"), ` Lädt Aussehen und Sterne in das Profil „${p.name}“.`),
+    inp,
     h("div", { class: "row" }, h("button", { class: "btn green", onclick: () => {
-      const d = AVCODE.decode(inp.value), nm = nameIn.value.trim().replace(/\s+/g, " ");
+      const d = AVCODE.decode(inp.value);
       msg.style.color = "";
-      if (!nm) { msg.textContent = "Bitte gib deinen Namen ein."; nameIn.focus(); return; }
-      if (nameBad(nm)) { msg.textContent = "Dieser Name geht leider nicht. Denk dir bitte einen netten Namen aus!"; sfx.bad(); return; }
       if (!d) { msg.textContent = "Dieser Code stimmt leider nicht. Prüf bitte jedes Zeichen."; sfx.bad(); return; }
-      const np = AVS.add(nm); if (!np) { msg.textContent = "Es sind schon 30 Profile angelegt."; return; }
-      np.stars = d.stars; np.look = d.look; AVS.save();
-      sfx.tada(); confetti(); closeOverlay(); if (onDone) onDone();
-    } }, "✔ Zurückholen")), msg);
+      msg.textContent = "";
+      rc(confirmRow, h("div", { class: "avask" },
+        h("b", null, `Profil „${p.name}“ bekommt ⭐ ${d.stars} und das gespeicherte Aussehen.`),
+        h("span", null, "Was dieses Profil gerade an Sternen und gekauften Sachen hat, wird dabei ersetzt."),
+        h("button", { class: "btn green", onclick: () => {
+          p.stars = d.stars; p.look = d.look; p.owned = []; AVS.save();
+          sfx.tada(); confetti(); closeOverlay(); if (onDone) onDone();
+        } }, "✔ Ja, zurückholen"),
+        h("button", { class: "btn ghost small", onclick: () => confirmRow.replaceChildren() }, "Abbrechen")));
+    } }, "Code prüfen")), confirmRow, msg,
+    h("p", { class: "hintline" }, "Tipp: Auf einem neuen Gerät erst ein Profil mit deinem Namen anlegen (👥 Profil wechseln), dann hier den Code eingeben."));
   openOverlay(box);
 }
 
