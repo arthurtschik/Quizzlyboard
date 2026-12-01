@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KlB/9cWymYruI12WWWz15RdPWux1L47lsvAZIc9750A='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M4AIsjAhJbTLmorZ/aJFvWFnn/lKdoogRznsk59p3Qw='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quizzlyboard</title>
@@ -14602,7 +14602,7 @@ function bombe(g, opts = {}) {
 
 /* ---------- Die Maske ---------- */
 function maske(g) {
-  const pool = fairShuffle("maske" + g, withNr(MASKE[g], g)).slice(0, lim("maske", 6)); let idx = -1;
+  const pool = fairShuffle("maske" + g, withNr(MASKE[g], g)).slice(0, lim("maske", 10)); let idx = -1;
   const view = h("div", { class: "lwrap" });
   show(view, "maske", g);
   const timers = []; cleanup = () => timers.forEach(clearTimeout);
