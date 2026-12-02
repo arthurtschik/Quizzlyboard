@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M4AIsjAhJbTLmorZ/aJFvWFnn/lKdoogRznsk59p3Qw='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mWj/IOKGrmRKwHql35Z5vgnRh593wo/Gz7cH/4Aq628='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quizzlyboard</title>
@@ -8444,7 +8444,7 @@ const GAMES = [
   { id: "reihe", cat: "board", ico: "🔃", t: "Reihenfolge", d: "Tauschen, bis alles in der richtigen Reihenfolge ist.", c1: "#06b6d4", c2: "#2563eb", run: reihe,
     rules: ["Die Karten sind durcheinander.", "Tippe zwei Karten nacheinander an – sie tauschen die Plätze.", "Oben ist „zuerst“, unten „zuletzt“.", "Mit „Prüfen“ siehst du, welche Karten schon richtig liegen (grün)."] },
   { id: "wimmel", cat: "board", ico: "🔍", t: "Wimmelbild", d: "Finde die versteckten Dinge im Gewimmel!", c1: "#84cc16", c2: "#15803d", run: wimmel, duel: true,
-    rules: ["Oben steht, was gesucht wird.", "Ein Kind kommt nach vorne und tippt das gesuchte Ding im Bild an.", "Gefunden? Gib dem Team unten den Punkt.", "Mit „⏱ 10 s“ läuft ein großer Countdown – für alle, die an der Tafel noch überlegen.", "Mit „🔍 Tipp“ hüpft das gesuchte Ding kurz."] },
+    rules: ["Oben steht, was gesucht wird.", "Ein Kind kommt nach vorne und tippt das gesuchte Ding im Bild an.", "Gefunden? Gib dem Team unten 5 Punkte.", "Mit „⏱ 10 s“ läuft ein großer Countdown – für alle, die an der Tafel noch überlegen.", "Mit „🔍 Tipp“ hüpft das gesuchte Ding kurz."] },
   { id: "wortsalat", cat: "board", ico: "🔤", t: "Wortsalat", d: "Staffel: Jedes Kind tippt einen Buchstaben. Schafft ihr das Wort?", c1: "#e879f9", c2: "#7c3aed", run: wortsalat, duel: true,
     rules: ["Ein Bild zeigt das gesuchte Wort, die Buchstaben sind durcheinander.", "Ein Team ist am Zug. Jedes Kind tippt genau EINEN Buchstaben – dann kommt das nächste Kind aus dem Team nach vorne.", "Ein falscher Buchstabe kostet 2 Sekunden.", "Fertig in der Zeit? 3, 2 oder 1 Punkt – je schneller, desto mehr.", "Zeit vorbei? Dann darf das andere Team das Wort laut sagen und klauen (+1).", "Beim nächsten Wort ist das nächste Team dran."] },
   { id: "zuordnen", cat: "board", ico: "🧺", t: "Zuordnen", d: "Ziehe jeden Begriff in die richtige Gruppe.", c1: "#14b8a6", c2: "#1d4ed8", run: zuordnen, duel: true,
@@ -14190,10 +14190,10 @@ function wimmel(g) {
       el.addEventListener("click", () => {
         if (el.classList.contains("found")) return;
         if (it.target) {
-          el.classList.add("found"); chips[it.e].classList.add("done"); found++; sfx.ok(); stopCountdown();
+          el.classList.add("found"); chips[it.e].classList.add("done"); found++; sfx.ok();
           const allFound = found === targets.length;
-          if (allFound) confetti(20);
-          award.replaceChildren(h("span", { class: "flab" }, "Punkt für:"), awardRow(1, () => { award.replaceChildren(allFound ? doneBtn() : ""); }, false));
+          if (allFound) { stopCountdown(); confetti(20); } // Uhr läuft weiter, bis alle Symbole gefunden sind
+          award.replaceChildren(h("span", { class: "flab" }, "5 Punkte für:"), awardRow(5, () => { award.replaceChildren(allFound ? doneBtn() : ""); }, false));
         } else { el.classList.remove("nope"); void el.offsetWidth; el.classList.add("nope"); sfx.bad(); }
       });
       it.el = el; area.append(el);
@@ -14224,7 +14224,7 @@ function wortsalat(g) {
     if (idx > 0) nextTeam();
     markUsed(pool[idx]);
     const [word, pic, nr] = pool[idx], L = [...word];
-    const T = Math.max(30, L.length * 8); // Sekunden für dieses Wort (Staffel: jedes Kind muss erst zur Tafel)
+    const T = Math.max(15, Math.round(L.length * 4.5)); // Sekunden für dieses Wort (Staffel: jedes Kind muss erst zur Tafel) – früher 8 s je Buchstabe, war zu viel
     const A = active, B = teams.length > 1 ? (active + 1) % teams.length : active;
     let mix = shuffle(L); while (mix.join("") === word && L.length > 1) mix = shuffle(L);
     let pos = 0, phase = "ready", left = T, endAt = 0;
