@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mWj/IOKGrmRKwHql35Z5vgnRh593wo/Gz7cH/4Aq628='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IjaUkyyY8jtSMZn7+74O7X6OLb2WHuzyoqOWRaKcyC4='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quizzlyboard</title>
@@ -14304,7 +14304,7 @@ function wortsalat(g) {
 
 /* ---------- Zuordnen (Ziehen & Ablegen oder Antippen) ---------- */
 function zuordnen(g) {
-  const sets = fairShuffle("zuordnen" + g, ZUORD[g]).filter(s => topicSel("zuordnen", g).includes(ZUORD[g].indexOf(s))).slice(0, lim("zuordnen", 99)); let idx = -1;
+  const sets = fairShuffle("zuordnen" + g, ZUORD[g]).filter(s => topicSel("zuordnen", g).includes(ZUORD[g].indexOf(s))).slice(0, lim("zuordnen", 10)); let idx = -1;
   const view = h("div", { class: "col" });
   show(view, "zuordnen", g);
   let offMove = null;
