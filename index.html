@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7pRya7KTZU+A2DFjQ8sxk74emNStfG/2L5sa9ku/mKk='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TtGuDtan89vXepImtWnskETW5QvgXmRyUsuyjKwJzWw='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quizzlyboard</title>
@@ -9185,8 +9185,8 @@ const FACH_RULES = [
   ["e", /englisch|english|simple past|present perfect|past tense|if-satz/iu],
   ["e", /(?<![\p{L}])(?:They|He|She|We|I|You|It) [a-z]+ [a-z]+|(?:[Ww]as heißt|[Zz]ahl|[Vv]ergangenheit von|[Ff]orm von|[Pp]lural von|[Mm]ehrzahl von) „(?!ich |du |er |sie |wir |ihr )[a-z][a-z' ]*(?<!en|ern|eln)“/u],
   ["d", FW("mehrzahl|plural|gegenteil|reim|buchstabe|silbe|wortart|nomen|verb(?!\\p{L})|verben|adjektiv|präteritum|perfekt|plusquamperfekt|futur|konjunktiv|partizip|vergangenheit|fall bei|synonym|artikel|satzglied|satzzeichen|satzart|satzgegenstand|satzaussage|subjekt|prädikat|stilmittel|gedicht|vers(?!\\p{L})|verse|reimform|ausrufezeichen|fragezeichen|komma|alphabet|abc|selbstlaut|mitlaut|vokal|konsonant|wortfamilie|zusammengesetzt|„ich [a-zäöüß]+“|„er [a-zäöüß]+“|„wir [a-zäöüß]+“|wort mit|wörter")],
-  ["m", /\d\s*[+−\-·×:\/]\s*\d|\d\s*%|wie viel ist|√|²|³|sin\(|cos\(|log/iu],
-  ["m", FW("prozent|bruch|brüche|ggt|kgv|primzahl|quadrat|dreieck|viereck|rechteck|sechseck|fünfeck|würfel|kreis(?!lauf|t(?!\\p{L}))|winkel|ecken|ecke |kanten|fläche|umfang|volumen|zahl|zahlen|ziffer|hälfte|doppelt|drittel|viertel|fünftel|achtel|zehntel|einmaleins|mal-reihe|plus|minus|summe|differenz|quotient|gleichung|löse|steigung|funktion|parabel|wahrscheinlich|zinsen|millimeter|zentimeter|dezimeter|kilometer|meter|gramm|kilogramm|tonne|liter(?!atur)|milliliter|sekunden|minuten|stunden|römische|uhr|euro(?!p)|cent|rechnen|gerade zahl|ungerade|geometrie|symmetr|achse|pythagoras|kathete|hypotenuse|term|potenz|wurzel aus|mittelwert|durchschnitt|maßstab|dezimal|negativ|positiv")],
+  ["m", /\d\s*[+−\-·×:\/]\s*\d|\d\s*%|wie viel ist|√|²|³|sin\(|cos\(|(?<![\p{L}])log(?![\p{L}])/iu],
+  ["m", FW("prozent|bruch|brüche|ggt|kgv|primzahl|quadrat|dreieck|viereck|rechteck|sechseck|fünfeck|würfel|kreis(?!lauf|t(?!\\p{L}))|winkel|ecken|ecke |kanten|fläche|umfang|volumen|zahl|zahlen|ziffer|hälfte|doppelt|drittel|viertel|fünftel|achtel|zehntel|einmaleins|mal-reihe|plus|minus|summe|differenz|quotient|gleichung|löse|steigung|parabel|zinsen|millimeter|zentimeter|dezimeter|kilometer|meter|gramm|kilogramm|tonne|liter(?!atur)|milliliter|sekunden|minuten|stunden|römische|uhr(?![\p{L}])|uhren|uhrzeit|euro(?!p)|cent|rechnen|gerade zahl|ungerade|geometrie|symmetr|achse(?!l)|pythagoras|kathete|hypotenuse|term(?![\p{L}])|terme|potenz|wurzel aus|mittelwert|durchschnitt|maßstab|dezimal|negative zahl|positive zahl")],
   ["m", new RegExp("(?<![\\p{L}])(?:null|eins|ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwanzig|dreißig|vierzig|fünfzig|hundert|tausend|\\d+) (?:mal|plus|minus|geteilt durch|ist mehr als|ist weniger als|ist größer als|ist kleiner als) (?:null|eins|ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwanzig|dreißig|vierzig|fünfzig|hundert|tausend|\\d+)(?![\\p{L}])", "iu")],
   ["u", FW("musik|instrument|lied|lieder|kinderlied|weihnachtslied|note|noten|komponist|komponier|orchester|takt|geige|gitarre|klavier|trommel|flöte|blockflöte|trompete|posaune|tuba|saxofon|saxophon|cello|harfe|xylofon|xylophon|schlagzeug|pauke|triangel|singen|sänger|chor|oper(?!\\p{L}|ation)|opern|melodie|rhythmus|tonleiter|dirigent|beethoven|mozart|vivaldi|band(?!\\p{L})|konzert|musical|hymne|tanz|walzer|rap(?!\\p{L})|rockmusik|popmusik|tonart|dur(?!\\p{L})|moll(?!\\p{L})|violin|bass|mikrofon|kopfhörer")],
   ["k", FW("kunst|künstler|maler|malt|gemalt|gemälde|malen|pinsel|wasserfarbe|farbe mischt|mischt man|farben mischen|farbkreis|grundfarbe|primärfarbe|skulptur|bildhauer|museum|zeichn|mona lisa|van gogh|picasso|leonardo|munch|dürer|rembrandt|monet|sternennacht|sonnenblumen|collage|aquarell|töpfer|knete|staffelei|porträt|portrait|stillleben|architekt|fotograf|graffiti|comic|design")],
@@ -9206,7 +9206,181 @@ function fachGuess(text) {
   return "a";
 }
 /* Korrekturen: "POOL|Klasse|Position" → Kürzel */
+/* Von Hand geprüfte Korrekturen: "Pool Klasse Fach Position …" (Dez. 2026 alle Fragen durchgesehen) */
+const FACH_FIX_LIST = `
+VERD 1 a 135 102 85 120 144
+VERD 1 s 43 131 87
+VERD 2 k 31 60
+VERD 2 s 84 148 80
+VERD 2 a 44 100
+VERD 3 m 47 147
+VERD 4 k 9
+VERD 4 s 41 108 137 86
+VERD 5 e 62
+VERD 5 h 1 6 81 84 85 92 93 15 80 86 82 89
+VERD 5 p 83 132
+VERD 5 g 10 27 78 77 79
+VERD 5 a 133 125
+VERD 7 n 102 92 103 104 96
+VERD 7 h 51 27 45 55 56 144 12 40 59 52 57 50 53
+VERD 7 p 36 145 146 148
+VERD 7 a 141
+VERD 7 g 82 83 26 85 86 88
+VERD 9 h 17 12 15 89 94 95 18 88 13 59 92 93 91 97
+VERD 9 n 104 111 112 107 29 33 31 113 147
+VERD 9 p 114 120 20 21 38 121 148 22 119 116
+VERD 9 b 10 64 66 68 69 70
+VERD 9 d 1 2 4 45 46 48 53
+VERD 9 g 79 76 77 84 85
+VERD 9 e 58 62
+VERD 5 d 54 55 56
+VERD 5 m 97 99 106
+VERD 7 b 29 63 70
+VERD 7 e 119
+VERD 7 d 132 133
+VERD 9 m 132
+BLITZ 1 s 97 161
+BLITZ 2 m 182
+BLITZ 5 e 68 194 6
+BLITZ 5 g 99
+BLITZ 5 h 101 183 15 105 106 109 181 182 19 100 104
+BLITZ 5 d 55
+BLITZ 5 a 147
+BLITZ 5 m 185
+BLITZ 7 d 49 50
+BLITZ 7 b 76 82 13
+BLITZ 7 g 98 99 71 93 101
+BLITZ 7 h 104 113 158 188 20 108 111 115 105 112 114
+BLITZ 7 n 134 120 192
+BLITZ 7 m 135 136 143
+BLITZ 7 p 145
+BLITZ 9 g 13 80
+BLITZ 9 p 37 39 127 134 183 130 131 166 123 163 36 184
+BLITZ 9 d 49 50 155
+BLITZ 9 b 67 68 69 71 73 74 75 77
+BLITZ 9 n 88 116 122 147 169 119 120 29 30 121 172 31
+BLITZ 9 h 103 107 149 25 18 20 21 65 91 99 104 105 162 22 24 96 108
+BLITZ 9 m 180 139
+BLITZ 9 a 97
+ABC 1 a 34
+ABC 2 s 27
+ABC 3 s 33
+WF 4 s 38 30
+ABC 5 d 3 4 2
+ABC 5 e 5 7 8
+ABC 5 h 18 19 20 36
+WF 5 e 23 45
+WF 5 h 36
+ABC 7 e 5 6 7 38
+ABC 7 n 32
+ABC 7 h 19 31
+WF 7 b 0 32
+WF 7 n 18
+WF 7 e 22 23 46 47
+WF 7 g 34 35 37 36
+WF 7 d 48 49
+WF 7 h 10 15 41
+WF 7 p 29
+ABC 9 e 6 38 8
+ABC 9 g 13 37
+ABC 9 h 31 17 20 19
+ABC 9 n 34 22 23
+ABC 9 p 14 29 27
+ABC 9 b 11
+ABC 9 d 2
+WF 9 d 2
+WF 9 e 5 6 48 49
+WF 9 p 25 28 7 26
+WF 9 h 33 17 31
+WF 9 b 38 39
+WF 9 g 41
+WF 9 n 42 45 24
+WF 9 a 34
+DUELL 3 a 91 28
+DUELL 4 a 15
+DUELL 5 a 45 14 104 116 122 110 34 128 10
+DUELL 5 b 79
+DUELL 5 k 71
+DUELL 7 a 9 50 76 98 120 5 35 43 65 113 112 57 68 111 69
+DUELL 7 g 116 92 49
+DUELL 7 n 12 32
+DUELL 7 b 37
+DUELL 9 a 122 63 64 120 23 47 107
+DUELL 9 p 119 100
+DUELL 9 b 99
+DUELL 9 g 105
+DUELL 9 h 67
+REIH 1 s 18 59
+REIH 1 a 42
+REIH 2 s 26
+REIH 3 s 38 27 28
+REIH 4 s 44 21
+ZUORD 1 a 8 25
+ZUORD 1 m 19
+ZUORD 1 s 39
+ZUORD 2 a 29
+ZUORD 2 d 24
+ZUORD 2 s 27
+ZUORD 3 s 8 9
+ZUORD 3 d 25
+ZUORD 4 s 2 23 32 21 3
+ZUORD 4 a 22
+MASKE 1 s 15
+MASKE 1 a 22 23
+MASKE 2 s 9
+MASKE 2 a 17
+MASKE 3 s 10 12 17
+MASKE 4 s 4 20
+REIH 5 d 9 30 31
+REIH 5 n 56
+REIH 5 h 0 14 15 38 36 37
+REIH 5 a 57 50 7
+REIH 5 g 12 40
+REIH 5 m 46
+REIH 7 g 6 31 13 32 33
+REIH 7 b 26
+REIH 7 m 49
+REIH 7 n 11 38 43
+REIH 7 h 56 57 1 17 18 15 19 20 58
+REIH 9 d 3 24
+REIH 9 b 28 33
+REIH 9 n 43 9 41
+REIH 9 g 36
+REIH 9 h 54 55 14 15 16 19
+REIH 9 p 6 50 12 21
+REIH 9 a 53
+ZUORD 5 n 1 27 29
+ZUORD 5 h 10 11 12
+ZUORD 5 g 4 8
+ZUORD 5 b 39
+ZUORD 7 g 23 21 20
+ZUORD 7 n 1 5 26
+ZUORD 7 h 14 11 2 9 10 12 13
+ZUORD 7 d 32
+ZUORD 7 a 39
+ZUORD 9 h 1 6 37 12
+ZUORD 9 g 19 21
+ZUORD 9 p 29 38 39 28
+ZUORD 9 n 24
+BILD 1 a 112
+BILD 2 s 73
+BILD 2 a 93
+BILD 3 s 137
+BILD 4 s 63
+WORTE 5 m 19 140
+WORTE 5 g 31
+WORTE 5 h 102 107 109 110
+WORTE 7 b 81
+WORTE 7 n 116 117
+WORTE 7 h 46 52
+WORTE 9 d 7
+WORTE 9 h 20 23
+WORTE 9 n 32 37 122
+WORTE 9 g 78
+WORTE 9 p 89 129 136
+`;
 const FACH_FIX = Object.assign({}, typeof FACH_PRE === "object" ? FACH_PRE : {});
+FACH_FIX_LIST.trim().split("\n").forEach(l => { const [p, k, c, ...ix] = l.trim().split(/\s+/); ix.forEach(i => { FACH_FIX[p + "|" + k + "|" + i] = c; }); });
 
 /* Wissens-Quiz und Die Mauer: Fach der Kategorie (Name ohne Emoji) */
 const FACH_CAT = { Tiere: "b", Farben: "k", Zahlen: "m", Essen: "b", Alltag: "a", Fahrzeuge: "s", Wetter: "g", Märchen: "d", Mathe: "m", Natur: "b", Deutsch: "d", "Sport & Spiel": "a", "Mein Körper": "b", Musik: "u", "Zeit & Kalender": "s",
