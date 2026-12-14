@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yhjSKF3P8iahK68+ZvRnL7EIAm0GAVYQho/yc1yb1XE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7pRya7KTZU+A2DFjQ8sxk74emNStfG/2L5sa9ku/mKk='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quizzlyboard</title>
@@ -1249,14 +1249,14 @@ body.sek .game h2{font-weight:900}
 .kundo:disabled{opacity:.4;cursor:default}
 
 /* ---------- Schulfächer ---------- */
-.fachbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:2px auto 10px;padding:6px 10px;max-width:1200px;
-  background:rgba(255,255,255,.12);border-radius:16px}
-.fachbar .flab{font-family:var(--display);font-weight:700;color:#fff;margin-right:4px;font-size:clamp(13px,1.6vmin,16px)}
-.fpill{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.88);color:#2b1a6b;
-  font-family:var(--display);font-weight:700;font-size:clamp(12px,1.5vmin,15px);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
-.fpill i{font-style:normal}
-.fpill.on{background:#ffd23f;color:#2b1a6b;box-shadow:0 0 0 3px #fff,0 3px 0 rgba(0,0,0,.25)}
-.fpill:active{transform:translateY(2px);box-shadow:none}
+.home{position:relative}
+.fdrop{position:absolute;z-index:5;top:6px;right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:6px;
+  padding:4px 6px 4px 10px;border-radius:14px;background:rgba(255,255,255,.12);cursor:pointer}
+.fdrop span{font-size:18px}
+.fdrop select{font:inherit;font-family:var(--display);font-weight:700;font-size:15px;color:#2b1a6b;background:#fff;border:0;border-radius:10px;padding:6px 8px;cursor:pointer;max-width:190px}
+.fdrop.act{background:#ffd23f;box-shadow:0 0 0 2px #fff}
+body.sek .fdrop.act{background:#38bdf8}
+@media (max-width:820px){.fdrop{position:static;width:max-content;margin:6px 0 0 auto}}
 .fkind{display:flex;flex-wrap:wrap;gap:4px;margin:-2px 0 8px}
 .fkind span{font-size:clamp(10px,1.3vmin,13px);font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.22);color:#fff;white-space:nowrap}
 .solog .fkind{justify-content:center}
@@ -1268,10 +1268,6 @@ body.sek .game h2{font-weight:900}
 .set .fsel{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .set .fsel select{font:inherit;font-weight:700;padding:8px 12px;border-radius:12px;border:2px solid #c4b5fd;background:#fff;color:#2b1a6b;min-width:200px}
 .set .fhint{display:block;margin-top:6px;opacity:.75}
-body.sek .fachbar{background:rgba(255,255,255,.07)}
-body.sek .fpill{background:rgba(255,255,255,.14);color:#e2e8f0;box-shadow:none}
-body.sek .fpill.on{background:#38bdf8;color:#0f172a;box-shadow:0 0 0 2px #fff}
-@media (max-width:600px){.fachbar{gap:4px;padding:5px}.fpill{padding:5px 9px}.fpill span{font-size:12px}}
 
 </style>
 </head>
@@ -9315,13 +9311,14 @@ const GAME_KIND = { jeopardy: "W", verdreht: "DW", abc: "W", wf: "W", hoehe: "W"
 const gameKind = (id, area) => (area === "wf" && id === "wortsalat" ? "WD" : GAME_KIND[id] || "").split("").map(c => KIND[c]);
 
 /* ---------- Oberfläche ---------- */
-/* Fächer-Leiste über den Spielen (gleiche Wahl wie im Spielmenü) */
-function fachBar(area, redraw) {
+/* Fach-Auswahl: kleines Dropdown rechts oben unter den Einstellungen (gleiche Wahl wie im Spielmenü) */
+function fachDrop(area, redraw) {
   const sel = fachSel(area);
-  const b = (code, ico, t) => h("button", { class: "fpill" + (sel === code ? " on" : ""), "data-f": code, title: code ? "Nur Fragen aus " + t : "Fragen aus allen Fächern",
-    onclick: () => { if (sel === code) return; fachSet(code, area); sfx.tick(); redraw(); } }, h("i", null, ico), h("span", null, t));
-  return h("div", { class: "fachbar" + (sel ? " act" : "") }, h("span", { class: "flab" }, area === "solo" ? "📚 Mein Fach:" : "📚 Fach:"),
-    b("", "🌈", "Alle"), fachList(area).map(([c, i, t]) => b(c, i, t)));
+  return h("label", { class: "fdrop" + (sel ? " act" : ""), title: area === "solo" ? "Aus welchem Fach sollen die Fragen kommen?" : "Nur Fragen aus einem Schulfach (auch im Spielmenü ⚙️)" },
+    h("span", null, "📚"),
+    h("select", { id: "fach-drop", "aria-label": "Schulfach", onchange: e => { fachSet(e.target.value, area); sfx.tick(); redraw(); } },
+      h("option", { value: "" }, "Alle Fächer"),
+      fachList(area).map(([c, i, t]) => h("option", { value: c, selected: sel === c }, i + " " + t))));
 }
 /* Karte markieren: Fach-Symbole, Klassen-Knöpfe ohne passende Fragen ausgrauen */
 function fachMark(card, id, area, ks, btns) {
@@ -9956,7 +9953,8 @@ function wfHome() {
     return card;
   }));
   const sec = (title, sub) => h("div", { class: "sec" }, title, h("small", null, sub));
-  wrap.append(fachBar("wf", wfHome), sec("📋 Am Board", "Alle spielen mit – vorne am Board oder per Zuruf."), cards(["jeopardy", "verdreht", "abc", "wf", "hoehe", "mauer", "reihe", "wortsalat", "zuordnen"]),
+  wrap.prepend(fachDrop("wf", wfHome));
+  wrap.append(sec("📋 Am Board", "Alle spielen mit – vorne am Board oder per Zuruf."), cards(["jeopardy", "verdreht", "abc", "wf", "hoehe", "mauer", "reihe", "wortsalat", "zuordnen"]),
     h("div", { class: "sekrow" },
       h("div", null, sec("🎤 Du moderierst", "Team gegen Team."), cards(["duell"])),
       h("div", null, sec("⚔️ 1 gegen 1", "Zwei treten gegeneinander an."), cards(["reaktion", "bombe", "kaese"]))),
@@ -9981,7 +9979,8 @@ function gsHome() {
   // volle Reihen oben: erst die große Gruppe „Direkt am Smartboard“, die kleinen Gruppen nebeneinander ganz unten
   const big = CATS.find(c => c[0] === "board"), small = CATS.filter(c => c[0] !== "board");
   const boardList = GAMES.filter(g => g.cat === "board"), boardGrid = cards(boardList);
-  wrap.append(fachBar("gs", gsHome), head(big), boardGrid);
+  wrap.prepend(fachDrop("gs", gsHome));
+  wrap.append(head(big), boardGrid);
   const secrow = h("div", { class: "secrow" });
   wrap.append(secrow);
   secrow.append(...small.map(c => {
@@ -11114,12 +11113,12 @@ function teacherGuide() {
       h("p", null, "Ein eigener Bereich, in dem ", B("Kinder alleine oder zu zweit spielen"), " – am Tablet in der Freiarbeit oder zu Hause. Du musst dort nichts einrichten.")),
 
     step("g-fach", 9, "Nach Schulfach filtern", null,
-      h("p", null, "Über den Spielen steht die Leiste ", B("📚 Fach"), ". Wählst du dort ein Fach (oder im ", B("⚙️ Spielmenü"), " unter „Schulfach“), kommen in allen Spielen nur noch Fragen aus diesem Fach."),
+      h("p", null, "Rechts oben unter den Einstellungen findest du das Auswahlfeld ", B("📚 Alle Fächer"), ". Wählst du dort ein Fach (oder im ", B("⚙️ Spielmenü"), " unter „Schulfach“), kommen in allen Spielen nur noch Fragen aus diesem Fach."),
       UL([["Spiele und Klassenstufen ohne passende Fragen werden ", B("ausgegraut"), "."],
         ["Knobelspiele ohne Schulfach (z. B. Käsekästchen, Wimmelbild) bleiben spielbar und sind nur etwas blasser."],
         ["Die kleinen Schilder auf den Karten zeigen die Spielart: ", B("🧠 Wissen, ➗ Rechnen, 📖 Deutsch, 🧩 Knobeln, 👀 Merken & Suchen"), "."],
         ["Im Bereich ", B("Alleine spielen"), " wählen die Kinder ihr Fach selbst – unabhängig von deiner Einstellung."]]),
-      tip("Mit ", B("🌈 Alle"), " sind wieder alle Fragen dabei. Der Spickzettel zeigt immer alle Fragen – die Nummern bleiben gleich.")),
+      tip("Mit ", B("Alle Fächer"), " sind wieder alle Fragen dabei. Der Spickzettel zeigt immer alle Fragen – die Nummern bleiben gleich.")),
 
     step("g-daten", 10, "Gut zu wissen", null,
       UL([[B("Keine Anmeldung, keine Cookies, kein Tracking."), " Alles bleibt auf dem Gerät, auf dem gespielt wird."],
@@ -13340,7 +13339,7 @@ function soloHome() {
               h("button", { class: "btn ghost small", onclick: () => { form = true; DUO = null; draw(); } }, "✏️ Namen ändern"))
         : form ? duoForm(cancel => { form = false; draw(); }) : null);
     rc(wrap, makeLogo(DUO ? "Zu zweit – wer holt mehr Punkte?" : "Allein spielen – sammle Sterne!"),
-      setRow, fachBar("solo", draw),
+      fachDrop("solo", draw), setRow,
       h("div", { class: "games solog" }, SOLO.map(g => {
         const b = best[g.id + "_" + k], two = DUO_IDS.includes(g.id);
         const card = h("button", { class: "game sgame2" + (DUO && !two ? " solo1" : ""), style: `--c1:${g.c1};--c2:${g.c2}`, onclick: () => { ac(); g.run(k); } },
